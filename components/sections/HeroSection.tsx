@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { route } from "@/content/routes";
 import heroPoster from "@/assets/images/heroImage.webp";
 import officePhoto from "@/assets/images/office.webp";
@@ -13,12 +14,22 @@ const stats = [
 ];
 
 const HeroSection = () => {
+  const [showVideo, setShowVideo] = useState(false);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!prefersReducedMotion) setShowVideo(true);
+  }, []);
+
   return (
     <section
       className="relative min-h-screen overflow-hidden bg-night"
       aria-label="Desk&Co privatni uredski prostori u Zagrebu"
     >
-      {/* Atmosferična pozadina: blurana fotografija interijera + tekstura */}
+      {/* Atmosferična pozadina: blurani video interijera + široke letvice */}
       <div className="absolute inset-0" aria-hidden="true">
         <Image
           src={heroPoster}
@@ -28,8 +39,22 @@ const HeroSection = () => {
           sizes="100vw"
           className="object-cover scale-125 blur-2xl brightness-[0.45] saturate-[0.85]"
         />
+        {showVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            src="/video/hero.mp4"
+            onLoadedData={() => setIsVideoLoaded(true)}
+            className={`absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-[0.45] saturate-[0.85] transition-opacity duration-1000 ${
+              isVideoLoaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-br from-night/60 via-transparent to-night/70" />
-        <div className="absolute inset-0 texture-lines" />
+        <div className="absolute inset-0 texture-slats" />
       </div>
 
       <div className="relative z-10 shell min-h-screen grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-28 pb-10 lg:pt-24 lg:pb-0">

@@ -456,3 +456,23 @@ button:hover .button-text-dark {
   width: min(92%, 1800px);
   margin-inline: auto;
 }
+
+/* Široke "slats" letvice — meke vertikalne trake različitog intenziteta */
+.texture-slats {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.015) 34px,
+      rgba(0, 0, 0, 0.22) 72px,
+      rgba(0, 0, 0, 0.06) 96px,
+      rgba(255, 255, 255, 0.05) 118px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      transparent 55px,
+      rgba(255, 255, 255, 0.025) 160px,
+      transparent 230px
+    );
+}
