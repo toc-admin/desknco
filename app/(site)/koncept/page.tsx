@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HeroSection from "@/components/sections/HeroSection";
+import ConceptHero from "@/components/concept/ConceptHero";
 import TrustBar from "@/components/concept/TrustBar";
 import ServicesDecision from "@/components/concept/ServicesDecision";
 import GalleryMoment from "@/components/concept/GalleryMoment";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function KonceptPage() {
   return (
     <main className="bg-linen">
-      <HeroSection />
+      <ConceptHero />
       <TrustBar />
       <ServicesDecision />
       <GalleryMoment />
