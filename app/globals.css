@@ -457,6 +457,52 @@ button:hover .button-text-dark {
   margin-inline: auto;
 }
 
+/* Mikro-interakcije — glass/moss linkovi koji se ponašaju kao gumbi */
+a.glass-panel,
+a.bg-moss,
+button.bg-moss {
+  transition-property: color, background-color, border-color, filter, transform,
+    box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Hero ulazna sekvenca + lebdenje widgeta — čisti CSS (radi i bez JS-a,
+   SSR HTML nema inline opacity-0). Poštuje prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Longhand (ne shorthand!) — da [animation-delay:*] utility klase prežive */
+  .hero-rise {
+    animation-name: hero-rise;
+    animation-duration: 700ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
+  @keyframes widget-float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  .widget-float {
+    animation: widget-float 6s ease-in-out infinite alternate;
+  }
+}
+
 /* Široke "slats" letvice — meke vertikalne trake različitog intenziteta */
 .texture-slats {
   background-image:

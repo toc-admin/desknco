@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { route } from "@/content/routes";
 import MobileMenu from "@/components/MobileMenu";
 
@@ -40,13 +40,19 @@ const NavBarGlass = () => {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-5 py-2 rounded-full text-sm transition-colors ${
-                    active
-                      ? "bg-white/15 text-cream"
-                      : "text-cream-dim hover:text-cream"
+                  className={`relative px-5 py-2 rounded-full text-sm transition-colors ${
+                    active ? "text-cream" : "text-cream-dim hover:text-cream"
                   }`}
                 >
-                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-full bg-white/15"
+                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
@@ -55,7 +61,7 @@ const NavBarGlass = () => {
           <div className="flex items-center gap-3">
             <Link
               href={route("bookTour")}
-              className="hidden sm:block bg-moss text-cream font-medium text-sm px-5 py-2.5 rounded-full hover:bg-moss-deep transition-colors"
+              className="hidden sm:block bg-moss text-cream font-medium text-sm px-5 py-2.5 rounded-full hover:bg-moss-deep hover:scale-[1.03] active:scale-[0.98] transition-transform"
             >
               Rezerviraj obilazak
             </Link>
