@@ -13,6 +13,11 @@ const stats = [
   { value: "24/7", label: "pristup" },
 ];
 
+const SLAT_COUNT = 18;
+
+/** Deterministički "random" pomak po letvici (bez Math.random — stabilna hidratacija) */
+const slatOffset = (i: number) => ((i * 37) % 13) - 6;
+
 const HeroSection = () => {
   const [showVideo, setShowVideo] = useState(false);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
@@ -29,33 +34,42 @@ const HeroSection = () => {
       className="relative min-h-screen overflow-hidden bg-night"
       aria-label="Desk&Co privatni uredski prostori u Zagrebu"
     >
-      {/* Atmosferična pozadina: blurani video interijera + široke letvice */}
-      <div className="absolute inset-0" aria-hidden="true">
-        <Image
-          src={heroPoster}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover scale-125 blur-2xl brightness-[0.45] saturate-[0.85]"
-        />
-        {showVideo && (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            src="/video/hero.mp4"
-            onLoadedData={() => setIsVideoLoaded(true)}
-            className={`absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-[0.45] saturate-[0.85] transition-opacity duration-1000 ${
-              isVideoLoaded ? "opacity-100" : "opacity-0"
-            }`}
+      {/* Pozadina: rebrasto staklo — svaka letvica nosi pomaknuti isječak blurane fotografije */}
+      <div className="absolute inset-0 flex" aria-hidden="true">
+        {Array.from({ length: SLAT_COUNT }).map((_, i) => (
+          <div
+            key={i}
+            className="relative flex-1 h-full overflow-hidden"
+            style={{
+              backgroundImage: `url(${heroPoster.src})`,
+              backgroundSize: "130vw auto",
+              backgroundPosition: `${
+                -(i * (130 / SLAT_COUNT)) + slatOffset(i)
+              }vw center`,
+              filter: "blur(26px) brightness(0.42) saturate(0.85)",
+              transform: "scale(1.15)",
+            }}
           />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-br from-night/60 via-transparent to-night/70" />
-        <div className="absolute inset-0 texture-slats" />
+        ))}
       </div>
+      {/* Specularni rubovi letvica + ukupni ton */}
+      <div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `repeating-linear-gradient(90deg,
+            rgba(255,255,255,0.07) 0,
+            rgba(255,255,255,0.0) 1.2%,
+            rgba(0,0,0,0.0) 2.8%,
+            rgba(0,0,0,0.28) ${100 / SLAT_COUNT - 0.6}%,
+            rgba(255,255,255,0.07) ${100 / SLAT_COUNT}%
+          )`,
+        }}
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-night/55 via-transparent to-night/70"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 shell min-h-screen grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-28 pb-10 lg:pt-24 lg:pb-0">
         {/* Lijevo: chipovi, naslov, CTA, statistika */}
@@ -108,7 +122,7 @@ const HeroSection = () => {
           </dl>
         </div>
 
-        {/* Desno: plutajuća foto kartica + glass widget za obilazak */}
+        {/* Desno: plutajuća video kartica + glass widget za obilazak */}
         <div className="relative hidden lg:block">
           <div className="relative h-[74vh] max-h-[720px] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/50">
             <Image
@@ -116,17 +130,32 @@ const HeroSection = () => {
               alt="Privatni ured u Desk&Co prostoru"
               fill
               priority
-              sizes="(max-width: 1024px) 0px, 560px"
+              sizes="(max-width: 1024px) 0px, 800px"
               className="object-cover"
             />
-            <span className="absolute top-4 right-4 glass-chip rounded-full px-3.5 py-1.5 text-xs text-cream flex items-center gap-2">
+            {showVideo && (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="none"
+                src="/video/hero.mp4"
+                onLoadedData={() => setIsVideoLoaded(true)}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                  isVideoLoaded ? "opacity-100" : "opacity-0"
+                }`}
+                aria-label="Video šetnja kroz Desk&Co prostore"
+              />
+            )}
+            <span className="absolute top-4 right-4 glass-chip rounded-full px-3.5 py-1.5 text-xs text-cream flex items-center gap-2 z-10">
               <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-              Privatni ured · do 4 osobe
+              Desk&Co prostori uživo
             </span>
           </div>
 
           {/* Glass widget: obilasci */}
-          <div className="absolute -left-10 bottom-10 w-72 glass-panel rounded-2xl p-5 shadow-xl shadow-black/40">
+          <div className="absolute -left-10 bottom-10 w-72 glass-panel rounded-2xl p-5 shadow-xl shadow-black/40 z-10">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs text-cream-dim flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
