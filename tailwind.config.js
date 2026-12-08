@@ -23,6 +23,8 @@ module.exports = {
         "moss-light": "#8FAE93",
         "sage": "#3D5B45",
         "sage-deep": "#2F4836",
+        "linen": "#F2ECE2",
+        "espresso": "#2B1D16",
         "paper": "#FFFFFF",
         "ink": "#0F1216",
         "pine": "#0F2C25",
