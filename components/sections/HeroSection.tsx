@@ -32,7 +32,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 texture-lines" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 pt-32 md:pt-40 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
+      <div className="relative z-10 shell pt-32 md:pt-40 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
         {/* Lijevo: chipovi, naslov, CTA, statistika */}
         <div>
           <div className="flex flex-wrap gap-2 mb-7">

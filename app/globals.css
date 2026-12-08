@@ -450,3 +450,9 @@ button:hover .button-text-dark {
     transparent 8px
   );
 }
+
+/* Široki container — ~92% širine ekrana */
+.shell {
+  width: min(92%, 1800px);
+  margin-inline: auto;
+}

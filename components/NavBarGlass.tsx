@@ -22,7 +22,7 @@ const NavBarGlass = () => {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-[9999]">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-5 flex items-center justify-between gap-4">
+        <div className="shell pt-5 flex items-center justify-between gap-4">
           <Link
             href={route("home")}
             className="text-cream font-semibold tracking-tight text-lg"
