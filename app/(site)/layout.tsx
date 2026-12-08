@@ -1,4 +1,4 @@
-import NavBar from "@/components/NavBar";
+import NavBar from "@/components/NavBarGlass";
 import Footer from "@/components/Footer";
 
 export default function SiteLayout({

@@ -9,11 +9,17 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-satoshi)", "sans-serif"],
-        display: ["var(--font-satoshi)", "sans-serif"],
+        sans: ["var(--font-onest)", "sans-serif"],
+        display: ["var(--font-onest)", "sans-serif"],
       },
       colors: {
-        // Redizajn 2026 — moderni minimal: crno/bijelo, fotografija nosi boju
+        // Redizajn v3 — "atmosfera": tamno/toplo, staklo, sage akcent
+        "night": "#1C1A15",
+        "night-soft": "#262219",
+        "cream": "#F2EEE6",
+        "cream-dim": "#CFC9BD",
+        "sage": "#B9CBA4",
+        "sage-deep": "#8FA87B",
         "paper": "#FFFFFF",
         "ink": "#0F1216",
         "pine": "#0F2C25",

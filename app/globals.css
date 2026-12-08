@@ -16,7 +16,7 @@ html {
 }
 
 body {
-  font-family: var(--font-satoshi), sans-serif;
+  font-family: var(--font-onest), sans-serif;
 }
 
 .blurry-bg {
@@ -424,4 +424,29 @@ button:hover .circle .icon.arrow.dark {
 
 button:hover .button-text-dark {
   color: #ffffff;
+}
+
+/* Redizajn v3 — glass sustav */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-chip {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.texture-lines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.028) 0px,
+    rgba(255, 255, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 8px
+  );
 }

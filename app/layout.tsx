@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Onest } from "next/font/google";
 import { SITE_URL } from "@/content/routes";
 import "./globals.css";
 
-const satoshi = localFont({
-  src: "../assets/fonts/Satoshi-Variable.woff2",
+const onest = Onest({
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-satoshi",
+  variable: "--font-onest",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="hr" className={satoshi.variable}>
+    <html lang="hr" className={onest.variable}>
       <body>{children}</body>
     </html>
   );
