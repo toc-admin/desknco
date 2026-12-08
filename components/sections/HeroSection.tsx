@@ -48,7 +48,7 @@ const HeroSection = () => {
               backgroundPosition: `calc(${-(i * SLAT_WIDTH)}px + ${slatOffset(
                 i
               )}px) center`,
-              filter: "blur(22px) brightness(0.42) saturate(0.85)",
+              filter: "blur(22px) brightness(0.34) saturate(0.8)",
               transform: "scaleX(1.25) scaleY(1.1)",
             }}
           />
@@ -69,7 +69,7 @@ const HeroSection = () => {
         }}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-br from-night/55 via-transparent to-night/70"
+        className="absolute inset-0 bg-gradient-to-br from-night/80 via-night/45 to-night/85"
         aria-hidden="true"
       />
 
