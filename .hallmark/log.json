@@ -1,0 +1,37 @@
+[
+ {
+  "prompt": "Desk&Co konceptv2: premium serviced offices in the 1937 TOZ pencil factory, Zagreb; homepage whose job is booking a 20-minute tour",
+  "shape": "Marquee Hero",
+  "theme": "loom (oat, accent swapped to brand moss)",
+  "axes": "light/roman-serif/warm-green",
+  "hero": "Counter, low-anchored on a full-bleed owner photograph",
+  "nav": "project chrome (fixed NavBarGlass)",
+  "footer": "project chrome",
+  "imagery": "photographs, the owner 4: lounge hero, office full-bleed, TOZ pencils, reception",
+  "photos": [
+   "heroImage.webp",
+   "office.webp",
+   "pens.webp",
+   "reception.webp"
+  ],
+  "entry": "app/(site)/konceptv2/page.tsx",
+  "fingerprint": "counter-hero/switcher-rows/full-bleed-room/figures/split-heritage/split-close",
+  "sections": [
+   "hero counter + booking sheet",
+   "offer switcher with pattern-book price rows",
+   "room full-bleed no head",
+   "figures: sve ukljuceno",
+   "heritage split with pencils",
+   "close: tour sheet beside reception photo"
+  ],
+  "signature": "the tour booked on a pattern-book paper sheet laid over the factory photograph",
+  "waived": [
+   "44c",
+   "85"
+  ],
+  "deal": "desk-premium-serviced-flex-722e·179cc773·2026-12-08·r0",
+  "draw": "59faa1",
+  "date": "2026-12-08",
+  "mode": "build"
+ }
+]

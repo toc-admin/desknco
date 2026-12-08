@@ -1,0 +1,180 @@
+/* Hallmark · shape: Marquee Hero · genre: editorial · theme: Loom (deal 1/3, seed desk-premium-serviced-flex-722e·179cc773·2026-12-08·r0) · job: book · draw: 59faa1
+ * hero: Counter · nav: project chrome, fixed NavBarGlass over the photograph · footer: project chrome · imagery: photographs, the owner's 4 (lounge, office, TOZ pencils, reception) · signature: the tour booked on a pattern-book paper sheet laid over the factory photograph · loom: oat, indigo swapped for the brand's deep moss · brand: Desk&Co (spec 2026-12-08, project sources)
+ * axes: light/roman-serif/warm-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, the switcher and the scrim are the two risky details; the first panel renders server-side and the head sits only over the scrimmed edge of the frame */
+/* Hallmark · waive 44c · the booking sheet is the Counter's action set beside the head on a full-bleed ground · the hero fills its screen and the composition anchors low like a poster, so the sheet stands taller than the text block */
+/* Hallmark · answered F4 · the segmented control's checked state follows patterns.md § A choice between a few; the one moss primary is the booking button */
+/* Hallmark · waive 85 · the email field sloplint sees sits in the site's shared Footer chrome this page may not modify · the page itself closes on the tour sheet beside the reception photograph */
+
+:root {
+  /* Turbopack strips comments from served CSS, so the stamp rides along as a token for the render tier */
+  --hallmark-stamp: "Hallmark · shape: Marquee Hero · genre: editorial · theme: Loom · job: book · hero: Counter · nav: project chrome · footer: project chrome · posture: committed · v2.0.0";
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Loom, oat colourway, derived from Desk&Co's own oat #E9DFCF, espresso #2B1D16 and moss #3D5B45 */
+  --color-paper: oklch(90.7% 0.024 80); --color-paper-2: oklch(87.5% 0.03 78); --color-paper-3: oklch(81.5% 0.038 76);
+  --color-ink: oklch(23% 0.025 48); --color-ink-2: oklch(33% 0.024 50); --color-muted: oklch(40% 0.022 52);
+  --color-rule: oklch(74% 0.032 70); --color-rule-ink: oklch(23% 0.025 48);
+  --color-accent: oklch(42% 0.065 152); --color-accent-2: oklch(47% 0.072 152); --color-accent-ink: oklch(94.5% 0.015 81); --color-focus: oklch(45% 0.12 152);
+  --color-scrim: oklch(20% 0.02 48);
+  --color-sheet: oklch(94.5% 0.015 81);
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-ink: 2px;
+  --shadow-card: none;
+  --tracking-display: -0.01em; --display-weight: 400;
+  --nav-clearance: 108px;
+}
+.hm2 {
+  --font-display: var(--font-caslon), "Libre Caslon Text", Georgia, ui-serif, serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- scoped base (the Floor), kept inside .hm2 so the rest of the site is untouched ---------- */
+html:has(main.hm2), body:has(main.hm2) { overflow-x: clip; }
+html:has(main.hm2) { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+main.hm2 { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+.hm2 ::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-ink); }
+.hm2 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hm2 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.hm2 h1, .hm2 h2 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.hm2 h3 { margin: 0; font-family: var(--font-body); font-weight: 500; font-synthesis: none; line-height: 1.25; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.hm2 h1 { max-width: 20ch; font-size: var(--text-display); line-height: 1.0; }
+.hm2 h2 { max-width: 30ch; font-size: var(--text-section); }
+.hm2 h3 { max-width: 40ch; font-size: var(--text-title); }
+.hm2 .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+.hm2 p { margin: 0; text-wrap: pretty; }
+.hm2 p:not([class]) { max-width: 65ch; }
+.hm2 img, .hm2 video { max-width: 100%; height: auto; display: block; }
+.hm2 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.hm2 .num { font-variant-numeric: tabular-nums; }
+.hm2 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hm2 .photo { position: relative; margin: 0; background: var(--color-paper-2); }
+.hm2 .photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88) contrast(0.96); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.hm2 .caption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hm2 *, .hm2 *::before, .hm2 *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html:has(main.hm2) { scroll-behavior: auto !important; }
+}
+
+/* ---------- controls ---------- */
+.hm2 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.hm2 .btn:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.hm2 .btn:active { transform: translateY(1px); }
+.hm2 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hm2 .btn:disabled, .hm2 .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.hm2 .link { font-weight: 500; padding-block: var(--space-2xs); border-bottom: 2px solid currentColor; text-decoration: none; transition: border-color var(--dur-short) var(--ease-out); }
+.hm2 .link:hover { border-color: var(--color-accent); }
+.hm2 .link:active { color: var(--color-ink-2); }
+
+/* ---------- hero: Counter on the full-bleed photograph ---------- */
+.hm2 .hero { position: relative; min-height: 100dvh; display: grid; align-items: end; padding-block: var(--nav-clearance) var(--space-2xl); }
+.hm2 .hero-media { position: absolute; inset: 0; overflow: clip; }
+.hm2 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: saturate(0.88) contrast(0.96); }
+.hm2 .hero-media::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(to bottom, color-mix(in oklab, var(--color-scrim) 52%, transparent), transparent 32%),
+  linear-gradient(99deg, color-mix(in oklab, var(--color-scrim) 78%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 52%, transparent) 40%, transparent 72%); }
+.hm2 .hero-grid { position: relative; z-index: var(--z-base); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--space-3xl); }
+.hm2 .hero-text { color: var(--color-paper); max-width: 46rem; padding-bottom: var(--space-md); }
+.hm2 .hero-text .lead { margin-top: var(--space-lg); color: var(--color-paper); }
+.hm2 .sheet { justify-self: end; width: min(100%, 27.5rem); background: var(--color-sheet); border-top: var(--rule-ink) solid var(--color-rule-ink); padding: var(--space-xl); }
+.hm2 .sheet-title { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; letter-spacing: var(--tracking-display); }
+.hm2 .sheet-rows { margin: var(--space-lg) 0 0; }
+.hm2 .sheet-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); margin: 0; }
+.hm2 .sheet-row dt { font-size: var(--text-sm); color: var(--color-muted); }
+.hm2 .sheet-row dd { margin: 0; font-weight: 500; }
+.hm2 .sheet .btn { width: 100%; margin-top: var(--space-lg); }
+.hm2 .sheet-aside { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (max-width: 60rem) {
+  .hm2 .hero { padding-top: var(--space-3xl); min-height: 0; }
+  .hm2 .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hm2 .sheet { justify-self: stretch; width: 100%; }
+}
+
+/* ---------- ponuda: the pattern-book price rows behind a two-state switch ---------- */
+.hm2 .offer { margin-top: var(--section-gap); }
+.hm2 .offer-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+.hm2 .offer-head .lead { color: var(--color-muted); }
+.hm2 .seg { display: inline-flex; margin-top: var(--space-2xl); border: var(--rule-hair) solid var(--color-rule); width: max-content; }
+.hm2 .seg button { appearance: none; border: 0; background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); min-height: 44px; padding: 0 var(--space-lg); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.hm2 .seg button:hover { background: var(--color-paper-2); }
+.hm2 .seg button:active { background: var(--color-paper-3); }
+.hm2 .seg button[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper); }
+.hm2 .seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
+.hm2 .offer-panel { margin-top: var(--space-xl); }
+html.js .hm2 .offer-panel.is-off { display: none; }
+.hm2 .offer-row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.hm2 .offer-fact { margin-top: var(--space-2xs); }
+.hm2 .offer-panel .offer-row:first-child { border-top: var(--rule-ink) solid var(--color-rule-ink); }
+.hm2 .offer-row h3 a { text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
+.hm2 .offer-row h3 a:hover { border-color: var(--color-accent); }
+.hm2 .offer-row h3 a:active { color: var(--color-ink-2); }
+.hm2 .offer-fact { color: var(--color-muted); max-width: 44ch; }
+.hm2 .figures sup { font-size: 0.52em; line-height: 0; vertical-align: 0.42em; letter-spacing: 0; position: relative; top: 0.04em; }
+.hm2 .price { justify-self: end; text-align: right; white-space: nowrap; }
+.hm2 .price b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 2.5rem; line-height: 1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.hm2 .price > span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.hm2 .price .price-pre { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); margin-right: 0.4em; }
+@media (max-width: 60rem) {
+  .hm2 .offer-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .hm2 .offer-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .hm2 .price { justify-self: start; text-align: left; }
+}
+
+/* ---------- the room, full bleed, no head ---------- */
+.hm2 .room { margin-top: var(--section-gap-l); }
+.hm2 .room .photo { height: clamp(440px, 44vw, 660px); max-width: 100%; }
+.hm2 .room figcaption { margin-top: var(--space-sm); }
+
+/* ---------- sve uključeno: the figures ---------- */
+.hm2 .included { margin-top: var(--section-gap); }
+.hm2 .included-head { max-width: 60rem; }
+.hm2 .included-head .lead { margin-top: var(--space-lg); color: var(--color-muted); }
+.hm2 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: var(--space-2xl); border-top: var(--rule-ink) solid var(--color-rule-ink); padding-top: var(--space-xl); }
+.hm2 .figures > div { padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.hm2 .figures > div:first-child { padding-left: 0; border-left: 0; }
+.hm2 .figures b { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.hm2 .figures span { display: block; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 60rem) {
+  .hm2 .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .hm2 .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- tvornica olovaka, 1937 ---------- */
+.hm2 .heritage { margin-top: var(--section-gap-l); }
+.hm2 .heritage-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.hm2 .heritage-text p { margin-top: var(--space-lg); }
+.hm2 .heritage-text .link { display: inline-block; margin-top: var(--space-lg); }
+.hm2 .heritage-fig { margin: 0; }
+.hm2 .heritage .photo { width: 100%; }
+.hm2 .heritage .photo img { height: auto; }
+@media (max-width: 60rem) { .hm2 .heritage-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+
+/* ---------- the close: the tour beside one last photograph ---------- */
+.hm2 .visit { margin-top: var(--section-gap); padding-bottom: var(--section-gap-s); }
+.hm2 .visit-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.hm2 .visit-sheet { margin-top: var(--space-2xl); background: var(--color-sheet); border-top: var(--rule-ink) solid var(--color-rule-ink); padding: var(--space-xl); }
+.hm2 .visit-rows { margin: 0; }
+.hm2 .visit-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: var(--space-md); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); margin: 0; }
+.hm2 .visit-rows .visit-row:first-child { border-top: 0; padding-top: 0; }
+.hm2 .visit-row dt { font-size: var(--text-sm); color: var(--color-muted); }
+.hm2 .visit-row dd { margin: 0; font-weight: 500; }
+.hm2 .visit-row dd a { text-decoration-color: var(--color-rule); }
+.hm2 .visit-row dd a:hover { text-decoration-color: var(--color-accent); }
+.hm2 .visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+.hm2 .visit-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.hm2 .visit .photo { aspect-ratio: 4 / 5; max-height: 640px; width: 100%; }
+@media (max-width: 60rem) { .hm2 .visit-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+
+/* The shared Footer chrome renders below this page; these lines lift its newsletter field to the Floor's
+   contrast and control height only while this page is mounted, without touching the component. */
+body:has(main.hm2) footer input { border-color: var(--color-rule); padding-block: var(--space-sm); }
