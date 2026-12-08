@@ -13,13 +13,16 @@ module.exports = {
         display: ["var(--font-onest)", "sans-serif"],
       },
       colors: {
-        // Redizajn v3 — "atmosfera": tamno/toplo, staklo, sage akcent
-        "night": "#1C1A15",
-        "night-soft": "#262219",
-        "cream": "#F2EEE6",
-        "cream-dim": "#CFC9BD",
-        "sage": "#B9CBA4",
-        "sage-deep": "#8FA87B",
+        // Redizajn v3 — "atmosfera": Espresso / Oat / Deep Moss (boja zidova)
+        "night": "#2B1D16",
+        "night-soft": "#38281C",
+        "cream": "#E9DFCF",
+        "cream-dim": "#C9BCA8",
+        "moss": "#3D5B45",
+        "moss-deep": "#2F4836",
+        "moss-light": "#8FAE93",
+        "sage": "#3D5B45",
+        "sage-deep": "#2F4836",
         "paper": "#FFFFFF",
         "ink": "#0F1216",
         "pine": "#0F2C25",

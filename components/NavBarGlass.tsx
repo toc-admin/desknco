@@ -55,7 +55,7 @@ const NavBarGlass = () => {
           <div className="flex items-center gap-3">
             <Link
               href={route("bookTour")}
-              className="hidden sm:block bg-sage text-night font-medium text-sm px-5 py-2.5 rounded-full hover:bg-sage-deep transition-colors"
+              className="hidden sm:block bg-moss text-cream font-medium text-sm px-5 py-2.5 rounded-full hover:bg-moss-deep transition-colors"
             >
               Rezerviraj obilazak
             </Link>

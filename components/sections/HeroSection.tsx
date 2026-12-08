@@ -37,7 +37,7 @@ const HeroSection = () => {
         <div>
           <div className="flex flex-wrap gap-2 mb-7">
             <span className="glass-chip rounded-full px-4 py-1.5 text-xs text-cream-dim flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage inline-block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
               Privatni servisirani uredi
             </span>
             <span className="glass-chip rounded-full px-4 py-1.5 text-xs text-cream-dim">
@@ -57,7 +57,7 @@ const HeroSection = () => {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href={route("bookTour")}
-              className="bg-sage text-night font-medium px-7 py-3.5 rounded-full hover:bg-sage-deep transition-colors"
+              className="bg-moss text-cream font-medium px-7 py-3.5 rounded-full hover:bg-moss-deep transition-colors"
             >
               Rezerviraj obilazak
             </Link>
@@ -95,7 +95,7 @@ const HeroSection = () => {
               className="object-cover"
             />
             <span className="absolute top-4 right-4 glass-chip rounded-full px-3.5 py-1.5 text-xs text-cream flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage inline-block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
               Privatni ured · do 4 osobe
             </span>
           </div>
@@ -104,7 +104,7 @@ const HeroSection = () => {
           <div className="absolute -left-10 bottom-10 w-72 glass-panel rounded-2xl p-5 shadow-xl shadow-black/40">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs text-cream-dim flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-sage inline-block" />
+                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
                 Obilasci prostora
               </span>
               <span className="text-xs text-cream-dim/60">Ovaj tjedan</span>
@@ -116,13 +116,13 @@ const HeroSection = () => {
                   9:00 <span className="text-cream-dim/50 text-base">do</span> 16:00
                 </p>
               </div>
-              <span className="bg-sage/20 text-sage text-xs px-3 py-1 rounded-full border border-sage/30">
+              <span className="bg-moss/30 text-moss-light text-xs px-3 py-1 rounded-full border border-moss-light/30">
                 Dostupno
               </span>
             </div>
             <Link
               href={route("bookTour")}
-              className="block text-center bg-sage text-night text-sm font-medium py-3 rounded-xl hover:bg-sage-deep transition-colors"
+              className="block text-center bg-moss text-cream text-sm font-medium py-3 rounded-xl hover:bg-moss-deep transition-colors"
             >
               Rezerviraj svoj termin
             </Link>
