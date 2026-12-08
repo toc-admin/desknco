@@ -62,7 +62,7 @@ const WhyChooseUs = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
+            className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-ink mb-4 leading-[1.1]"
           >
             Zašto Desk&Co?
           </motion.h2>

@@ -61,7 +61,7 @@ const FeaturedServices = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section className="py-24 md:py-32 bg-paper">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
@@ -69,7 +69,7 @@ const FeaturedServices = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
+            className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-ink mb-4 leading-[1.1]"
           >
             Naše usluge
           </motion.h2>

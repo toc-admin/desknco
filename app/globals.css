@@ -124,7 +124,7 @@ body {
   position: absolute;
   width: 0%;
   height: 2px;
-  background-color: #EE770F;
+  background-color: #AD8A56;
   transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
   transition-duration: 400ms;
   transition-property: width, left;
@@ -234,19 +234,19 @@ body {
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
-  color: #FFFFFF;
-  background-color: #3446AF;
+  color: #FAF8F4;
+  background-color: #0F2C25;
   transition: all 800ms;
   font-size: 15px;
   position: relative;
   overflow: hidden;
-  outline: 2px solid #3446AF;
+  outline: 2px solid #0F2C25;
 }
 
 .button-home:hover {
   color: #ffffff;
   transform: scale(1.1);
-  outline: 2px solid #CD7B62;
+  outline: 2px solid #AD8A56;
   box-shadow: 4px 5px 17px -4px #000000;
 }
 
@@ -257,7 +257,7 @@ body {
   top: 0;
   width: 0;
   height: 100%;
-  background-color: #CD7B62;
+  background-color: #AD8A56;
   transform: skewX(45deg);
   z-index: -1;
   transition: width 1000ms;
@@ -368,7 +368,7 @@ button.learn-more-dark .circle {
   margin: 0;
   width: 3rem;
   height: 3rem;
-  background: #0A3264;
+  background: #0F2C25;
   border-radius: 1.625rem;
 }
 
@@ -410,7 +410,7 @@ button.learn-more-dark .button-text-dark {
   bottom: 0;
   padding: 0.75rem 0;
   margin: 0 0 0 1.85rem;
-  color: #0A3264;
+  color: #0F2C25;
   font-weight: 700;
   line-height: 1.6;
   text-align: center;

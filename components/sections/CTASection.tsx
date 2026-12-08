@@ -29,7 +29,7 @@ const CTASection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-bold mb-6 text-white"
+          className="font-display font-medium text-4xl md:text-6xl mb-6 text-paper leading-[1.1]"
         >
           Spremni ste za svoj novi ured?
         </motion.h2>

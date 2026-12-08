@@ -84,7 +84,7 @@ const HeroSection = () => {
             aria-label="Desk&Co uredski prostori u zgradi TOZ-a"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-pine/75 via-ink/45 to-pine/80"></div>
       </motion.div>
 
       {/* Content */}
@@ -94,8 +94,8 @@ const HeroSection = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
         >
-          <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
-            Desk&Co TOZ
+          <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-brass/50 rounded-full text-paper text-sm font-medium mb-6">
+            Desk&Co · Zgrada TOZ-a od 1937.
           </span>
         </motion.div>
 
@@ -103,7 +103,7 @@ const HeroSection = () => {
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.8 }}
-          className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
+          className="font-display font-medium text-4xl md:text-7xl lg:text-8xl text-paper mb-6 leading-[1.05] tracking-tight"
         >
           Uredski prostori stvoreni za produktivnost
         </motion.h1>

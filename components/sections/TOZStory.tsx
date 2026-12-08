@@ -24,7 +24,7 @@ const TOZStory = () => {
               Naša priča
             </span>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            <h2 className="font-display font-medium text-4xl md:text-5xl lg:text-6xl text-ink mb-6 leading-[1.1]">
               Gdje povijest susreće inovaciju
             </h2>
 

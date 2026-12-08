@@ -136,7 +136,7 @@ const MarketInsights = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+              className="font-display font-medium text-4xl md:text-5xl text-ink mb-4 leading-[1.1]"
             >
               Novosti i savjeti
             </motion.h2>
