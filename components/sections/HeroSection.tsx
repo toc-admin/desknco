@@ -32,7 +32,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 texture-lines" />
       </div>
 
-      <div className="relative z-10 shell pt-32 md:pt-40 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
+      <div className="relative z-10 shell min-h-screen grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-28 pb-10 lg:pt-24 lg:pb-0">
         {/* Lijevo: chipovi, naslov, CTA, statistika */}
         <div>
           <div className="flex flex-wrap gap-2 mb-7">
@@ -85,7 +85,7 @@ const HeroSection = () => {
 
         {/* Desno: plutajuća foto kartica + glass widget za obilazak */}
         <div className="relative hidden lg:block">
-          <div className="relative aspect-[4/5] max-h-[560px] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/50">
+          <div className="relative h-[74vh] max-h-[720px] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/50">
             <Image
               src={officePhoto}
               alt="Privatni ured u Desk&Co prostoru"
