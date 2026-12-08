@@ -13,10 +13,11 @@ const stats = [
   { value: "24/7", label: "pristup" },
 ];
 
-const SLAT_COUNT = 18;
+const SLAT_WIDTH = 40; // px
+const SLAT_COUNT = 64; // pokriva do ~2560px širine
 
 /** Deterministički "random" pomak po letvici (bez Math.random — stabilna hidratacija) */
-const slatOffset = (i: number) => ((i * 37) % 13) - 6;
+const slatOffset = (i: number) => ((i * 37) % 11) - 5;
 
 const HeroSection = () => {
   const [showVideo, setShowVideo] = useState(false);
@@ -34,35 +35,36 @@ const HeroSection = () => {
       className="relative min-h-screen overflow-hidden bg-night"
       aria-label="Desk&Co privatni uredski prostori u Zagrebu"
     >
-      {/* Pozadina: rebrasto staklo — svaka letvica nosi pomaknuti isječak blurane fotografije */}
-      <div className="absolute inset-0 flex" aria-hidden="true">
+      {/* Pozadina: rebrasto staklo — 40px letvice, svaka s pomaknutim isječkom blurane fotografije */}
+      <div className="absolute inset-0 flex overflow-hidden" aria-hidden="true">
         {Array.from({ length: SLAT_COUNT }).map((_, i) => (
           <div
             key={i}
-            className="relative flex-1 h-full overflow-hidden"
+            className="relative h-full shrink-0"
             style={{
+              width: `${SLAT_WIDTH}px`,
               backgroundImage: `url(${heroPoster.src})`,
-              backgroundSize: "130vw auto",
-              backgroundPosition: `${
-                -(i * (130 / SLAT_COUNT)) + slatOffset(i)
-              }vw center`,
-              filter: "blur(26px) brightness(0.42) saturate(0.85)",
-              transform: "scale(1.15)",
+              backgroundSize: "125vw auto",
+              backgroundPosition: `calc(${-(i * SLAT_WIDTH)}px + ${slatOffset(
+                i
+              )}px) center`,
+              filter: "blur(22px) brightness(0.42) saturate(0.85)",
+              transform: "scaleX(1.25) scaleY(1.1)",
             }}
           />
         ))}
       </div>
-      {/* Specularni rubovi letvica + ukupni ton */}
+      {/* Specularni rubovi letvica (40px ritam) + ukupni ton */}
       <div
         className="absolute inset-0"
         aria-hidden="true"
         style={{
           backgroundImage: `repeating-linear-gradient(90deg,
-            rgba(255,255,255,0.07) 0,
-            rgba(255,255,255,0.0) 1.2%,
-            rgba(0,0,0,0.0) 2.8%,
-            rgba(0,0,0,0.28) ${100 / SLAT_COUNT - 0.6}%,
-            rgba(255,255,255,0.07) ${100 / SLAT_COUNT}%
+            rgba(255,255,255,0.10) 0px,
+            rgba(255,255,255,0.0) 2px,
+            rgba(0,0,0,0.0) 16px,
+            rgba(0,0,0,0.30) 37px,
+            rgba(255,255,255,0.10) ${SLAT_WIDTH}px
           )`,
         }}
       />
