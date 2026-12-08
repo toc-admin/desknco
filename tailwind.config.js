@@ -1,12 +1,17 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./templates/**/*.{js,ts,jsx,tsx}",
+    "./content/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
-      colors:{
+      fontFamily: {
+        sans: ["var(--font-satoshi)", "sans-serif"],
+      },
+      colors: {
         "red": '#D00000',
         "black": '#000000',
         "white": '#FFFFFF',
