@@ -1,6 +1,18 @@
+import NavBar from "@/components/NavBar";
+import Footer from "@/components/Footer";
+
 export default function SiteLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  {/* NavBar i Footer dolaze ovdje pri portanju komponenti */}
-  return <div className="bg-white" id="main-container">{children}</div>;
+  return (
+    <>
+      <NavBar />
+      <div className="bg-white" id="main-container">
+        {children}
+        <div className="-z-10">
+          <Footer />
+        </div>
+      </div>
+    </>
+  );
 }
