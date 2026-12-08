@@ -10,15 +10,15 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ["var(--font-satoshi)", "sans-serif"],
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        display: ["var(--font-satoshi)", "sans-serif"],
       },
       colors: {
-        // Redizajn 2026 — materijali TOZ-a: papir, grafit, bor, mjed
-        "paper": "#FAF8F4",
-        "ink": "#1F221F",
+        // Redizajn 2026 — moderni minimal: crno/bijelo, fotografija nosi boju
+        "paper": "#FFFFFF",
+        "ink": "#0F1216",
         "pine": "#0F2C25",
-        "brass": "#AD8A56",
-        "brass-light": "#C7A976",
+        "brass": "#0F1216",
+        "brass-light": "#4b5563",
         "red": '#D00000',
         "black": '#000000',
         "white": '#FFFFFF',
