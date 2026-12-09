@@ -2,10 +2,11 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 
 import K4About from "@/components/koncept4/K4About";
-import K4Cta from "@/components/koncept4/K4Cta";
+import K4Contact from "@/components/koncept4/K4Contact";
 import K4Footer from "@/components/koncept4/K4Footer";
 import K4Header from "@/components/koncept4/K4Header";
 import K4Hero from "@/components/koncept4/K4Hero";
+import K4Map from "@/components/koncept4/K4Map";
 import K4Marquee from "@/components/koncept4/K4Marquee";
 import K4News from "@/components/koncept4/K4News";
 import K4Philosophy from "@/components/koncept4/K4Philosophy";
@@ -37,7 +38,8 @@ export default function Koncept4Page() {
         <K4Pricing />
         <K4Philosophy />
         <K4News />
-        <K4Cta />
+        <K4Contact />
+        <K4Map />
       </main>
       <K4Footer />
     </div>

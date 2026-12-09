@@ -24,7 +24,7 @@ export default function K4Philosophy() {
       </p>
 
       <div className="absolute bottom-8 left-5 right-5 md:bottom-12 md:left-8">
-        <h2 className="text-4xl font-medium uppercase leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl">
+        <h2 className="text-4xl font-light uppercase leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl">
           <span className="block">Prostor koji</span>
           <span className="block pl-[10%]">Radi za vas</span>
         </h2>

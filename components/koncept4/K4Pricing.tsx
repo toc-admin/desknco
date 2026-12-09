@@ -64,7 +64,7 @@ export default function K4Pricing() {
               index === ROWS.length - 1 ? "border-b" : ""
             } ${K4_FOCUS}`}
           >
-            <span className="text-xl font-medium uppercase tracking-tight text-[#121212] transition-colors group-hover:text-[#8A7262] md:text-2xl">
+            <span className="text-xl font-normal uppercase tracking-tight text-[#121212] transition-colors group-hover:text-[#8A7262] md:text-2xl">
               {row.name}
             </span>
             <span className="col-span-2 row-start-2 max-w-md text-sm leading-relaxed text-[#121212]/60 md:col-span-1 md:row-start-auto">

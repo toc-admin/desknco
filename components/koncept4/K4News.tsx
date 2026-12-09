@@ -43,7 +43,7 @@ export default function K4News() {
                 />
               </K4Reveal>
               <div className="mt-5 flex items-start justify-between gap-4">
-                <h3 className="text-xl font-medium uppercase leading-tight tracking-tight text-[#121212] transition-colors group-hover:text-[#8A7262] md:text-2xl">
+                <h3 className="text-xl font-normal uppercase leading-tight tracking-tight text-[#121212] transition-colors group-hover:text-[#8A7262] md:text-2xl">
                   {post.title}
                 </h3>
                 <time
