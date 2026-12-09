@@ -5,12 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import { route } from "@/content/routes";
-import { BsWifi, BsClock, BsArrowRight } from "react-icons/bs";
+import { BsWifi, BsClock, BsArrowRight, BsTelephone } from "react-icons/bs";
 import { HiOutlineUserGroup } from "react-icons/hi";
 import { FaCheck } from "react-icons/fa";
 import { MdEventAvailable } from "react-icons/md";
 import dnevniImage from "@/assets/images/longTerm.webp";
-import ctaImage from "@/assets/images/ctaBackground.webp";
 
 type Feature = {
   icon: IconType;
@@ -19,6 +18,13 @@ type Feature = {
 };
 
 const DailyRentalPage = () => {
+  const trackPhoneClick = () => {
+    window.dataLayer?.push({
+      event: "phone_click",
+      location: "daily_rental_cta",
+    });
+  };
+
   const features: Feature[] = [
     {
       icon: HiOutlineUserGroup,
@@ -127,7 +133,7 @@ const DailyRentalPage = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen flex items-center overflow-hidden">
         <motion.div
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
@@ -145,24 +151,24 @@ const DailyRentalPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
         </motion.div>
 
-        <div className="relative z-10 text-center px-4 max-w-5xl">
+        <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Dnevni Najam Ureda
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+          <h1 className="max-w-4xl text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
             Privatni ured kada vam{" "}
             <span className="font-editorial italic font-medium">treba</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl">
             Fleksibilan najam bez dugoročnih obveza - idealno za projektni rad
             i privremene potrebe
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
             <Link href={route("bookOffice")}>
               <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Rezerviraj sada
@@ -194,60 +200,69 @@ const DailyRentalPage = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Prednosti
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Sve što trebate za produktivan dan
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Potpuno opremljen prostor spreman za vaš tim
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
-              >
-                <feature.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600">{feature.description}</p>
-              </motion.div>
+          <div className="border-t border-gray-200 pt-12 md:pt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10">
+            {features.map((feature) => (
+              <div key={feature.title}>
+                <div className="flex items-center gap-3 mb-1.5">
+                  <feature.icon
+                    className="w-5 h-5 text-gray-400"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-semibold text-gray-900">
+                    {feature.title}
+                  </h3>
+                </div>
+                <p className="text-gray-500 pl-8">{feature.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Primjene
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Idealno za razne situacije
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Dnevni najam ureda savršen je za mnoge poslovne scenarije
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {useCases.map((useCase, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 hover:shadow-lg transition-shadow"
-              >
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
+          <div className="border-t border-gray-200 pt-12 md:pt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+            {useCases.map((useCase) => (
+              <div key={useCase.title}>
+                <h3 className="font-semibold text-gray-900 mb-1.5">
                   {useCase.title}
                 </h3>
-                <p className="text-gray-600">{useCase.description}</p>
+                <p className="text-gray-500">{useCase.description}</p>
               </div>
             ))}
           </div>
@@ -255,106 +270,133 @@ const DailyRentalPage = () => {
       </section>
 
       {/* What's Included Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Sve uključeno u cijenu
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Bez skrivenih troškova - sve što trebate za produktivan radni
-                dan
-              </p>
-              <ul className="space-y-4">
-                {included.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
-                      <FaCheck className="w-3 h-3 text-green-600" />
-                    </div>
-                    <span className="text-lg text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="relative">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="rounded-2xl overflow-hidden shadow-2xl"
-              >
-                <Image
-                  src={dnevniImage}
-                  alt="Office space"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-
-              {/* Floating card */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <MdEventAvailable className="w-6 h-6 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600">Dostupno danas</p>
-                    <p className="text-lg font-bold text-gray-900">
-                      Rezerviraj odmah
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Sve uključeno
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
           </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Sve uključeno u cijenu
+            </h2>
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
+              Bez skrivenih troškova - sve što trebate za produktivan radni dan
+            </p>
+          </div>
+
+          <ul className="grid md:grid-cols-2 gap-x-16">
+            {included.map((item, index) => (
+              <li
+                key={index}
+                className="flex items-center gap-4 border-t border-gray-200 py-4"
+              >
+                <FaCheck
+                  className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="text-gray-700">{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
+      {/* Full-bleed photo moment */}
+      <section className="bg-white">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative w-full h-[60vh] overflow-hidden"
+        >
+          <Image
+            src={dnevniImage}
+            alt="Office space"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 pb-10 md:pb-14">
+            <div className="w-[min(92%,1800px)] mx-auto">
+              <div className="mb-4 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/70">
+                  <MdEventAvailable
+                    className="inline w-4 h-4 mr-2 align-[-2px]"
+                    aria-hidden="true"
+                  />
+                  Dostupno danas
+                </span>
+                <span className="h-px w-16 bg-white/30" />
+              </div>
+              <p className="text-white text-2xl md:text-3xl font-bold max-w-2xl">
+                Rezerviraj odmah
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Comparison Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Usporedba
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Zašto dnevni najam?
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Fleksibilnost bez kompromisa
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl p-8">
+          <div className="grid md:grid-cols-2 border-t border-gray-200 pt-12 md:pt-16">
+            <div className="md:pr-12">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
                 Dnevni najam
               </h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                   <span className="text-gray-700">
                     Plaćate samo dane koje koristite
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                   <span className="text-gray-700">Bez dugoročnih obveza</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                   <span className="text-gray-700">
                     Rezervacija 24h unaprijed
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                   <span className="text-gray-700">
                     Fleksibilno otkazivanje
                   </span>
@@ -362,7 +404,7 @@ const DailyRentalPage = () => {
               </ul>
             </div>
 
-            <div className="bg-gray-100 rounded-2xl p-8">
+            <div className="mt-12 md:mt-0 md:border-l border-gray-200 md:pl-12">
               <h3 className="text-2xl font-bold text-gray-400 mb-6">
                 Dugoročni najam
               </h3>
@@ -388,27 +430,34 @@ const DailyRentalPage = () => {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Rezervacija
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Kako funkcionira rezervacija?
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Jednostavno i brzo do vašeg ureda
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12">
-            {steps.map((item, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-block w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6">
+          <div className="grid md:grid-cols-3 gap-x-12 gap-y-10 border-t border-gray-200 pt-12 md:pt-16">
+            {steps.map((item) => (
+              <div key={item.step}>
+                <div className="text-6xl md:text-7xl font-light tracking-tight text-gray-300 tabular-nums">
                   {item.step}
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                <h3 className="mt-4 text-xl font-semibold text-gray-900 mb-2">
                   {item.title}
                 </h3>
-                <p className="text-gray-600">{item.description}</p>
+                <p className="text-gray-500">{item.description}</p>
               </div>
             ))}
           </div>
@@ -416,61 +465,117 @@ const DailyRentalPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src={ctaImage}
-            alt="Desk&Co Background"
-            fill
-            sizes="100vw"
-            className="w-full h-full object-cover"
-          />
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
+      <section className="bg-[#0F1216]">
+        <div className="w-[min(92%,1800px)] mx-auto py-28">
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-16 lg:gap-24 items-start">
+            <div>
+              <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+                  Kontakt
+                </span>
+                <span className="h-px flex-1 bg-white/15" />
+              </div>
 
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Trebate ured danas?
-          </h2>
-          <p className="text-xl text-white/80 mb-12">
-            Provjerite dostupnost i rezervirajte u nekoliko klikova
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={route("bookOffice")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
-                Rezerviraj odmah
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
-            <Link href={route("contact")}>
-              <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black transition-all">
-                Kontaktirajte nas
-              </button>
-            </Link>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+                Trebate ured{" "}
+                <span className="font-editorial italic font-medium">danas</span>?
+              </h2>
+
+              <p className="mt-6 text-lg text-white/60 max-w-xl">
+                Provjerite dostupnost i rezervirajte u nekoliko klikova
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href={route("bookTour")}
+                  className="group inline-flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
+                >
+                  Rezervirajte obilazak
+                  <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                    <BsArrowRight aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link
+                  href={route("contact")}
+                  className="inline-flex items-center justify-center border border-white/40 text-white rounded-full px-6 py-3 font-semibold text-sm hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
+                >
+                  Kontaktirajte nas
+                </Link>
+              </div>
+
+              <p className="mt-8 text-sm text-white/80">
+                Odgovaramo isti radni dan.{" "}
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/80 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+                >
+                  <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
+                  +385 1 7730 093
+                </a>
+              </p>
+            </div>
+
+            <div className="hidden lg:block border-l border-white/10 pl-10 space-y-10">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Obilasci
+                </p>
+                <p className="mt-2 text-white/80">radnim danom 9–16 h</p>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Telefon
+                </p>
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="mt-2 inline-block text-white/80 hover:text-white transition-colors"
+                >
+                  +385 1 7730 093
+                </a>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Adresa
+                </p>
+                <p className="mt-2 text-white/80">Poljačka 56, Zagreb</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16 text-center">
-            Često postavljana pitanja
-          </h2>
-          <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-colors"
-              >
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {faq.q}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Česta pitanja
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Često postavljana{" "}
+              <span className="font-editorial italic font-medium">pitanja</span>
+            </h2>
+            <div>
+              {faqs.map((faq, index) => (
+                <div
+                  key={index}
+                  className="border-t border-gray-200 last:border-b py-7"
+                >
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                    {faq.q}
+                  </h3>
+                  <p className="text-gray-500 leading-relaxed max-w-3xl">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

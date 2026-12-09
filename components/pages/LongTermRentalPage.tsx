@@ -7,13 +7,12 @@ import type { IconType } from "react-icons";
 import { route } from "@/content/routes";
 import { AiOutlineCar } from "react-icons/ai";
 import { HiOutlineUserGroup } from "react-icons/hi";
-import { BsWifi, BsClock, BsArrowRight } from "react-icons/bs";
+import { BsWifi, BsClock, BsArrowRight, BsTelephone } from "react-icons/bs";
 import { FaCheck } from "react-icons/fa";
 import heroImage from "@/assets/images/longTermRent.webp";
 import dugorocniImage from "@/assets/images/longTerm.webp";
 import officeImage1 from "@/assets/images/heroImage.webp";
 import officeImage2 from "@/assets/images/dayRent.webp";
-import ctaImage from "@/assets/images/ctaBackground.webp";
 
 type Feature = {
   icon: IconType;
@@ -29,6 +28,10 @@ type Plan = {
 };
 
 const LongTermRentalPage = () => {
+  const trackPhoneClick = () => {
+    window.dataLayer?.push({ event: "phone_click", location: "long_term_cta" });
+  };
+
   const features: Feature[] = [
     {
       icon: BsClock,
@@ -106,7 +109,7 @@ const LongTermRentalPage = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen flex items-center overflow-hidden">
         <motion.div
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
@@ -124,26 +127,26 @@ const LongTermRentalPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
         </motion.div>
 
-        <div className="relative z-10 text-center px-4 max-w-5xl">
+        <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Dugoročni Najam Ureda
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+          <h1 className="max-w-4xl text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
             Uredski prostori stvoreni za{" "}
             <span className="font-editorial italic font-medium">
               produktivnost
             </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl">
             Privatni uredi za pojedince ili timove na lokaciji povijesne zgrade
             TOZ-a
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
             <Link href={route("bookTour")}>
               <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all flex items-center gap-2">
                 Rezerviraj obilazak
@@ -175,91 +178,105 @@ const LongTermRentalPage = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Prednosti
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Sve što vam treba za uspješan rad
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Profesionalan prostor opremljen za maksimalnu produktivnost
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
-              >
-                <feature.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600">{feature.description}</p>
-              </motion.div>
+          <div className="border-t border-gray-200 pt-12 md:pt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10">
+            {features.map((feature) => (
+              <div key={feature.title}>
+                <div className="flex items-center gap-3 mb-1.5">
+                  <feature.icon
+                    className="w-5 h-5 text-gray-400"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-semibold text-gray-900">
+                    {feature.title}
+                  </h3>
+                </div>
+                <p className="text-gray-500 pl-8">{feature.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Pricing Plans Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Cjenik
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Odaberite veličinu koja vam odgovara
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Fleksibilne opcije za timove svake veličine
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 border-t border-gray-200">
             {plans.map((plan, index) => (
               <div
                 key={index}
-                className={`bg-white rounded-2xl p-8 ${
-                  index === 1
-                    ? "ring-2 ring-black shadow-2xl transform md:scale-105"
-                    : "shadow-lg"
-                }`}
+                className={`flex flex-col px-0 md:px-10 py-10 md:py-12 border-b md:border-b-0 border-gray-200 ${
+                  index > 0 ? "md:border-l" : "md:pl-0"
+                } ${index === 1 ? "bg-gray-50 md:px-10 px-6" : ""}`}
               >
-                {index === 1 && (
-                  <span className="inline-block px-4 py-1 bg-black text-white text-sm font-semibold rounded-full mb-4">
-                    Najpopularnije
-                  </span>
-                )}
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                <p
+                  className={`text-[11px] uppercase tracking-[0.18em] mb-4 ${
+                    index === 1 ? "text-gray-400" : "invisible"
+                  }`}
+                  aria-hidden={index !== 1}
+                >
+                  Najpopularnije
+                </p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
                   {plan.size}
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-5xl font-bold text-gray-900">
+                  <span className="text-4xl md:text-5xl font-bold text-gray-900">
                     {plan.price === "Kontakt" ? plan.price : `${plan.price}€`}
                   </span>
                   {plan.price !== "Kontakt" && (
-                    <span className="text-gray-500">/ mj</span>
+                    <span className="text-sm text-gray-500">/ mj</span>
                   )}
                 </div>
-                <p className="text-gray-600 mb-2">{plan.space}</p>
-                <p className="text-sm text-gray-500 mb-6">{plan.ideal}</p>
-                <Link href={route("bookTour")} className="block">
-                  <button
-                    className={`w-full py-4 rounded-full font-semibold transition-all active:scale-[0.98] ${
+                {plan.space && <p className="text-gray-500 mb-2">{plan.space}</p>}
+                <p className="text-gray-500 mb-8">{plan.ideal}</p>
+                <div className="mt-auto">
+                  <Link
+                    href={route("bookTour")}
+                    className={`inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold text-sm active:scale-[0.98] transition-all ${
                       index === 1
                         ? "bg-black text-white hover:bg-gray-800"
-                        : "bg-gray-100 text-gray-900 hover:bg-gray-200"
+                        : "border border-gray-300 text-gray-900 hover:border-gray-900"
                     }`}
                   >
                     {plan.price === "Kontakt"
                       ? "Kontaktirajte nas"
                       : "Rezervirajte"}
-                  </button>
-                </Link>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -267,86 +284,135 @@ const LongTermRentalPage = () => {
       </section>
 
       {/* What's Included Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Sve uključeno
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                 Sve uključeno u cijenu
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg text-gray-500 mb-10 max-w-xl">
                 Nema skrivenih troškova. Sve što trebate za rad dolazi
                 standardno.
               </p>
-              <ul className="space-y-4">
+              <ul>
                 {included.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
-                      <FaCheck className="w-3 h-3 text-green-600" />
-                    </div>
-                    <span className="text-lg text-gray-700">{item}</span>
+                  <li
+                    key={index}
+                    className="flex items-center gap-4 border-t border-gray-200 last:border-b py-4"
+                  >
+                    <FaCheck
+                      className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative col-span-2 h-64 rounded-2xl overflow-hidden"
+                className="col-span-2"
               >
-                <Image
-                  src={officeImage1}
-                  alt="Office space"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative h-72 rounded-sm overflow-hidden">
+                  <Image
+                    src={officeImage2}
+                    alt="Office detail"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Privatni uredi — opremljeni Haworth namještajem
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
+                className="col-span-2"
               >
-                <Image
-                  src={officeImage2}
-                  alt="Office detail"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
-              >
-                <Image
-                  src={dugorocniImage}
-                  alt="Office amenities"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative h-72 rounded-sm overflow-hidden">
+                  <Image
+                    src={dugorocniImage}
+                    alt="Office amenities"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Dugoročni najam — za timove ili pojedince
+                </p>
               </motion.div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Full-bleed photo moment */}
+      <section className="bg-white">
+        <div className="relative w-full h-[60vh] overflow-hidden">
+          <Image
+            src={officeImage1}
+            alt="Office space"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 pb-10 md:pb-14">
+            <div className="w-[min(92%,1800px)] mx-auto">
+              <div className="mb-4 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/70">
+                  Prostor
+                </span>
+                <span className="h-px w-16 bg-white/30" />
+              </div>
+              <p className="text-white text-2xl md:text-3xl font-bold max-w-2xl">
+                Privatni uredi u povijesnoj zgradi TOZ-a
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Location Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="bg-gray-300 h-96 rounded-2xl overflow-hidden">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Lokacija
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Lokacija u srcu Zagreba
+            </h2>
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
+              Povijest susreće inovaciju u legendarnoj zgradi TOZ-a na Ilici
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <div className="relative h-96 rounded-sm overflow-hidden">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.0576798808734!2d15.914419476765104!3d45.81010321029227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765d120c219c8b9%3A0xc66cfb2dca595e0b!2sDesk%26Co!5e0!3m2!1sen!2shr!4v1772107248794!5m2!1sen!2shr"
                   width="100%"
@@ -357,42 +423,33 @@ const LongTermRentalPage = () => {
                   title="TOZ Location"
                 ></iframe>
               </div>
+              <p className="mt-3 text-sm text-gray-500">
+                Desk&Co — Poljačka 56, Zagreb
+              </p>
             </div>
 
-            <div className="order-1 lg:order-2">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Lokacija u srcu Zagreba
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Povijest susreće inovaciju u legendarnoj zgradi TOZ-a na Ilici
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-sm font-bold">1</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">
-                      minuta od Autobusne stanice Roginina
-                    </p>
-                    <p className="text-gray-600">
-                      Odlična povezanost javnim prijevozom
-                    </p>
-                  </div>
+            <div className="grid sm:grid-cols-2 border-t border-gray-200 pt-10 gap-x-12 gap-y-10">
+              <div>
+                <div className="text-6xl md:text-7xl font-light tracking-tight text-gray-900 tabular-nums">
+                  1
                 </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-sm font-bold">4</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">
-                      minute od stanice za vlak
-                    </p>
-                    <p className="text-gray-600">
-                      Odlična povezanost javnim prijevozom
-                    </p>
-                  </div>
+                <p className="mt-3 font-semibold text-gray-900">
+                  minuta od Autobusne stanice Roginina
+                </p>
+                <p className="mt-1 text-gray-500">
+                  Odlična povezanost javnim prijevozom
+                </p>
+              </div>
+              <div>
+                <div className="text-6xl md:text-7xl font-light tracking-tight text-gray-900 tabular-nums">
+                  4
                 </div>
+                <p className="mt-3 font-semibold text-gray-900">
+                  minute od stanice za vlak
+                </p>
+                <p className="mt-1 text-gray-500">
+                  Odlična povezanost javnim prijevozom
+                </p>
               </div>
             </div>
           </div>
@@ -400,62 +457,118 @@ const LongTermRentalPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-28 bg-[#3446AF] text-white relative overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src={ctaImage}
-            alt="Desk&Co Background"
-            fill
-            sizes="100vw"
-            className="w-full h-full object-cover"
-          />
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
+      <section className="bg-[#0F1216]">
+        <div className="w-[min(92%,1800px)] mx-auto py-28">
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-16 lg:gap-24 items-start">
+            <div>
+              <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+                  Kontakt
+                </span>
+                <span className="h-px flex-1 bg-white/15" />
+              </div>
 
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Spremni za preseliti ured?
-          </h2>
-          <p className="text-xl text-white/80 mb-12">
-            Zakažite besplatno razgledavanje i otkrijte savršen prostor za vaš
-            tim
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={route("bookTour")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all flex items-center gap-2">
-                Rezerviraj obilazak
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
-            <Link href={route("contact")}>
-              <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all">
-                Kontaktirajte nas
-              </button>
-            </Link>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+                Spremni za preseliti{" "}
+                <span className="font-editorial italic font-medium">ured</span>?
+              </h2>
+
+              <p className="mt-6 text-lg text-white/60 max-w-xl">
+                Zakažite besplatno razgledavanje i otkrijte savršen prostor za
+                vaš tim
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href={route("bookTour")}
+                  className="group inline-flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
+                >
+                  Rezerviraj obilazak
+                  <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                    <BsArrowRight aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link
+                  href={route("contact")}
+                  className="inline-flex items-center justify-center border border-white/40 text-white rounded-full px-6 py-3 font-semibold text-sm hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
+                >
+                  Kontaktirajte nas
+                </Link>
+              </div>
+
+              <p className="mt-8 text-sm text-white/80">
+                Odgovaramo isti radni dan.{" "}
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/80 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+                >
+                  <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
+                  +385 1 7730 093
+                </a>
+              </p>
+            </div>
+
+            <div className="hidden lg:block border-l border-white/10 pl-10 space-y-10">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Obilasci
+                </p>
+                <p className="mt-2 text-white/80">radnim danom 9–16 h</p>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Telefon
+                </p>
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="mt-2 inline-block text-white/80 hover:text-white transition-colors"
+                >
+                  +385 1 7730 093
+                </a>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Adresa
+                </p>
+                <p className="mt-2 text-white/80">Poljačka 56, Zagreb</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16 text-center">
-            Često postavljana pitanja
-          </h2>
-          <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-colors"
-              >
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {faq.q}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Česta pitanja
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Često postavljana{" "}
+              <span className="font-editorial italic font-medium">pitanja</span>
+            </h2>
+            <div>
+              {faqs.map((faq, index) => (
+                <div
+                  key={index}
+                  className="border-t border-gray-200 last:border-b py-7"
+                >
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                    {faq.q}
+                  </h3>
+                  <p className="text-gray-500 leading-relaxed max-w-3xl">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

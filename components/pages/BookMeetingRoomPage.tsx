@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import type { IconType } from "react-icons";
-import { BsDisplay, BsClock, BsCheckCircle, BsCalendar3 } from "react-icons/bs";
+import { BsDisplay, BsClock, BsCheckCircle } from "react-icons/bs";
 import { HiOutlineUserGroup } from "react-icons/hi";
 import { TbPresentation } from "react-icons/tb";
 import { FaCoffee } from "react-icons/fa";
 import OfficeRndEmbed from "@/components/embeds/OfficeRndEmbed";
+import heroImage from "@/assets/images/meetingRoom.webp";
 
 const MEETING_ROOMS_BOOKING_URL =
   "https://e-commerce.officernd.com/deskandco/search-results?type=meeting_room&listingType=resource&minPrice=0&maxPrice=500&periodStart=2025-10-17T06%3A30%3A00.000Z&periodEnd=2025-10-17T07%3A30%3A00.000Z&language=en-us";
@@ -18,6 +20,20 @@ type IconCard = {
 };
 
 const BookMeetingRoomPage = () => {
+  const trackPhoneClick = () => {
+    window.dataLayer?.push({
+      event: "phone_click",
+      location: "book_meeting_room",
+    });
+  };
+
+  const trackEmailClick = () => {
+    window.dataLayer?.push({
+      event: "email_click",
+      location: "book_meeting_room",
+    });
+  };
+
   const features: IconCard[] = [
     {
       icon: BsDisplay,
@@ -54,183 +70,222 @@ const BookMeetingRoomPage = () => {
     },
   ];
 
+  const info = [
+    {
+      title: "Radno vrijeme",
+      description:
+        "Sobe za sastanke dostupne su radnim danima od 8:00 do 17:00h.",
+    },
+    {
+      title: "Otkazivanje",
+      description: "Besplatno otkazivanje uz obavijest 4 sata unaprijed.",
+    },
+    {
+      title: "Catering",
+      description: "Naručite prilikom rezervacije ili dan unaprijed.",
+    },
+  ];
+
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-12">
-            <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
+      {/* Hero — dark image, shell, left */}
+      <section className="relative overflow-hidden bg-[#0F1216]">
+        <motion.div
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={heroImage}
+            alt="Soba za sastanke u Desk&Co"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/40" />
+        </motion.div>
+
+        <div className="relative z-10 w-[min(92%,1800px)] mx-auto pt-40 pb-16 md:pt-52 md:pb-24">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-white/60">
               Rezervacija meeting prostorija
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Rezervirajte sobu za{" "}
+            <span className="h-px flex-1 bg-white/15" />
+          </div>
+
+          <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight max-w-4xl">
+            Rezervirajte sobu za{" "}
+            <span className="font-editorial italic font-medium">sastanak</span>
+          </h1>
+          <p className="mt-6 text-xl text-white/70 max-w-2xl">
+            Profesionalno opremljene sobe za sastanke do 8 osoba. Rezervirajte
+            po satu.
+          </p>
+        </div>
+      </section>
+
+      {/* Booking — clean full-width shell block */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Rezervacija
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Odaberite datum i{" "}
               <span className="font-editorial italic font-medium">
-                sastanak
+                vrijeme
               </span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Profesionalno opremljene sobe za sastanke do 8 osoba.
-              Rezervirajte po satu.
+            </h2>
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
+              Provjerite dostupnost i rezervirajte trenutno
             </p>
           </div>
 
-          {/* Capacity Info */}
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            {capacity.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 text-center shadow-sm"
-              >
-                <item.icon className="w-10 h-10 text-gray-900 mx-auto mb-3" />
-                <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.description}</p>
-              </motion.div>
+          {/* Capacity — typographic list */}
+          <div className="border-t border-gray-200 py-10 md:py-12 grid sm:grid-cols-3 gap-x-12 gap-y-8">
+            {capacity.map((item) => (
+              <div key={item.title}>
+                <div className="flex items-center gap-3 mb-1.5">
+                  <item.icon
+                    className="w-5 h-5 text-gray-400"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                </div>
+                <p className="text-gray-500 pl-8">{item.description}</p>
+              </div>
             ))}
           </div>
 
-          {/* Equipment Features */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm mb-8">
-            <h3 className="text-center text-lg font-bold text-gray-900 mb-4">
+          {/* Equipment — typographic list */}
+          <div className="border-t border-gray-200 py-10 md:py-12 mb-10 md:mb-12">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-6">
               Što je uključeno?
-            </h3>
-            <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
-              {features.map((feature, index) => (
-                <div key={index} className="text-center">
-                  <feature.icon className="w-8 h-8 text-gray-900 mx-auto mb-2" />
-                  <p className="font-semibold text-sm text-gray-900">
-                    {feature.title}
-                  </p>
-                  <p className="text-xs text-gray-600">
-                    {feature.description}
-                  </p>
+            </p>
+            <div className="grid sm:grid-cols-3 gap-x-12 gap-y-8">
+              {features.map((feature) => (
+                <div key={feature.title}>
+                  <div className="flex items-center gap-3 mb-1.5">
+                    <feature.icon
+                      className="w-5 h-5 text-gray-400"
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-semibold text-gray-900">
+                      {feature.title}
+                    </h3>
+                  </div>
+                  <p className="text-gray-500 pl-8">{feature.description}</p>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Booking System Section */}
-      <section className="pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="bg-gray-50 rounded-3xl p-6 md:p-8 shadow-xl">
-            <div className="text-center mb-6">
-              <BsCalendar3 className="w-10 h-10 text-gray-900 mx-auto mb-3" />
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                Odaberite datum i vrijeme
-              </h2>
-              <p className="text-gray-600">
-                Provjerite dostupnost i rezervirajte trenutno
-              </p>
-            </div>
-
-            {/* iframe Container */}
+          {/* Embed — hairline-framed container */}
+          <div className="border border-gray-200 rounded-sm p-2 md:p-3">
             <OfficeRndEmbed
               src={MEETING_ROOMS_BOOKING_URL}
               title="Meeting Rooms Booking"
             />
+          </div>
 
-            {/* Help Text */}
-            <div className="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
-              <p className="text-sm text-gray-700 text-center">
-                💡 <strong>Savjet:</strong> Minimalno trajanje rezervacije je 1
-                sat. Za sastanke duže od 4 sata preporučujemo catering.
-                Kontakt:{" "}
-                <a
-                  href="tel:+38517730093"
-                  onClick={() =>
-                    window.dataLayer?.push({
-                      event: "phone_click",
-                      location: "book_meeting_room",
-                    })
-                  }
-                  className="text-blue-600 hover:underline"
-                >
-                  +385 1 7730 093
-                </a>
-              </p>
+          {/* Reassurance line */}
+          <p className="mt-6 text-sm text-gray-500">
+            <strong className="text-gray-900">Savjet:</strong> Minimalno
+            trajanje rezervacije je 1 sat. Za sastanke duže od 4 sata
+            preporučujemo catering. Kontakt:{" "}
+            <a
+              href="tel:+38517730093"
+              onClick={trackPhoneClick}
+              className="font-semibold text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors"
+            >
+              +385 1 7730 093
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* Additional info — typographic hairline rows */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Informacije
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 md:mb-16">
+            Dodatne{" "}
+            <span className="font-editorial italic font-medium">
+              informacije
+            </span>
+          </h2>
+
+          <div>
+            {info.map((item) => (
+              <div
+                key={item.title}
+                className="border-t border-gray-200 py-7 md:py-8 grid md:grid-cols-[18rem_1fr] gap-2 md:gap-12"
+              >
+                <h3 className="text-xl font-bold text-gray-900">
+                  {item.title}
+                </h3>
+                <p className="text-gray-500">{item.description}</p>
+              </div>
+            ))}
+
+            {/* Help row */}
+            <div className="border-t border-b border-gray-200 py-7 md:py-8 grid md:grid-cols-[18rem_1fr] gap-2 md:gap-12">
+              <h3 className="text-xl font-bold text-gray-900">
+                Trebate pomoć pri rezervaciji?
+              </h3>
+              <div>
+                <p className="text-gray-500 mb-3">
+                  Naša recepcija dostupna je za sva pitanja
+                </p>
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+                  <a
+                    href="tel:+38517730093"
+                    onClick={trackPhoneClick}
+                    className="font-semibold text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors"
+                  >
+                    Nazovi nas
+                  </a>
+                  <a
+                    href="mailto:recepcija@desknco.com"
+                    onClick={trackEmailClick}
+                    className="font-semibold text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors"
+                  >
+                    Pošalji email
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Additional Info Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 text-center">
-            Dodatne informacije
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Radno vrijeme
-              </h3>
-              <p className="text-gray-600">
-                Sobe za sastanke dostupne su radnim danima od 8:00 do 17:00h.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Otkazivanje
-              </h3>
-              <p className="text-gray-600">
-                Besplatno otkazivanje uz obavijest 4 sata unaprijed.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Catering
-              </h3>
-              <p className="text-gray-600">
-                Naručite prilikom rezervacije ili dan unaprijed.
-              </p>
-            </div>
-          </div>
-
-          {/* Contact CTA */}
-          <div className="mt-8 bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-8 text-center">
-            <h3 className="text-2xl font-bold mb-3">
-              Trebate pomoć pri rezervaciji?
-            </h3>
-            <p className="text-white/80 mb-6">
-              Naša recepcija dostupna je za sva pitanja
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+38517730093"
-                onClick={() =>
-                  window.dataLayer?.push({
-                    event: "phone_click",
-                    location: "book_meeting_room",
-                  })
-                }
-              >
-                <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all active:scale-[0.98]">
-                  Nazovi nas
-                </button>
-              </a>
-              <a
-                href="mailto:recepcija@desknco.com"
-                onClick={() =>
-                  window.dataLayer?.push({
-                    event: "email_click",
-                    location: "book_meeting_room",
-                  })
-                }
-              >
-                <button className="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition-all">
-                  Pošalji email
-                </button>
-              </a>
-            </div>
-          </div>
+      {/* Slim dark strip — closes dark into footer */}
+      <section className="bg-[#0F1216] py-10">
+        <div className="w-[min(92%,1800px)] mx-auto flex items-center gap-4">
+          <p className="text-white/60">
+            Radije telefonom?{" "}
+            <a
+              href="tel:+38517730093"
+              onClick={trackPhoneClick}
+              className="font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+            >
+              +385 1 7730 093
+            </a>
+          </p>
+          <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
         </div>
       </section>
     </>

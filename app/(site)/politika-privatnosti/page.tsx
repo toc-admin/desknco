@@ -8,21 +8,33 @@ export const metadata = pageMetadata("privacy", "hr", {
     "Politika privatnosti Desk&Co - Saznajte kako prikupljamo, koristimo i štitimo vaše osobne podatke.",
 });
 
+const linkClass =
+  "text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors";
+
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white py-32 px-4 md:px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-          Politika Privatnosti
+    <div className="bg-white pt-36 pb-24 md:pb-32">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Kicker */}
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            Pravno
+          </span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+          Politika{" "}
+          <span className="font-editorial italic font-medium">Privatnosti</span>
         </h1>
 
-        <p className="text-gray-600 mb-8">
+        <p className="mt-6 text-sm text-gray-500">
           Posljednje ažurirano: {new Date().toLocaleDateString("hr-HR")}
         </p>
 
-        <div className="space-y-8 text-gray-700 leading-relaxed">
+        <div className="mt-14 md:mt-16 max-w-3xl space-y-12 text-gray-600 leading-relaxed">
           {/* Section 1 - Updated */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Uvod</h2>
             <p>
               The Office Company d.o.o., vlasnik brenda Desk&Co ("mi", "naš"
@@ -34,7 +46,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 2 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               2. Podaci koje prikupljamo
             </h2>
@@ -43,26 +55,26 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Osobni identifikacijski podaci:</strong> Ime, prezime,
+                <strong className="text-gray-900">Osobni identifikacijski podaci:</strong> Ime, prezime,
                 email adresa, broj telefona
               </li>
               <li>
-                <strong>Poslovni podaci:</strong> Naziv tvrtke, adresa, OIB
+                <strong className="text-gray-900">Poslovni podaci:</strong> Naziv tvrtke, adresa, OIB
                 (ako je primjenjivo)
               </li>
               <li>
-                <strong>Tehnički podaci:</strong> IP adresa, vrsta
+                <strong className="text-gray-900">Tehnički podaci:</strong> IP adresa, vrsta
                 preglednika, operativni sustav
               </li>
               <li>
-                <strong>Podaci o korištenju:</strong> Informacije o tome kako
+                <strong className="text-gray-900">Podaci o korištenju:</strong> Informacije o tome kako
                 koristite našu web stranicu
               </li>
             </ul>
           </section>
 
           {/* Section 3 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               3. Kako koristimo vaše podatke
             </h2>
@@ -82,7 +94,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 4 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               4. Pravna osnova za obradu podataka
             </h2>
@@ -96,7 +108,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 5 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               5. Dijeljenje podataka
             </h2>
@@ -116,7 +128,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 6 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               6. Kolačići (Cookies)
             </h2>
@@ -125,7 +137,7 @@ export default function PrivacyPolicyPage() {
               iskustva. Kolačići su male tekstualne datoteke koje se
               pohranjuju na vašem uređaju. Možete kontrolirati i/ili izbrisati
               kolačiće prema želji. Više informacija potražite u našoj{" "}
-              <Link href={route("cookies")} className="text-blue-600 underline">
+              <Link href={route("cookies")} className={linkClass}>
                 Politici kolačića
               </Link>
               .
@@ -133,7 +145,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 7 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               7. Vaša prava
             </h2>
@@ -143,43 +155,40 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Pravo pristupa:</strong> Možete zatražiti kopiju
+                <strong className="text-gray-900">Pravo pristupa:</strong> Možete zatražiti kopiju
                 svojih osobnih podataka
               </li>
               <li>
-                <strong>Pravo na ispravak:</strong> Možete zatražiti ispravak
+                <strong className="text-gray-900">Pravo na ispravak:</strong> Možete zatražiti ispravak
                 netočnih podataka
               </li>
               <li>
-                <strong>Pravo na brisanje:</strong> Možete zatražiti brisanje
+                <strong className="text-gray-900">Pravo na brisanje:</strong> Možete zatražiti brisanje
                 svojih podataka
               </li>
               <li>
-                <strong>Pravo na ograničenje obrade:</strong> Možete zatražiti
+                <strong className="text-gray-900">Pravo na ograničenje obrade:</strong> Možete zatražiti
                 ograničenje obrade
               </li>
               <li>
-                <strong>Pravo na prenosivost:</strong> Možete zatražiti
+                <strong className="text-gray-900">Pravo na prenosivost:</strong> Možete zatražiti
                 prijenos podataka
               </li>
               <li>
-                <strong>Pravo na prigovor:</strong> Možete prigovoriti obradi
+                <strong className="text-gray-900">Pravo na prigovor:</strong> Možete prigovoriti obradi
                 vaših podataka
               </li>
             </ul>
             <p className="mt-4">
               Za ostvarivanje svojih prava, kontaktirajte nas na:{" "}
-              <a
-                href="mailto:recepcija@desknco.com"
-                className="text-blue-600 underline"
-              >
+              <a href="mailto:recepcija@desknco.com" className={linkClass}>
                 recepcija@desknco.com
               </a>
             </p>
           </section>
 
           {/* Section 8 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               8. Sigurnost podataka
             </h2>
@@ -192,7 +201,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 9 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               9. Zadržavanje podataka
             </h2>
@@ -204,7 +213,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 10 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               10. Promjene politike privatnosti
             </h2>
@@ -216,7 +225,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* Section 11 - Updated Contact */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               11. Kontakt
             </h2>
@@ -224,25 +233,22 @@ export default function PrivacyPolicyPage() {
               Za sva pitanja ili zabrinutosti vezane uz ovu politiku
               privatnosti, kontaktirajte nas:
             </p>
-            <div className="bg-gray-50 p-6 rounded-lg">
+            <div className="bg-gray-50 p-6 rounded-sm">
               <p>
-                <strong>The Office Company d.o.o.</strong>
+                <strong className="text-gray-900">The Office Company d.o.o.</strong>
               </p>
               <p>Desk&Co</p>
               <p>Poljačka 56, Zagreb, Hrvatska</p>
               <p>OIB: 38758888066</p>
               <p>
                 Email:{" "}
-                <a
-                  href="mailto:recepcija@desknco.com"
-                  className="text-blue-600 underline"
-                >
+                <a href="mailto:recepcija@desknco.com" className={linkClass}>
                   recepcija@desknco.com
                 </a>
               </p>
               <p>Telefon: +385 1 7730 093</p>
             </div>
-            <p className="mt-4 text-sm text-gray-600">
+            <p className="mt-4 text-sm text-gray-500">
               Voditelj obrade podataka: The Office Company d.o.o.
             </p>
           </section>

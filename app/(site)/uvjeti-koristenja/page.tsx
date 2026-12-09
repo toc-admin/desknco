@@ -6,20 +6,32 @@ export const metadata = pageMetadata("terms", "hr", {
     "Uvjeti korištenja Desk&Co - Pročitajte uvjete i pravila korištenja naših usluga.",
 });
 
+const linkClass =
+  "text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors";
+
 export default function TermsOfServicePage() {
   return (
-    <div className="bg-white py-32 px-4 md:px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-          Uvjeti Korištenja
+    <div className="bg-white pt-36 pb-24 md:pb-32">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Kicker */}
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            Pravno
+          </span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+          Uvjeti{" "}
+          <span className="font-editorial italic font-medium">Korištenja</span>
         </h1>
 
-        <p className="text-gray-600 mb-8">
+        <p className="mt-6 text-sm text-gray-500">
           Posljednje ažurirano: {new Date().toLocaleDateString("hr-HR")}
         </p>
 
-        <div className="space-y-8 text-gray-700 leading-relaxed">
-          <section>
+        <div className="mt-14 md:mt-16 max-w-3xl space-y-12 text-gray-600 leading-relaxed">
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               1. Prihvaćanje uvjeta
             </h2>
@@ -31,7 +43,7 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               2. Opis usluga
             </h2>
@@ -45,7 +57,7 @@ export default function TermsOfServicePage() {
             </ul>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               3. Registracija i račun
             </h2>
@@ -57,7 +69,7 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               4. Rezervacije i otkazivanja
             </h2>
@@ -81,7 +93,7 @@ export default function TermsOfServicePage() {
             </ul>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               5. Plaćanje
             </h2>
@@ -93,7 +105,7 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               6. Pravila ponašanja
             </h2>
@@ -107,7 +119,7 @@ export default function TermsOfServicePage() {
             </ul>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               7. Odgovornost
             </h2>
@@ -118,7 +130,7 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               8. Intelektualno vlasništvo
             </h2>
@@ -129,7 +141,7 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               9. Izmjene uvjeta
             </h2>
@@ -139,26 +151,23 @@ export default function TermsOfServicePage() {
             </p>
           </section>
 
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               10. Kontakt
             </h2>
             <p className="mb-4">
               Za pitanja o ovim uvjetima korištenja, kontaktirajte nas:
             </p>
-            <div className="bg-gray-50 p-6 rounded-lg">
+            <div className="bg-gray-50 p-6 rounded-sm">
               <p>
-                <strong>The Office Company d.o.o.</strong>
+                <strong className="text-gray-900">The Office Company d.o.o.</strong>
               </p>
               <p>Desk&Co</p>
               <p>Poljačka 56, Zagreb, Hrvatska</p>
               <p>OIB: 38758888066</p>
               <p>
                 Email:{" "}
-                <a
-                  href="mailto:recepcija@desknco.com"
-                  className="text-blue-600 underline"
-                >
+                <a href="mailto:recepcija@desknco.com" className={linkClass}>
                   recepcija@desknco.com
                 </a>
               </p>

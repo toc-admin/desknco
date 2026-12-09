@@ -19,7 +19,6 @@ import heroImage from "@/assets/images/office.webp";
 import receptionImage from "@/assets/images/reception.webp";
 import officeDetailImage from "@/assets/images/dnc-05.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
-import ctaImage from "@/assets/images/ctaBackground.webp";
 
 type IncludedItem = {
   icon: IconType;
@@ -193,7 +192,7 @@ const ServicedOfficesPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75"></div>
         </motion.div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-12 text-left">
+        <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Flex Office · Zgrada TOZ-a
@@ -243,14 +242,21 @@ const ServicedOfficesPage = () => {
       </section>
 
       {/* What is a serviced office */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Flex Office
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
                 Što znači servisirani ured?
               </h2>
-              <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+              <div className="space-y-6 text-lg text-gray-600 leading-relaxed max-w-2xl">
                 <p>
                   Servisirani ured (flex office) potpuno je opremljen ured koji
                   unajmljujete kao gotovu uslugu: namještaj, internet, režije,
@@ -309,51 +315,62 @@ const ServicedOfficesPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative col-span-2 h-64 rounded-2xl overflow-hidden"
+                className="col-span-2"
               >
-                <Image
-                  src={receptionImage}
-                  alt="Recepcija Desk&Co servisiranih ureda"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative h-72 rounded-sm overflow-hidden">
+                  <Image
+                    src={receptionImage}
+                    alt="Recepcija Desk&Co servisiranih ureda"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Recepcija Desk&Co — prijem klijenata i pošte
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
               >
-                <Image
-                  src={officeDetailImage}
-                  alt="Opremljeni ured u Desk&Co"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative aspect-[4/5] rounded-sm overflow-hidden">
+                  <Image
+                    src={officeDetailImage}
+                    alt="Opremljeni ured u Desk&Co"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">Opremljeni ured</p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
               >
-                <Image
-                  src={clubImage}
-                  alt="Zajednički prostori zgrade TOZ-a"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative aspect-[4/5] rounded-sm overflow-hidden">
+                  <Image
+                    src={clubImage}
+                    alt="Zajednički prostori zgrade TOZ-a"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Zajednički prostori zgrade TOZ-a
+                </p>
               </motion.div>
             </div>
           </div>
@@ -361,86 +378,135 @@ const ServicedOfficesPage = () => {
       </section>
 
       {/* All included grid */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Sve uključeno
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Sve uključeno u jednu cijenu
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Opremljeni ured bez skrivenih troškova — ovo dobivate standardno,
               svaki mjesec
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {included.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.05 }}
-                className="group bg-white rounded-2xl p-8 hover:shadow-lg transition-all"
-              >
-                <item.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600">{item.description}</p>
-              </motion.div>
+          <div className="border-t border-gray-200 pt-12 md:pt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10">
+            {included.map((item) => (
+              <div key={item.title}>
+                <div className="flex items-center gap-3 mb-1.5">
+                  <item.icon
+                    className="w-5 h-5 text-gray-400"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                </div>
+                <p className="text-gray-500 pl-8">{item.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Full-bleed photo moment */}
+      <section className="bg-white">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative w-full h-[60vh] overflow-hidden"
+        >
+          <Image
+            src={heroImage}
+            alt="Servisirani uredi u zgradi TOZ-a"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 pb-10 md:pb-14">
+            <div className="w-[min(92%,1800px)] mx-auto">
+              <div className="mb-4 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/70">
+                  Prostor
+                </span>
+                <span className="h-px w-16 bg-white/30" />
+              </div>
+              <p className="text-white text-2xl md:text-3xl font-bold max-w-2xl">
+                Servisirani uredi u zgradi TOZ-a — useljenje odmah
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Serviced vs classic comparison */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Usporedba
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Servisirani ured vs klasični najam
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Usporedba koja najbolje objašnjava zašto tvrtke sve češće biraju
               flex office model
             </p>
           </div>
 
-          <div className="space-y-6">
-            {compareRows.map((row, index) => (
+          <div>
+            {compareRows.map((row) => (
               <div
-                key={index}
-                className="grid md:grid-cols-[200px_1fr_1fr] gap-4 md:gap-8 bg-gray-50 rounded-2xl p-6 md:p-8"
+                key={row.label}
+                className="grid md:grid-cols-[200px_1fr_1fr] gap-4 md:gap-12 border-t border-gray-200 last:border-b py-8"
               >
-                <p className="font-bold text-gray-900 text-lg">{row.label}</p>
+                <p className="font-semibold text-gray-900 text-lg">
+                  {row.label}
+                </p>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
-                    <FaCheck className="w-3 h-3 text-green-600" />
-                  </div>
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-1">
                       Servisirani ured
                     </p>
                     <p className="text-gray-700">{row.serviced}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center mt-0.5">
-                    <span className="text-gray-500 text-xs font-bold">×</span>
-                  </div>
+                  <span
+                    className="text-gray-400 text-sm font-bold mt-0.5"
+                    aria-hidden="true"
+                  >
+                    ×
+                  </span>
                   <div>
-                    <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-1">
                       Klasični najam
                     </p>
-                    <p className="text-gray-700">{row.classic}</p>
+                    <p className="text-gray-500">{row.classic}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto text-center mt-12">
+          <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mt-12 md:mt-16">
             Kad se zbroje svi troškovi — opremanje, režije, čišćenje,
             internet, održavanje i vrijeme koje tim izgubi na administraciju —
             servisirani ured u pravilu izlazi povoljnije od klasičnog najma za
@@ -453,13 +519,20 @@ const ServicedOfficesPage = () => {
       </section>
 
       {/* Pricing */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Cjenik
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Cjenik servisiranih ureda
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-md md:text-right">
               Jedna mjesečna cijena za sve — bez režija, bez opremanja, bez
               iznenađenja. Treba vam prostor za klijente? Stanari imaju popust
               na{" "}
@@ -473,46 +546,48 @@ const ServicedOfficesPage = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 border-t border-gray-200">
             {plans.map((plan, index) => (
               <div
-                key={index}
-                className={`bg-white rounded-2xl p-8 ${
-                  index === 1
-                    ? "ring-2 ring-black shadow-2xl transform md:scale-105"
-                    : "shadow-lg"
-                }`}
+                key={plan.size}
+                className={`flex flex-col px-0 md:px-10 py-10 md:py-12 border-b md:border-b-0 border-gray-200 ${
+                  index > 0 ? "md:border-l" : "md:pl-0"
+                } ${index === 1 ? "bg-gray-50 md:px-10 px-6" : ""}`}
               >
-                {index === 1 && (
-                  <span className="inline-block px-4 py-1 bg-black text-white text-sm font-semibold rounded-full mb-4">
-                    Najpopularnije
-                  </span>
-                )}
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                <p
+                  className={`text-[11px] uppercase tracking-[0.18em] mb-4 ${
+                    index === 1 ? "text-gray-400" : "invisible"
+                  }`}
+                  aria-hidden={index !== 1}
+                >
+                  Najpopularnije
+                </p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
                   {plan.size}
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-5xl font-bold text-gray-900">
+                  <span className="text-4xl md:text-5xl font-bold text-gray-900">
                     {plan.price === "Kontakt" ? plan.price : `${plan.price} €`}
                   </span>
                   {plan.price !== "Kontakt" && (
-                    <span className="text-gray-500">/ mj</span>
+                    <span className="text-sm text-gray-500">/ mj</span>
                   )}
                 </div>
-                <p className="text-sm text-gray-500 mb-6">{plan.ideal}</p>
-                <Link href={route("bookTour")} className="block">
-                  <button
-                    className={`w-full py-4 rounded-full font-semibold transition-all ${
+                <p className="text-gray-500 mb-8">{plan.ideal}</p>
+                <div className="mt-auto">
+                  <Link
+                    href={route("bookTour")}
+                    className={`inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold text-sm active:scale-[0.98] transition-all ${
                       index === 1
                         ? "bg-black text-white hover:bg-gray-800"
-                        : "bg-gray-100 text-gray-900 hover:bg-gray-200"
+                        : "border border-gray-300 text-gray-900 hover:border-gray-900"
                     }`}
                   >
                     {plan.price === "Kontakt"
                       ? "Kontaktirajte nas"
                       : "Rezervirajte obilazak"}
-                  </button>
-                </Link>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -520,60 +595,102 @@ const ServicedOfficesPage = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 bg-white">
-        <FaqComponent
-          title="Često postavljana pitanja o servisiranim uredima"
-          faqs={faqs}
-        />
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Česta pitanja
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+          <FaqComponent
+            title="Često postavljana pitanja o servisiranim uredima"
+            faqs={faqs}
+          />
+        </div>
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={ctaImage}
-            alt="Desk&Co Background"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
+      <section className="bg-[#0F1216]">
+        <div className="w-[min(92%,1800px)] mx-auto py-28">
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-16 lg:gap-24 items-start">
+            <div>
+              <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+                  Kontakt
+                </span>
+                <span className="h-px flex-1 bg-white/15" />
+              </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-            Uselite u svoj novi ured ovaj mjesec
-          </h2>
-          <p className="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
-            Rezervirajte besplatan obilazak i uvjerite se zašto tvrtke biraju
-            servisirane urede u zgradi TOZ-a
-          </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+                Uselite u svoj novi{" "}
+                <span className="font-editorial italic font-medium">ured</span>{" "}
+                ovaj mjesec
+              </h2>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={route("bookTour")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center gap-2">
-                Rezervirajte obilazak
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
-            <Link href={route("contact")}>
-              <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300">
-                Kontaktirajte nas
-              </button>
-            </Link>
+              <p className="mt-6 text-lg text-white/60 max-w-xl">
+                Rezervirajte besplatan obilazak i uvjerite se zašto tvrtke
+                biraju servisirane urede u zgradi TOZ-a
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href={route("bookTour")}
+                  className="group inline-flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
+                >
+                  Rezervirajte obilazak
+                  <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                    <BsArrowRight aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link
+                  href={route("contact")}
+                  className="inline-flex items-center justify-center border border-white/40 text-white rounded-full px-6 py-3 font-semibold text-sm hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
+                >
+                  Kontaktirajte nas
+                </Link>
+              </div>
+
+              <p className="mt-8 text-sm text-white/80">
+                Odgovaramo isti radni dan.{" "}
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/80 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+                >
+                  <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
+                  +385 1 7730 093
+                </a>
+              </p>
+            </div>
+
+            <div className="hidden lg:block border-l border-white/10 pl-10 space-y-10">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Obilasci
+                </p>
+                <p className="mt-2 text-white/80">radnim danom 9–16 h</p>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Telefon
+                </p>
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="mt-2 inline-block text-white/80 hover:text-white transition-colors"
+                >
+                  +385 1 7730 093
+                </a>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Adresa
+                </p>
+                <p className="mt-2 text-white/80">Poljačka 56, Zagreb</p>
+              </div>
+            </div>
           </div>
-
-          <p className="mt-6 text-sm text-white/80">
-            Odgovaramo isti radni dan.{" "}
-            <a
-              href="tel:+38517730093"
-              onClick={trackPhoneClick}
-              className="inline-flex items-center gap-1.5 font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-            >
-              <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
-              +385 1 7730 093
-            </a>
-          </p>
         </div>
       </section>
     </>

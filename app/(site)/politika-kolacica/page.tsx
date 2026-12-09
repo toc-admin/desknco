@@ -8,21 +8,33 @@ export const metadata = pageMetadata("cookies", "hr", {
     "Politika kolačića Desk&Co - Saznajte kako koristimo kolačiće na našoj web stranici.",
 });
 
+const linkClass =
+  "text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors";
+
 export default function CookiePolicyPage() {
   return (
-    <div className="bg-white py-32 px-4 md:px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-          Politika Kolačića
+    <div className="bg-white pt-36 pb-24 md:pb-32">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Kicker */}
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            Pravno
+          </span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+          Politika{" "}
+          <span className="font-editorial italic font-medium">Kolačića</span>
         </h1>
 
-        <p className="text-gray-600 mb-8">
+        <p className="mt-6 text-sm text-gray-500">
           Posljednje ažurirano: {new Date().toLocaleDateString("hr-HR")}
         </p>
 
-        <div className="space-y-8 text-gray-700 leading-relaxed">
+        <div className="mt-14 md:mt-16 max-w-3xl space-y-12 text-gray-600 leading-relaxed">
           {/* Section 1 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               1. Što su kolačići?
             </h2>
@@ -35,7 +47,7 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 2 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               2. Zašto koristimo kolačiće?
             </h2>
@@ -52,14 +64,14 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 3 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               3. Vrste kolačića koje koristimo
             </h2>
 
             <div className="space-y-6">
               {/* Essential Cookies */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="bg-gray-50 p-6 rounded-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   3.1 Nužni kolačići (Essential Cookies)
                 </h3>
@@ -94,7 +106,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Functional Cookies */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="bg-gray-50 p-6 rounded-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   3.2 Funkcionalni kolačići (Functional Cookies)
                 </h3>
@@ -129,7 +141,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Analytics Cookies */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="bg-gray-50 p-6 rounded-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   3.3 Analitički kolačići (Analytics Cookies)
                 </h3>
@@ -173,7 +185,7 @@ export default function CookiePolicyPage() {
               </div>
 
               {/* Marketing Cookies */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="bg-gray-50 p-6 rounded-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   3.4 Marketinški kolačići (Marketing Cookies)
                 </h3>
@@ -213,7 +225,7 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 4 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               4. Kolačići treće strane
             </h2>
@@ -223,43 +235,43 @@ export default function CookiePolicyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Google Analytics:</strong> Za analizu prometa na web stranici
+                <strong className="text-gray-900">Google Analytics:</strong> Za analizu prometa na web stranici
                 <br />
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline text-sm"
+                  className={`${linkClass} text-sm`}
                 >
                   Politika privatnosti Google Analytics
                 </a>
               </li>
               <li>
-                <strong>Google Maps:</strong> Za prikaz lokacija
+                <strong className="text-gray-900">Google Maps:</strong> Za prikaz lokacija
                 <br />
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline text-sm"
+                  className={`${linkClass} text-sm`}
                 >
                   Politika privatnosti Google Maps
                 </a>
               </li>
               <li>
-                <strong>OfficeRnD:</strong> Za rezervacijski sustav
+                <strong className="text-gray-900">OfficeRnD:</strong> Za rezervacijski sustav
                 <br />
                 <a
                   href="https://www.officernd.com/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline text-sm"
+                  className={`${linkClass} text-sm`}
                 >
                   Politika privatnosti OfficeRnD
                 </a>
               </li>
               <li>
-                <strong>Društvene mreže:</strong> Instagram, LinkedIn, X (Twitter)
+                <strong className="text-gray-900">Društvene mreže:</strong> Instagram, LinkedIn, X (Twitter)
               </li>
             </ul>
             <p className="mt-4">
@@ -269,7 +281,7 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 5 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               5. Kako upravljati kolačićima?
             </h2>
@@ -278,16 +290,16 @@ export default function CookiePolicyPage() {
             </p>
 
             <div className="space-y-4">
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="font-bold mb-2">5.1 Putem našeg bannera za privolu</h3>
+              <div className="bg-gray-50 p-4 rounded-sm">
+                <h3 className="font-bold text-gray-900 mb-2">5.1 Putem našeg bannera za privolu</h3>
                 <p>
                   Kada prvi put posjetite našu web stranicu, prikazat će vam se banner koji vam
                   omogućuje prihvaćanje ili odbijanje kolačića.
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="font-bold mb-2">5.2 Putem postavki preglednika</h3>
+              <div className="bg-gray-50 p-4 rounded-sm">
+                <h3 className="font-bold text-gray-900 mb-2">5.2 Putem postavki preglednika</h3>
                 <p className="mb-2">
                   Većina web preglednika omogućuje vam kontrolu kolačića putem postavki.
                   Upute za popularne preglednike:
@@ -298,7 +310,7 @@ export default function CookiePolicyPage() {
                       href="https://support.google.com/chrome/answer/95647"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 underline"
+                      className={linkClass}
                     >
                       Google Chrome
                     </a>
@@ -308,7 +320,7 @@ export default function CookiePolicyPage() {
                       href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 underline"
+                      className={linkClass}
                     >
                       Mozilla Firefox
                     </a>
@@ -318,7 +330,7 @@ export default function CookiePolicyPage() {
                       href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 underline"
+                      className={linkClass}
                     >
                       Safari
                     </a>
@@ -328,7 +340,7 @@ export default function CookiePolicyPage() {
                       href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 underline"
+                      className={linkClass}
                     >
                       Microsoft Edge
                     </a>
@@ -336,15 +348,15 @@ export default function CookiePolicyPage() {
                 </ul>
               </div>
 
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="font-bold mb-2">5.3 Isključivanje Google Analytics</h3>
+              <div className="bg-gray-50 p-4 rounded-sm">
+                <h3 className="font-bold text-gray-900 mb-2">5.3 Isključivanje Google Analytics</h3>
                 <p>
                   Možete isključiti Google Analytics instaliranjem{" "}
                   <a
                     href="https://tools.google.com/dlpage/gaoptout"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 underline"
+                    className={linkClass}
                   >
                     dodatka za isključivanje
                   </a>
@@ -353,16 +365,16 @@ export default function CookiePolicyPage() {
               </div>
             </div>
 
-            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-4">
+            <div className="border-l-2 border-gray-900 bg-gray-50 p-4 mt-4">
               <p className="text-sm">
-                <strong>Napomena:</strong> Isključivanje kolačića može utjecati na
+                <strong className="text-gray-900">Napomena:</strong> Isključivanje kolačića može utjecati na
                 funkcionalnost web stranice i može onemogućiti neke značajke.
               </p>
             </div>
           </section>
 
           {/* Section 6 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               6. Promjene politike kolačića
             </h2>
@@ -375,7 +387,7 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 7 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               7. Više informacija
             </h2>
@@ -388,7 +400,7 @@ export default function CookiePolicyPage() {
                   href="https://www.allaboutcookies.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline"
+                  className={linkClass}
                 >
                   All About Cookies
                 </a>
@@ -398,7 +410,7 @@ export default function CookiePolicyPage() {
                   href="https://www.youronlinechoices.eu/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline"
+                  className={linkClass}
                 >
                   Your Online Choices (EU)
                 </a>
@@ -407,22 +419,22 @@ export default function CookiePolicyPage() {
           </section>
 
           {/* Section 8 */}
-          <section>
+          <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               8. Kontakt
             </h2>
             <p className="mb-4">
               Ako imate pitanja o našoj upotrebi kolačića, kontaktirajte nas:
             </p>
-            <div className="bg-gray-50 p-6 rounded-lg">
-              <p><strong>The Office Company d.o.o.</strong></p>
+            <div className="bg-gray-50 p-6 rounded-sm">
+              <p><strong className="text-gray-900">The Office Company d.o.o.</strong></p>
               <p>Desk&Co</p>
-              <p>Email: <a href="mailto:recepcija@desknco.com" className="text-blue-600 underline">recepcija@desknco.com</a></p>
+              <p>Email: <a href="mailto:recepcija@desknco.com" className={linkClass}>recepcija@desknco.com</a></p>
               <p>Telefon: +385 1 7730 093</p>
             </div>
             <p className="mt-4 text-sm">
               Za dodatne informacije o zaštiti podataka, pogledajte našu{" "}
-              <Link href={route("privacy")} className="text-blue-600 underline">
+              <Link href={route("privacy")} className={linkClass}>
                 Politiku privatnosti
               </Link>
               .

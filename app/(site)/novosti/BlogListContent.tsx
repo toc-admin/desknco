@@ -1,51 +1,140 @@
 "use client";
 
-import BlogPost from "@/components/BlogPost";
+import Link from "next/link";
+import Image from "next/image";
+import { motion } from "motion/react";
 import { blogPosts } from "@/content/blog-data";
+import { route } from "@/content/routes";
+
+const formatDate = (dateString: string) => {
+  return new Date(dateString).toLocaleDateString("hr-HR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+};
 
 const BlogListContent = () => {
+  const [featured, ...rest] = blogPosts;
+
   return (
-    <>
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
-              Blog
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Novosti i{" "}
-              <span className="font-editorial italic font-medium">savjeti</span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Otkrijte priče, savjete i novosti iz svijeta Desk&Co i coworkinga
-            </p>
-          </div>
+    <section className="bg-white pt-36 md:pt-40 pb-24 md:pb-32">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Kicker */}
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            Blog
+          </span>
+          <span className="h-px flex-1 bg-gray-200" />
         </div>
-      </section>
 
-      {/* Blog Grid */}
-      <section className="pb-24 md:pb-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((blog) => (
-              <div key={blog.id}>
-                <BlogPost blog={blog} />
-              </div>
-            ))}
-          </div>
+        {/* Editorial header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+            Novosti i{" "}
+            <span className="font-editorial italic font-medium">savjeti</span>
+          </h1>
+          <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
+            Otkrijte priče, savjete i novosti iz svijeta Desk&Co i coworkinga
+          </p>
+        </div>
 
-          {/* Empty state if no blogs */}
-          {blogPosts.length === 0 && (
-            <div className="text-center py-16">
-              <p className="text-gray-600 text-lg">
-                Trenutno nema objavljenih članaka. Uskoro više!
+        {/* Featured post */}
+        {featured && (
+          <Link
+            href={`${route("blog")}/${featured.slug}`}
+            className="group mt-14 md:mt-20 grid lg:grid-cols-[3fr_2fr] gap-8 lg:gap-14 items-center"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative aspect-[16/10] rounded-sm overflow-hidden"
+            >
+              <Image
+                src={featured.coverImage}
+                alt={featured.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 92vw, 55vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+
+            <div>
+              <p className="text-sm text-gray-500">
+                {formatDate(featured.date)} · {featured.category}
+              </p>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+                {featured.title}
+              </h2>
+              <p className="mt-4 text-gray-500 line-clamp-3 max-w-xl">
+                {featured.excerpt}
               </p>
             </div>
-          )}
-        </div>
-      </section>
-    </>
+          </Link>
+        )}
+
+        {/* Remaining posts — hairline rows */}
+        {rest.length > 0 && (
+          <div className="mt-16 md:mt-24">
+            {rest.map((blog) => (
+              <Link
+                key={blog.id}
+                href={`${route("blog")}/${blog.slug}`}
+                className="group flex items-center gap-6 md:gap-10 border-t border-gray-200 last:border-b py-6 md:py-8"
+              >
+                {/* Date / category column */}
+                <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
+                  <p>{formatDate(blog.date)}</p>
+                  <p className="mt-1 text-gray-400">{blog.category}</p>
+                </div>
+
+                {/* Title */}
+                <div className="flex-1 min-w-0">
+                  <p className="md:hidden text-sm text-gray-500 mb-2">
+                    {formatDate(blog.date)} · {blog.category}
+                  </p>
+                  <h2 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+                    {blog.title}
+                  </h2>
+                  <p className="hidden lg:block mt-2 text-gray-500 line-clamp-1 max-w-2xl">
+                    {blog.excerpt}
+                  </p>
+                </div>
+
+                {/* Thumbnail right */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="relative w-28 md:w-40 aspect-[4/3] rounded-sm overflow-hidden shrink-0"
+                >
+                  <Image
+                    src={blog.coverImage}
+                    alt={blog.title}
+                    fill
+                    sizes="160px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </motion.div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Empty state if no blogs */}
+        {blogPosts.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-gray-600 text-lg">
+              Trenutno nema objavljenih članaka. Uskoro više!
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 

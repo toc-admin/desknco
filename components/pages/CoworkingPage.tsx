@@ -11,7 +11,6 @@ import heroImage from "@/assets/images/businessClub.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
 import communityImage from "@/assets/images/dnc-14.webp";
 import deskImage from "@/assets/images/dnc-05.webp";
-import ctaImage from "@/assets/images/ctaBackground.webp";
 
 type Audience = {
   title: string;
@@ -123,7 +122,7 @@ const CoworkingPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75"></div>
         </motion.div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-12 text-left">
+        <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Business Club · Zgrada TOZ-a
@@ -173,14 +172,22 @@ const CoworkingPage = () => {
       </section>
 
       {/* More than a desk */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Business Club
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Više od stola
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
+                Više od{" "}
+                <span className="font-editorial italic font-medium">stola</span>
               </h2>
-              <div className="space-y-6 text-lg text-gray-600 leading-relaxed mb-8">
+              <div className="space-y-6 text-lg text-gray-600 leading-relaxed mb-10 max-w-2xl">
                 <p>
                   Coworking prostor u Desk&Co nije samo stol i Wi-Fi. Business
                   Club zamišljen je kao dijeljeni ured u kojem se stvarno
@@ -207,77 +214,134 @@ const CoworkingPage = () => {
                   vlastitim projektima, a ne u prolaznoj kafićkoj gužvi.
                 </p>
               </div>
-              <ul className="space-y-4">
+              <ul>
                 {clubPerks.map((perk, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
-                      <FaCheck className="w-3 h-3 text-green-600" />
-                    </div>
-                    <span className="text-lg text-gray-700">{perk}</span>
+                  <li
+                    key={index}
+                    className="flex items-center gap-4 border-t border-gray-200 last:border-b py-4"
+                  >
+                    <FaCheck
+                      className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="text-gray-700">{perk}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative col-span-2 h-64 rounded-2xl overflow-hidden"
+                className="col-span-2"
               >
-                <Image
-                  src={clubImage}
-                  alt="Business Club coworking prostor u Zagrebu"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative h-72 rounded-sm overflow-hidden">
+                  <Image
+                    src={clubImage}
+                    alt="Business Club coworking prostor u Zagrebu"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Business Club — dijeljeni ured u zgradi TOZ-a
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
               >
-                <Image
-                  src={communityImage}
-                  alt="Zajednica Desk&Co coworkinga"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative aspect-[4/5] rounded-sm overflow-hidden">
+                  <Image
+                    src={communityImage}
+                    alt="Zajednica Desk&Co coworkinga"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Zajednica Desk&Co coworkinga
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative h-48 rounded-2xl overflow-hidden"
               >
-                <Image
-                  src={deskImage}
-                  alt="Radna mjesta u dijeljenom uredu"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <div className="relative aspect-[4/5] rounded-sm overflow-hidden">
+                  <Image
+                    src={deskImage}
+                    alt="Radna mjesta u dijeljenom uredu"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-gray-500">
+                  Radna mjesta u dijeljenom uredu
+                </p>
               </motion.div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Full-bleed photo moment */}
+      <section className="bg-white">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative w-full h-[60vh] overflow-hidden"
+        >
+          <Image
+            src={communityImage}
+            alt="Zajednica Desk&Co coworkinga"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 pb-10 md:pb-14">
+            <div className="w-[min(92%,1800px)] mx-auto">
+              <div className="mb-4 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/70">
+                  Zajednica
+                </span>
+                <span className="h-px w-16 bg-white/30" />
+              </div>
+              <p className="text-white text-2xl md:text-3xl font-bold max-w-2xl">
+                Zajednica koja se stvarno povezuje
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Who is it for */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Za koga
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Za koga je coworking?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-md md:text-right">
               Dijeljeni ured najbolje funkcionira kad fleksibilnost vrijedi
               više od vlastita četiri zida. Naši članovi dolaze iz vrlo
               različitih svjetova, ali dijele isti razlog: žele profesionalan
@@ -285,16 +349,13 @@ const CoworkingPage = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {audiences.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 hover:shadow-lg transition-shadow"
-              >
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
+          <div className="border-t border-gray-200 pt-12 md:pt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+            {audiences.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-semibold text-gray-900 mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-gray-600">{item.description}</p>
+                <p className="text-gray-500">{item.description}</p>
               </div>
             ))}
           </div>
@@ -302,70 +363,101 @@ const CoworkingPage = () => {
       </section>
 
       {/* Coworking or private office */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Usporedba
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Coworking ili privatni ured?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-md md:text-right">
               Iskreno — coworking nije za svakoga. Evo kako mi savjetujemo
               klijente kad nas pitaju što odabrati, bez prodajne priče i bez
               guranja skuplje opcije.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gray-50 rounded-2xl p-8 md:p-10">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+          <div className="grid md:grid-cols-2 border-t border-gray-200 pt-12 md:pt-16">
+            <div className="md:pr-12">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">
                 Coworking je bolji izbor kad…
               </h3>
-              <ul className="space-y-3 text-lg text-gray-700">
+              <ul className="space-y-4 text-lg text-gray-700">
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   radite sami ili ste tim od 1–3 osobe
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   želite minimalan fiksni trošak i nula obveza oko prostora
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   networking i zajednica su vam dio motivacije za dolazak
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   radno vrijeme 8–17 pokriva vaš ritam rada
                 </li>
               </ul>
             </div>
 
-            <div className="bg-gray-50 rounded-2xl p-8 md:p-10">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+            <div className="mt-12 md:mt-0 md:border-l border-gray-200 md:pl-12">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">
                 Privatni ured je bolji izbor kad…
               </h3>
-              <ul className="space-y-3 text-lg text-gray-700">
+              <ul className="space-y-4 text-lg text-gray-700">
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   tim ima 2+ osoba i puno telefonskih ili video poziva
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   radite s povjerljivim podacima ili trebate mir iza vrata
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   trebate pristup 0-24 i prostor koji možete brendirati
                 </li>
                 <li className="flex items-start gap-3">
-                  <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1.5" />
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
                   primate klijente i važan vam je vlastiti adresirani prostor
                 </li>
               </ul>
             </div>
           </div>
 
-          <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto text-center mt-12">
+          <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mt-12 md:mt-16">
             Dobra vijest: u istoj zgradi nudimo oboje, pa prijelaz iz
             coworkinga u vlastiti prostor znači samo selidbu na drugi kat —
             zadržavate adresu, recepciju, zajednicu i sve navike koje ste već
@@ -390,51 +482,70 @@ const CoworkingPage = () => {
       </section>
 
       {/* Membership */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Članstvo
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Business Club članstvo
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               Jedno članstvo, sve uključeno — bez ugovora na godine i bez
               doplata za kavu
             </p>
           </div>
 
-          <div className="max-w-xl mx-auto">
-            <div className="bg-white rounded-2xl p-8 md:p-10 ring-2 ring-black shadow-2xl">
-              <span className="inline-block px-4 py-1 bg-black text-white text-sm font-semibold rounded-full mb-4">
+          <div className="grid md:grid-cols-[1fr_1fr] gap-10 md:gap-16 border-t border-gray-200 bg-gray-50 px-6 md:px-12 py-10 md:py-14">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-4">
                 Business Club
-              </span>
-              <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-5xl font-bold text-gray-900">110 €</span>
-                <span className="text-gray-500">/ mj</span>
+              </p>
+              <div className="flex items-baseline gap-2 mb-8">
+                <span className="text-4xl md:text-5xl font-bold text-gray-900">
+                  110 €
+                </span>
+                <span className="text-sm text-gray-500">/ mj</span>
               </div>
-              <ul className="space-y-3 mb-8">
-                {[
-                  "Radno mjesto radnim danom 8–17 h",
-                  "Internet 1 Gbps i printer",
-                  "Kava i čaj bez ograničenja",
-                  "Networking večeri 2x mjesečno",
-                  "Radionice i pitch eventi",
-                  "Povlaštene cijene soba za sastanke",
-                ].map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <FaCheck className="w-4 h-4 text-green-600 flex-shrink-0 mt-1" />
-                    <span className="text-gray-700">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link href={route("bookTour")} className="block">
-                <button className="w-full py-4 rounded-full font-semibold bg-black text-white hover:bg-gray-800 transition-all">
-                  Rezervirajte obilazak
-                </button>
+              <Link
+                href={route("bookTour")}
+                className="group inline-flex items-center gap-3 bg-black text-white rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:bg-gray-800 active:scale-[0.98] transition-all"
+              >
+                Rezervirajte obilazak
+                <span className="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                  <BsArrowRight aria-hidden="true" />
+                </span>
               </Link>
             </div>
+            <ul className="md:border-l border-gray-200 md:pl-16 self-center">
+              {[
+                "Radno mjesto radnim danom 8–17 h",
+                "Internet 1 Gbps i printer",
+                "Kava i čaj bez ograničenja",
+                "Networking večeri 2x mjesečno",
+                "Radionice i pitch eventi",
+                "Povlaštene cijene soba za sastanke",
+              ].map((feature, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-center gap-4 border-t first:border-t-0 border-gray-200 py-4"
+                >
+                  <FaCheck
+                    className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-gray-700">{feature}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mt-12">
+          <p className="text-lg text-gray-600 max-w-3xl mt-12">
             Članstvo se plaća mjesec za mjesec, bez ugovorne obveze na godinu
             dana — ostajete dok vam prostor i zajednica donose vrijednost.
             Trebate radni stol samo povremeno? Za jedan dan ili nekoliko dana
@@ -451,60 +562,101 @@ const CoworkingPage = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 bg-white">
-        <FaqComponent
-          title="Često postavljana pitanja o coworkingu"
-          faqs={faqs}
-        />
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Česta pitanja
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+          <FaqComponent
+            title="Često postavljana pitanja o coworkingu"
+            faqs={faqs}
+          />
+        </div>
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={ctaImage}
-            alt="Desk&Co Background"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
+      <section className="bg-[#0F1216]">
+        <div className="w-[min(92%,1800px)] mx-auto py-28">
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-16 lg:gap-24 items-start">
+            <div>
+              <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+                  Kontakt
+                </span>
+                <span className="h-px flex-1 bg-white/15" />
+              </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-            Dođite raditi jedan dan — na nama je kava
-          </h2>
-          <p className="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
-            Rezervirajte obilazak Business Cluba i upoznajte prostor i
-            zajednicu prije nego što se odlučite
-          </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+                Dođite raditi jedan dan — na nama je{" "}
+                <span className="font-editorial italic font-medium">kava</span>
+              </h2>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={route("bookTour")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center gap-2">
-                Rezervirajte obilazak
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
-            <Link href={route("contact")}>
-              <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300">
-                Kontaktirajte nas
-              </button>
-            </Link>
+              <p className="mt-6 text-lg text-white/60 max-w-xl">
+                Rezervirajte obilazak Business Cluba i upoznajte prostor i
+                zajednicu prije nego što se odlučite
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href={route("bookTour")}
+                  className="group inline-flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
+                >
+                  Rezervirajte obilazak
+                  <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                    <BsArrowRight aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link
+                  href={route("contact")}
+                  className="inline-flex items-center justify-center border border-white/40 text-white rounded-full px-6 py-3 font-semibold text-sm hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
+                >
+                  Kontaktirajte nas
+                </Link>
+              </div>
+
+              <p className="mt-8 text-sm text-white/80">
+                Odgovaramo isti radni dan.{" "}
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/80 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+                >
+                  <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
+                  +385 1 7730 093
+                </a>
+              </p>
+            </div>
+
+            <div className="hidden lg:block border-l border-white/10 pl-10 space-y-10">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Obilasci
+                </p>
+                <p className="mt-2 text-white/80">radnim danom 9–16 h</p>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Telefon
+                </p>
+                <a
+                  href="tel:+38517730093"
+                  onClick={trackPhoneClick}
+                  className="mt-2 inline-block text-white/80 hover:text-white transition-colors"
+                >
+                  +385 1 7730 093
+                </a>
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  Adresa
+                </p>
+                <p className="mt-2 text-white/80">Poljačka 56, Zagreb</p>
+              </div>
+            </div>
           </div>
-
-          <p className="mt-6 text-sm text-white/80">
-            Odgovaramo isti radni dan.{" "}
-            <a
-              href="tel:+38517730093"
-              onClick={trackPhoneClick}
-              className="inline-flex items-center gap-1.5 font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-            >
-              <BsTelephone className="w-3.5 h-3.5" aria-hidden="true" />
-              +385 1 7730 093
-            </a>
-          </p>
         </div>
       </section>
     </>

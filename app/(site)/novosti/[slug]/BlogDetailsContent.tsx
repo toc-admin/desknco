@@ -3,10 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { BsArrowLeft, BsCalendar, BsClock, BsPerson } from "react-icons/bs";
+import { BsArrowLeft } from "react-icons/bs";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
-import BlogPost from "@/components/BlogPost";
 import { route } from "@/content/routes";
 import type { BlogPost as BlogPostData } from "@/content/blog-data";
 
@@ -26,76 +25,71 @@ const formatDate = (dateString: string) => {
 const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => {
   return (
     <>
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-12">
-          {/* Back button */}
-          <Link href={route("blog")}>
-            <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8 font-medium">
-              <BsArrowLeft />
-              Natrag na novosti
-            </button>
+      {/* Editorial header */}
+      <section className="bg-white pt-36 pb-12 md:pb-16">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          {/* Back link — quiet */}
+          <Link
+            href={route("blog")}
+            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors mb-10"
+          >
+            <BsArrowLeft aria-hidden="true" />
+            Natrag na novosti
           </Link>
 
-          {/* Category badge */}
-          <div>
-            <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
-              {post.category}
+          {/* Kicker */}
+          <div className="mb-6 flex items-center gap-4">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              {post.category} · {formatDate(post.date)} · {post.readingTime} min
+              čitanja
             </span>
+            <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
           </div>
 
           {/* Title */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight max-w-4xl">
             {post.title}
           </h1>
 
           {/* Excerpt */}
-          <p className="text-xl text-gray-600 mb-8">
+          <p className="mt-6 text-lg md:text-xl text-gray-500 max-w-2xl">
             {post.excerpt}
           </p>
 
-          {/* Meta info */}
-          <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-gray-200">
-            <div className="flex items-center gap-2 text-gray-600">
-              <BsPerson className="w-5 h-5" />
-              <span className="font-medium">{post.author}</span>
-            </div>
-            <div className="flex items-center gap-2 text-gray-600">
-              <BsCalendar className="w-4 h-4" />
-              <span>{formatDate(post.date)}</span>
-            </div>
-            <div className="flex items-center gap-2 text-gray-600">
-              <BsClock className="w-4 h-4" />
-              <span>{post.readingTime} min čitanja</span>
-            </div>
-          </div>
+          {/* Meta line */}
+          <p className="mt-8 text-sm text-gray-500">
+            <span className="font-semibold text-gray-900">{post.author}</span>
+          </p>
         </div>
       </section>
 
-      {/* Cover Image */}
-      <section className="pb-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-3xl overflow-hidden shadow-2xl"
-          >
-            <Image
-              src={post.coverImage}
-              alt={post.title}
-              priority
-              className="w-full h-[400px] md:h-[600px] object-cover"
-            />
-          </motion.div>
+      {/* Cover image — full-bleed */}
+      <section className="bg-white pb-16 md:pb-20">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden"
+        >
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </motion.div>
+        <div className="w-[min(92%,1800px)] mx-auto mt-4">
+          <p className="text-sm text-gray-400">{post.title}</p>
         </div>
       </section>
 
-      {/* Content */}
-      <section className="pb-24 bg-white">
-        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="prose prose-lg max-w-none">
+      {/* Article content — editorial measure */}
+      <section className="pb-24 md:pb-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="max-w-2xl mx-auto text-lg leading-relaxed">
             <ReactMarkdown
               rehypePlugins={[rehypeSanitize]}
               components={{
@@ -155,16 +149,65 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
         </div>
       </section>
 
-      {/* Related Posts */}
+      {/* Related posts — hairline rows */}
       {relatedBlogs.length > 0 && (
-        <section className="py-20 md:py-28 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12">
+        <section className="pb-24 md:pb-32 bg-white">
+          <div className="w-[min(92%,1800px)] mx-auto">
+            {/* Kicker */}
+            <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                Blog
+              </span>
+              <span className="h-px flex-1 bg-gray-200" />
+            </div>
+
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12">
               Povezani članci
             </h2>
-            <div className="grid md:grid-cols-2 gap-8">
+
+            <div>
               {relatedBlogs.map((relatedBlog) => (
-                <BlogPost key={relatedBlog.id} blog={relatedBlog} />
+                <Link
+                  key={relatedBlog.id}
+                  href={`${route("blog")}/${relatedBlog.slug}`}
+                  className="group flex items-center gap-6 md:gap-10 border-t border-gray-200 last:border-b py-6 md:py-8"
+                >
+                  {/* Date / category column */}
+                  <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
+                    <p>{formatDate(relatedBlog.date)}</p>
+                    <p className="mt-1 text-gray-400">{relatedBlog.category}</p>
+                  </div>
+
+                  {/* Title */}
+                  <div className="flex-1 min-w-0">
+                    <p className="md:hidden text-sm text-gray-500 mb-2">
+                      {formatDate(relatedBlog.date)} · {relatedBlog.category}
+                    </p>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+                      {relatedBlog.title}
+                    </h3>
+                    <p className="hidden lg:block mt-2 text-gray-500 line-clamp-1 max-w-2xl">
+                      {relatedBlog.excerpt}
+                    </p>
+                  </div>
+
+                  {/* Thumbnail right */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="relative w-28 md:w-40 aspect-[4/3] rounded-sm overflow-hidden shrink-0"
+                  >
+                    <Image
+                      src={relatedBlog.coverImage}
+                      alt={relatedBlog.title}
+                      fill
+                      sizes="160px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </motion.div>
+                </Link>
               ))}
             </div>
           </div>

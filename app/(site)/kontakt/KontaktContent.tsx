@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
 import type { IconType } from "react-icons";
 import {
@@ -9,10 +10,10 @@ import {
   BsTelephone,
   BsGeoAlt,
 } from "react-icons/bs";
+import { route } from "@/content/routes";
 import ContactForm from "@/components/ContactForm";
 import FaqComponent, { type FaqItem } from "@/components/FaqComponent";
 import heroImg from "@/assets/images/heroImage.webp";
-import ctaImage from "@/assets/images/ctaBackground.webp";
 
 type ContactInfoItem = {
   icon: IconType;
@@ -22,6 +23,20 @@ type ContactInfoItem = {
 };
 
 const KontaktContent = () => {
+  const trackPhoneClick = () => {
+    window.dataLayer?.push({
+      event: "phone_click",
+      location: "kontakt",
+    });
+  };
+
+  const trackEmailClick = () => {
+    window.dataLayer?.push({
+      event: "email_click",
+      location: "kontakt",
+    });
+  };
+
   const contactInfo: ContactInfoItem[] = [
     {
       icon: BsEnvelope,
@@ -41,6 +56,30 @@ const KontaktContent = () => {
       content: "Poljačka 56, 10000 Zagreb",
       link: "https://www.google.com/maps/place/Desk%26Co/@45.8100994,15.9121235,17z/data=!3m1!4b1!4m6!3m5!1s0x4765d120c219c8b9:0xc66cfb2dca595e0b!8m2!3d45.8100995!4d15.9169944!16s%2Fg%2F11mk9gp1xh?entry=ttu&g_ep=EgoyMDI1MTAyMC4wIKXMDSoASAFQAw%3D%3D",
     },
+  ];
+
+  const steps = [
+    {
+      step: "1",
+      title: "Pošaljite upit",
+      description: "Ispunite kontakt formu s vašim podacima",
+    },
+    {
+      step: "2",
+      title: "Odgovorimo brzo",
+      description: "Javit ćemo vam se u roku od nekoliko sati",
+    },
+    {
+      step: "3",
+      title: "Zakažite razgledavanje",
+      description: "Dođite i pogledajte prostor uživo",
+    },
+  ];
+
+  const visitInfo = [
+    { title: "Javni prijevoz", description: "Stanica za vlak udaljena 300 m" },
+    { title: "Parking", description: "Privatni + javna parkirališta" },
+    { title: "Pješice", description: "5 min od Ilice" },
   ];
 
   const faqs: FaqItem[] = [
@@ -129,148 +168,139 @@ const KontaktContent = () => {
         </motion.div>
       </section>
 
-      {/* Contact Info Cards */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
+      {/* Contact info — typographic 3-col row with hairlines */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-10 md:mb-12 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Kontakt
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="grid md:grid-cols-3">
             {contactInfo.map((info, index) => (
-              <motion.a
-                key={index}
+              <a
+                key={info.title}
                 href={info.link}
                 target={info.title === "Adresa" ? "_blank" : "_self"}
                 rel={info.title === "Adresa" ? "noopener noreferrer" : ""}
                 onClick={() => {
                   if (info.link.startsWith("tel:")) {
-                    window.dataLayer?.push({
-                      event: "phone_click",
-                      location: "kontakt",
-                    });
+                    trackPhoneClick();
                   } else if (info.link.startsWith("mailto:")) {
-                    window.dataLayer?.push({
-                      event: "email_click",
-                      location: "kontakt",
-                    });
+                    trackEmailClick();
                   }
                 }}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
+                className={`group py-6 md:py-2 border-gray-200 border-t md:border-t-0 first:border-t-0 ${
+                  index > 0 ? "md:border-l md:pl-10" : ""
+                } ${index < contactInfo.length - 1 ? "md:pr-10" : ""}`}
               >
-                <info.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="text-lg font-bold text-gray-900 mb-2">
-                  {info.title}
-                </h3>
-                <p className="text-gray-600 group-hover:text-gray-900 transition-colors">
+                <div className="flex items-center gap-3">
+                  <info.icon
+                    className="w-5 h-5 text-gray-400"
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                    {info.title}
+                  </span>
+                </div>
+                <p className="mt-3 text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 break-words underline-offset-4 decoration-gray-300 group-hover:underline transition-colors">
                   {info.content}
                 </p>
-              </motion.a>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Form Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left - Info */}
+      {/* Contact form — two-col editorial */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+            {/* Left — kicker + h2 + reassurance */}
             <div>
+              <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  Pišite nam
+                </span>
+                <span className="h-px flex-1 bg-gray-200" />
+              </div>
+
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Pošaljite nam upit
+                Pošaljite nam{" "}
+                <span className="font-editorial italic font-medium">upit</span>
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg text-gray-500 mb-10 max-w-xl">
                 Popunite formu i javit ćemo vam se u najkraćem mogućem roku.
                 Obično odgovaramo u roku od nekoliko sati.
               </p>
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-bold">1</span>
+              {/* Steps — typographic rows */}
+              <div className="mb-10">
+                {steps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="border-t border-gray-200 last:border-b py-5 grid grid-cols-[2.5rem_1fr] gap-4 items-baseline"
+                  >
+                    <span className="text-2xl font-light text-gray-300 tabular-nums">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-500">{item.description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-1">
-                      Pošaljite upit
-                    </h3>
-                    <p className="text-gray-600">
-                      Ispunite kontakt formu s vašim podacima
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-bold">2</span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-1">
-                      Odgovorimo brzo
-                    </h3>
-                    <p className="text-gray-600">
-                      Javit ćemo vam se u roku od nekoliko sati
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-bold">3</span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-1">
-                      Zakažite razgledavanje
-                    </h3>
-                    <p className="text-gray-600">
-                      Dođite i pogledajte prostor uživo
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
 
-              {/* Additional CTA */}
-              <div className="mt-12 p-6 bg-white rounded-2xl">
-                <p className="text-sm text-gray-600 mb-4">
-                  Preferirate direktan razgovor?
-                </p>
-                <a
-                  href="tel:+38517730093"
-                  onClick={() =>
-                    window.dataLayer?.push({
-                      event: "phone_click",
-                      location: "kontakt",
-                    })
-                  }
-                  className="inline-flex items-center gap-2 text-gray-900 font-semibold hover:gap-3 transition-all"
-                >
-                  Nazovite nas odmah
-                  <BsArrowRight />
-                </a>
-              </div>
+              <p className="text-sm text-gray-500 mb-3">
+                Preferirate direktan razgovor?
+              </p>
+              <a
+                href="tel:+38517730093"
+                onClick={trackPhoneClick}
+                className="group inline-flex items-center gap-2 font-semibold text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 transition-colors"
+              >
+                Nazovite nas odmah
+                <BsArrowRight
+                  className="group-hover:translate-x-1 transition-transform"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
 
-            {/* Right - Form */}
-            <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
+            {/* Right — form, hairline frame */}
+            <div className="border border-gray-200 rounded-sm p-6 md:p-10">
               <ContactForm />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Posjetite nas
+      {/* Map — editorial block */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Lokacija
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Posjetite{" "}
+              <span className="font-editorial italic font-medium">nas</span>
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-500 md:max-w-xs md:text-right">
               TOZ - Tvornica olovaka Zagreb, samo 5 minuta od Trga
             </p>
           </div>
 
-          <div className="rounded-2xl overflow-hidden shadow-xl h-96">
+          <div className="border border-gray-200 rounded-sm overflow-hidden h-96">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.057870306277!2d15.91212349221859!3d45.81009939651833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765d120c219c8b9%3A0xc66cfb2dca595e0b!2sDesk%26Co!5e0!3m2!1sen!2shr!4v1761210443947!5m2!1sen!2shr"
               width="100%"
@@ -282,77 +312,80 @@ const KontaktContent = () => {
             ></iframe>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
-            <div className="text-center">
-              <h3 className="font-bold text-gray-900 mb-2">Javni prijevoz</h3>
-              <p className="text-gray-600">Stanica za vlak udaljena 300 m</p>
-            </div>
-            <div className="text-center">
-              <h3 className="font-bold text-gray-900 mb-2">Parking</h3>
-              <p className="text-gray-600">Privatni + javna parkirališta</p>
-            </div>
-            <div className="text-center">
-              <h3 className="font-bold text-gray-900 mb-2">Pješice</h3>
-              <p className="text-gray-600">5 min od Ilice</p>
-            </div>
+          <div className="mt-10 md:mt-12 border-t border-gray-200 pt-8 grid sm:grid-cols-3 gap-x-12 gap-y-6">
+            {visitInfo.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-semibold text-gray-900 mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-gray-500">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 md:py-28 bg-gray-50">
+      <section className="py-24 md:py-32 bg-white">
+        <div className="w-[min(92%,1800px)] mx-auto">
+          <div className="flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Česta pitanja
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+        </div>
         <FaqComponent title="Često postavljana pitanja" faqs={faqs} />
       </section>
 
-      {/* Final CTA */}
-      <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src={ctaImage}
-            alt="Desk&Co Background"
-            className="w-full h-full object-cover"
-          />
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
+      {/* Final CTA — dark editorial close */}
+      <section className="bg-[#0F1216]">
+        <div className="w-[min(92%,1800px)] mx-auto py-28 md:py-36">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+              Kontakt
+            </span>
+            <span className="h-px flex-1 bg-white/15" />
+          </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Još imate pitanja?
+          <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+            Još imate{" "}
+            <span className="font-editorial italic font-medium">pitanja</span>?
           </h2>
-          <p className="text-xl text-white/80 mb-12">
+
+          <p className="mt-6 text-lg text-white/60 max-w-xl">
             Kontaktirajte nas direktno ili zakažite razgledavanje
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a
-              href="mailto:recepcija@desknco.com"
-              onClick={() =>
-                window.dataLayer?.push({
-                  event: "email_click",
-                  location: "kontakt",
-                })
-              }
+
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+            <Link
+              href={route("bookTour")}
+              className="group inline-flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
             >
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
-                Pošalji email
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </a>
+              Zakažite razgledavanje
+              <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <BsArrowRight aria-hidden="true" />
+              </span>
+            </Link>
             <a
               href="tel:+38517730093"
-              onClick={() =>
-                window.dataLayer?.push({
-                  event: "phone_click",
-                  location: "kontakt",
-                })
-              }
+              onClick={trackPhoneClick}
+              className="inline-flex items-center justify-center border border-white/40 text-white rounded-full px-6 py-3 font-semibold text-sm hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
             >
-              <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black transition-all">
-                Nazovi nas
-              </button>
+              Nazovi nas
             </a>
           </div>
+
+          <p className="mt-8 text-sm text-white/60">
+            Ili nam pišite na{" "}
+            <a
+              href="mailto:recepcija@desknco.com"
+              onClick={trackEmailClick}
+              className="text-white/80 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+            >
+              recepcija@desknco.com
+            </a>
+          </p>
         </div>
       </section>
     </>

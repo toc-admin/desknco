@@ -1,9 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
 import { BsArrowRight, BsHouseDoor } from "react-icons/bs";
-import { HiOutlineEmojiSad } from "react-icons/hi";
 import { route } from "@/content/routes";
 
 const NotFoundContent = () => {
@@ -31,115 +27,99 @@ const NotFoundContent = () => {
   ];
 
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-gray-50 to-white">
-        <div className="relative z-10 text-center px-4 max-w-5xl py-32">
-          {/* 404 Number */}
-          <div className="relative mb-12">
-            <h1 className="text-[150px] md:text-[250px] lg:text-[300px] font-bold text-gray-900 leading-none select-none">
-              404
-            </h1>
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+    <section className="bg-white min-h-screen flex flex-col justify-center pt-36 md:pt-40 pb-24 md:pb-32">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Giant 404 backdrop + overlaid content */}
+        <div className="relative py-10 md:py-16 text-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center text-[36vw] md:text-[20vw] font-bold text-gray-100 leading-none"
+          >
+            404
+          </span>
+
+          <div className="relative">
+            {/* Kicker — centered */}
+            <div
+              className="mb-6 flex items-center gap-4 max-w-md mx-auto"
+              aria-hidden="true"
             >
-              <HiOutlineEmojiSad className="w-24 h-24 md:w-32 md:h-32 text-gray-400" />
-            </motion.div>
-          </div>
+              <span className="h-px flex-1 bg-gray-200" />
+              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                Greška 404
+              </span>
+              <span className="h-px flex-1 bg-gray-200" />
+            </div>
 
-          {/* Text Content */}
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
               Stranica nije{" "}
-              <span className="font-editorial italic font-medium">pronađena</span>
-            </h2>
-            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Ups! Izgleda da ste zalutali. Stranica koju tražite ne postoji ili je premještena.
-            </p>
-          </div>
+              <span className="font-editorial italic font-medium">
+                pronađena
+              </span>
+            </h1>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Link href={route("home")}>
-              <button className="group bg-black text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-all active:scale-[0.98] flex items-center gap-2">
-                <BsHouseDoor className="w-5 h-5" />
+            <p className="mt-6 text-lg md:text-xl text-gray-500 max-w-2xl mx-auto">
+              Ups! Izgleda da ste zalutali. Stranica koju tražite ne postoji
+              ili je premještena.
+            </p>
+
+            {/* Pills */}
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link
+                href={route("home")}
+                className="group inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-300"
+              >
+                <BsHouseDoor className="w-5 h-5" aria-hidden="true" />
                 Povratak na početnu
-                <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
-            <Link href={route("contact")}>
-              <button className="border-2 border-black text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-black hover:text-white transition-all">
+                <BsArrowRight
+                  className="group-hover:translate-x-1 transition-transform"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href={route("contact")}
+                className="inline-flex items-center justify-center border border-gray-300 text-gray-900 px-8 py-4 rounded-full font-semibold hover:bg-black hover:border-black hover:text-white active:scale-[0.98] transition-all duration-300"
+              >
                 Kontaktirajte nas
-              </button>
-            </Link>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <p className="text-sm text-gray-500 mb-6 uppercase tracking-wider">
-              Ili istražite naše usluge
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              {quickLinks.map((link, index) => (
-                <Link key={index} href={link.link}>
-                  <div className="group bg-white border border-gray-200 rounded-2xl p-6 hover:border-black hover:shadow-lg transition-all text-left">
-                    <h3 className="font-bold text-gray-900 mb-2 group-hover:text-black">
-                      {link.title}
-                    </h3>
-                    <p className="text-sm text-gray-600">
-                      {link.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Decorative Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 5, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-20 left-10 w-32 h-32 bg-gray-200 rounded-full blur-3xl opacity-30"
-          />
-          <motion.div
-            animate={{
-              y: [0, 20, 0],
-              rotate: [0, -5, 0],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute bottom-20 right-10 w-40 h-40 bg-gray-300 rounded-full blur-3xl opacity-30"
-          />
-          <motion.div
-            animate={{
-              y: [0, -30, 0],
-              rotate: [0, 10, 0],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-1/2 right-1/4 w-24 h-24 bg-gray-200 rounded-full blur-3xl opacity-20"
-          />
+        {/* Quick links — hairline rows */}
+        <div className="mt-16 md:mt-24 max-w-3xl mx-auto w-full">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              Ili istražite naše usluge
+            </span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <div>
+            {quickLinks.map((link) => (
+              <Link
+                key={link.title}
+                href={link.link}
+                className="group flex items-center gap-6 border-t border-gray-200 last:border-b py-5 text-left"
+              >
+                <div className="flex-1 min-w-0">
+                  <h2 className="font-bold text-gray-900 group-hover:underline underline-offset-4 decoration-2">
+                    {link.title}
+                  </h2>
+                  <p className="mt-0.5 text-sm text-gray-500">
+                    {link.description}
+                  </p>
+                </div>
+                <BsArrowRight
+                  className="w-5 h-5 shrink-0 text-gray-900 group-hover:translate-x-2 transition-transform duration-300"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 
