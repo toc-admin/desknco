@@ -142,7 +142,7 @@ const NavBar = () => {
 
               {/* Products & Services Dropdown */}
               <div
-                className=""
+                className="relative"
                 onMouseEnter={openDropdown}
                 onMouseLeave={scheduleClose}
               >
@@ -155,6 +155,70 @@ const NavBar = () => {
                 >
                   Proizvodi i Usluge
                 </button>
+
+              {/* Mega dropdown — pripojen punoj širini navbara */}
+              <AnimatePresence>
+                {showDropdown && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, x: "-50%" }}
+                    animate={{ opacity: 1, y: 0, x: "-50%" }}
+                    exit={{ opacity: 0, y: 8, x: "-50%" }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    onMouseEnter={openDropdown}
+                    onMouseLeave={scheduleClose}
+                    className="hidden xl:block absolute left-1/2 top-[calc(100%+14px)] w-[560px]"
+                    style={{ transformOrigin: "top center" }}
+                  >
+                    <div className="bg-black/75 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden">
+                      <ul className="p-2">
+                        {services.map((service, index) => {
+                          const Icon = service.icon;
+                          return (
+                            <li key={index}>
+                              <Link
+                                href={service.link}
+                                onClick={() => setShowDropdown(false)}
+                                className="group flex items-center gap-4 rounded-xl px-3.5 py-3 hover:bg-white/10 transition-colors"
+                              >
+                                <span className="w-10 h-10 shrink-0 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white transition-colors">
+                                  <Icon className="w-4 h-4" aria-hidden="true" />
+                                </span>
+                                <span className="flex-1 min-w-0">
+                                  <span className="block text-white font-semibold text-sm leading-snug">
+                                    {service.title}
+                                  </span>
+                                  <span className="block text-white/50 text-xs mt-0.5 truncate">
+                                    {service.description}
+                                  </span>
+                                </span>
+                                <span className="text-white/70 text-[13px] whitespace-nowrap tabular-nums">
+                                  {service.price}
+                                </span>
+                                <BsArrowRight
+                                  className="w-3.5 h-3.5 text-white/0 -ml-1 group-hover:text-white/70 group-hover:translate-x-0.5 transition-all"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <div className="border-t border-white/10 px-5 py-3.5 flex items-center justify-between gap-4">
+                        <span className="text-white/55 text-[13px]">
+                          Niste sigurni što vam treba? Obilazak traje 20 minuta.
+                        </span>
+                        <Link
+                          href={route("bookTour")}
+                          onClick={() => setShowDropdown(false)}
+                          className="text-white text-[13px] font-semibold whitespace-nowrap hover:underline underline-offset-4"
+                        >
+                          Rezerviraj obilazak →
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               </div>
 
               <Link
@@ -205,70 +269,6 @@ const NavBar = () => {
               Login
             </Link>
           </div>
-
-          {/* Mega dropdown — pripojen punoj širini navbara */}
-          <AnimatePresence>
-            {showDropdown && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                onMouseEnter={openDropdown}
-                onMouseLeave={scheduleClose}
-                className="hidden xl:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+6px)] w-[560px]"
-                style={{ transformOrigin: "top center" }}
-              >
-                <div className="bg-black/75 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden">
-                  <ul className="p-2">
-                    {services.map((service, index) => {
-                      const Icon = service.icon;
-                      return (
-                        <li key={index}>
-                          <Link
-                            href={service.link}
-                            onClick={() => setShowDropdown(false)}
-                            className="group flex items-center gap-4 rounded-xl px-3.5 py-3 hover:bg-white/10 transition-colors"
-                          >
-                            <span className="w-10 h-10 shrink-0 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white transition-colors">
-                              <Icon className="w-4 h-4" aria-hidden="true" />
-                            </span>
-                            <span className="flex-1 min-w-0">
-                              <span className="block text-white font-semibold text-sm leading-snug">
-                                {service.title}
-                              </span>
-                              <span className="block text-white/50 text-xs mt-0.5 truncate">
-                                {service.description}
-                              </span>
-                            </span>
-                            <span className="text-white/70 text-[13px] whitespace-nowrap tabular-nums">
-                              {service.price}
-                            </span>
-                            <BsArrowRight
-                              className="w-3.5 h-3.5 text-white/0 -ml-1 group-hover:text-white/70 group-hover:translate-x-0.5 transition-all"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <div className="border-t border-white/10 px-5 py-3.5 flex items-center justify-between gap-4">
-                    <span className="text-white/55 text-[13px]">
-                      Niste sigurni što vam treba? Obilazak traje 20 minuta.
-                    </span>
-                    <Link
-                      href={route("bookTour")}
-                      onClick={() => setShowDropdown(false)}
-                      className="text-white text-[13px] font-semibold whitespace-nowrap hover:underline underline-offset-4"
-                    >
-                      Rezerviraj obilazak →
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Mobile Hamburger */}
           <div className="xl:hidden flex">
