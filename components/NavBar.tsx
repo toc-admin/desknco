@@ -99,10 +99,10 @@ const NavBar = () => {
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          className={`relative flex items-center justify-between w-full lg:px-8 px-4 transition-all duration-300 ${
+          className={`relative flex items-center justify-between transition-all duration-500 ${
             scrolled
-              ? "py-3 bg-black/65 backdrop-blur-md border-b border-white/10"
-              : "py-5 bg-gradient-to-b from-black/60 via-black/20 to-transparent"
+              ? "mt-3 mx-auto w-[min(96%,1400px)] rounded-full bg-black/55 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/20 py-2.5 px-4 lg:px-6"
+              : "w-full py-5 lg:px-8 px-4 bg-gradient-to-b from-black/60 via-black/20 to-transparent"
           }`}
         >
           {/* Logo */}
@@ -159,8 +159,8 @@ const NavBar = () => {
                       className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[884px]"
                       style={{ transformOrigin: "top center" }}
                     >
-                      <div className="bg-black/80 backdrop-blur-xl border border-white/15 rounded-2xl p-8">
-                        <div className="grid grid-cols-3 gap-4">
+                      <div className="bg-white border border-black/5 rounded-2xl p-5 shadow-2xl shadow-black/20">
+                        <div className="grid grid-cols-3 gap-3">
                           {services.map((service, index) => (
                             <Link
                               key={index}
@@ -172,29 +172,22 @@ const NavBar = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.05 }}
-                                className="rounded-xl overflow-hidden hover:shadow-lg transition-shadow"
+                                className="rounded-xl p-2 hover:bg-gray-50 transition-colors"
                               >
-                                {/* Image with Text Overlay */}
-                                <div className="relative h-40 overflow-hidden">
+                                <div className="relative h-28 rounded-lg overflow-hidden">
                                   <Image
                                     src={service.image}
                                     alt={service.title}
                                     fill
                                     sizes="270px"
-                                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                                   />
-                                  {/* Dark gradient overlay */}
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-
-                                  {/* Text Content Over Image */}
-                                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                                    <h4 className="text-white font-bold text-sm mb-1 drop-shadow-lg">
-                                      {service.title}
-                                    </h4>
-                                    <p className="text-black font-semibold text-xs bg-white/90 inline-block px-2 py-1 rounded">
-                                      {service.price}
-                                    </p>
-                                  </div>
+                                </div>
+                                <div className="pt-3 pb-1 px-1">
+                                  <h4 className="text-gray-900 font-semibold text-sm leading-snug">
+                                    {service.title}
+                                  </h4>
+                                  <p className="text-gray-500 text-xs mt-0.5">{service.price}</p>
                                 </div>
                               </motion.div>
                             </Link>
