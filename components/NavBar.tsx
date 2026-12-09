@@ -12,7 +12,6 @@ const NavBar = () => {
   const [isOpen, setOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const lastScrollY = useRef(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -39,7 +38,6 @@ const NavBar = () => {
         setHidden(false);
       }
 
-      setScrolled(latest > 40);
       lastScrollY.current = latest;
     };
 
@@ -101,11 +99,7 @@ const NavBar = () => {
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          className={`relative flex items-center justify-between transition-all duration-500 ${
-            scrolled
-              ? "mt-3 mx-auto w-[min(96%,1400px)] rounded-full bg-black/55 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/20 py-2.5 px-4 lg:px-6"
-              : "w-full py-5 lg:px-8 px-4 bg-gradient-to-b from-black/60 via-black/20 to-transparent"
-          }`}
+          className="relative flex items-center justify-between w-full py-5 lg:px-8 px-4 bg-gradient-to-b from-black/60 via-black/20 to-transparent"
         >
           {/* Logo */}
           <div className="flex items-center">
