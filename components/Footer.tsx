@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { route } from "@/content/routes";
+import { openConsentSettings } from "@/lib/consent";
 import { useState } from "react";
 import { FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { BsArrowRight } from "react-icons/bs";
@@ -110,6 +111,17 @@ const Footer = () => {
                     </Link>
                   </li>
                 ))}
+                {column.title === "Pravno" && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => openConsentSettings()}
+                      className="text-white/75 hover:text-white text-sm leading-7 transition-colors"
+                    >
+                      Postavke kolačića
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           ))}
