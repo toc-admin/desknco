@@ -224,10 +224,10 @@ const NavBar = () => {
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onMouseEnter={openDropdown}
                 onMouseLeave={scheduleClose}
-                className="hidden xl:block absolute inset-x-0 top-[calc(100%+10px)]"
+                className="hidden xl:block absolute inset-x-0 top-[calc(100%+6px)]"
                 style={{ transformOrigin: "top center" }}
               >
-                <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-2xl shadow-black/20">
+                <div className="bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl shadow-black/40">
                   <div className="grid grid-cols-5 gap-3">
                     {services.map((service, index) => (
                       <Link
@@ -240,7 +240,7 @@ const NavBar = () => {
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.04 }}
-                          className="rounded-xl p-2 hover:bg-gray-50 transition-colors h-full"
+                          className="rounded-xl p-2 hover:bg-white/10 transition-colors h-full"
                         >
                           <div className="relative h-24 rounded-lg overflow-hidden">
                             <Image
@@ -252,10 +252,10 @@ const NavBar = () => {
                             />
                           </div>
                           <div className="pt-3 pb-1 px-1">
-                            <h4 className="text-gray-900 font-semibold text-[13px] leading-snug">
+                            <h4 className="text-white font-semibold text-[13px] leading-snug">
                               {service.title}
                             </h4>
-                            <p className="text-gray-500 text-xs mt-0.5">{service.price}</p>
+                            <p className="text-white/55 text-xs mt-0.5">{service.price}</p>
                           </div>
                         </motion.div>
                       </Link>
