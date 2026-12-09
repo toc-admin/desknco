@@ -446,3 +446,28 @@ button:hover .circle .icon.arrow.dark {
 button:hover .button-text-dark {
   color: #ffffff;
 }
+
+/* Hero: spori "dišući" zoom pozadine + scroll indikator */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-breathe {
+    animation-name: hero-breathe;
+    animation-duration: 22s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+
+  @keyframes hero-breathe {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  .hero-scroll-dot {
+    animation: hero-scroll-dot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes hero-scroll-dot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+}

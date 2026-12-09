@@ -1,12 +1,19 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { BsArrowRight } from "react-icons/bs";
+import { BsArrowRight, BsTelephone } from "react-icons/bs";
 import { useRef, useState, useEffect } from "react";
 import { route } from "@/content/routes";
 import heroPoster from "@/assets/images/heroImage.webp";
+
+const HEADLINE_WORDS = ["Uredski", "prostori", "stvoreni", "za", "produktivnost"];
+
+const stats = [
+  { value: "55", label: "privatnih ureda" },
+  { value: "2.300 m²", label: "prostora" },
+  { value: "24/7", label: "pristup" },
+];
 
 const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -51,15 +58,8 @@ const HeroSection = () => {
       className="relative h-screen flex items-center justify-center overflow-hidden"
       aria-label="Hero section - Desk&Co privatni uredski prostori u Zagrebu"
     >
-      {/* Background Video with Parallax */}
-      <motion.div
-        initial={{ scale: 1.2 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
-        className="absolute inset-0"
-        aria-hidden="true"
-      >
-        {/* Poster first for fast LCP */}
+      {/* Pozadina: poster + video, spori "dišući" zoom preko CSS-a */}
+      <div className="absolute inset-0 hero-breathe" aria-hidden="true">
         <Image
           src={heroPoster}
           alt="Desk&Co uredski prostori u zgradi TOZ-a"
@@ -84,26 +84,36 @@ const HeroSection = () => {
             aria-label="Desk&Co uredski prostori u zgradi TOZ-a"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
-      </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75"></div>
+      </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-6xl">
-        <div className="hero-rise [animation-delay:150ms]">
+      {/* Središnji sadržaj */}
+      <div className="relative z-10 text-center px-4 max-w-6xl pb-28 md:pb-24">
+        <div className="hero-rise [animation-delay:100ms]">
           <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
-            Desk&Co TOZ
+            Desk&Co · Zgrada TOZ-a od 1937.
           </span>
         </div>
 
-        <h1 className="hero-rise [animation-delay:280ms] text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
-          Uredski prostori stvoreni za produktivnost
+        {/* Naslov se otkriva riječ po riječ */}
+        <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+          {HEADLINE_WORDS.map((word, i) => (
+            <span
+              key={word}
+              className="hero-rise inline-block"
+              style={{ animationDelay: `${220 + i * 90}ms` }}
+            >
+              {word}
+              {i < HEADLINE_WORDS.length - 1 ? " " : ""}
+            </span>
+          ))}
         </h1>
 
-        <p className="hero-rise [animation-delay:420ms] text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
+        <p className="hero-rise [animation-delay:700ms] text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto">
           Privatni, opremljeni uredi u povijesnoj zgradi TOZ-a, s recepcijom i pristupom business clubu
         </p>
 
-        <div className="hero-rise [animation-delay:560ms] flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div className="hero-rise [animation-delay:820ms] flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href={route("bookTour")}>
             <button
               className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center gap-2"
@@ -123,28 +133,66 @@ const HeroSection = () => {
           </Link>
         </div>
 
-        {/* Trust row */}
-        <p className="hero-rise [animation-delay:700ms] mt-8 text-sm text-white/80">
+        <p className="hero-rise [animation-delay:940ms] mt-7 text-sm text-white/80">
           ★ 4,9 na Googleu · 50+ tvrtki · Useljenje odmah
         </p>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        aria-label="Scroll down indicator"
-      >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1 h-2 bg-white/50 rounded-full"
-          />
+      {/* Donji rub heroja: statistika lijevo, widget za obilaske desno */}
+      <div className="absolute inset-x-0 bottom-0 z-10 hero-rise [animation-delay:1100ms]">
+        <div className="mx-auto w-[min(92%,1800px)] pb-6 flex items-end justify-between gap-6">
+          <dl className="hidden md:flex gap-10">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dd className="text-3xl font-bold text-white tracking-tight">
+                  {stat.value}
+                </dd>
+                <dt className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-white/60">
+                  {stat.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+
+          <div className="hidden lg:block w-72 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs text-white/80">Obilasci prostora</span>
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/20">
+                Dostupno
+              </span>
+            </div>
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <p className="text-[11px] text-white/60 mb-0.5">Radnim danom</p>
+                <p className="text-xl text-white font-semibold">9:00 – 16:00</p>
+              </div>
+              <a
+                href="tel:+38517730093"
+                aria-label="Nazovite Desk&Co"
+                onClick={() =>
+                  window.dataLayer?.push({ event: "phone_click", location: "hero_widget" })
+                }
+                className="w-10 h-10 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+              >
+                <BsTelephone />
+              </a>
+            </div>
+            <Link
+              href={route("bookTour")}
+              className="block text-center bg-white text-black text-sm font-semibold py-3 rounded-xl hover:bg-gray-100 active:scale-[0.98] transition-all"
+            >
+              Rezerviraj svoj termin
+            </Link>
+          </div>
         </div>
-      </motion.div>
+
+        {/* Scroll indikator */}
+        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 hidden md:block" aria-hidden="true">
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+            <div className="w-1 h-2 bg-white/50 rounded-full hero-scroll-dot" />
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
