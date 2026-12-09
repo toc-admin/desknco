@@ -17,7 +17,7 @@ export default function K4News() {
   const posts = getRecentBlogs(3);
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+    <section className="mx-auto w-full px-5 py-20 md:px-8 md:py-28">
       <div className="mb-10 flex items-baseline justify-between gap-6">
         <K4Label>Novosti</K4Label>
         <K4ArrowLink href={route("blog")} className="text-[13px] tracking-[0.08em] text-[#121212]">

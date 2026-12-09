@@ -11,7 +11,7 @@ import K4Reveal from "./K4Reveal";
  */
 export default function K4Triptych() {
   return (
-    <section aria-label="Fotografije prostora" className="mx-auto max-w-[1440px] px-5 py-4 md:px-8">
+    <section aria-label="Fotografije prostora" className="mx-auto w-full px-5 py-4 md:px-8">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[5fr_4fr_2.5fr]">
         <K4Reveal className="relative h-[55vh] overflow-hidden md:h-[70vh]">
           <Image

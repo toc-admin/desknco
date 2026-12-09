@@ -5,7 +5,7 @@ import { K4_FOCUS, K4ArrowLink } from "./K4Ui";
 export default function K4Cta() {
   return (
     <section className="border-t border-[#E5E5E5]">
-      <div className="mx-auto max-w-[1440px] px-5 py-20 text-center md:px-8 md:py-28">
+      <div className="mx-auto w-full px-5 py-20 text-center md:px-8 md:py-28">
         <h2 className="text-4xl font-medium uppercase tracking-tight text-[#121212] md:text-5xl lg:text-6xl">
           Dođite vidjeti prostor uživo
         </h2>

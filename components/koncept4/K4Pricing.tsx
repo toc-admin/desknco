@@ -52,7 +52,7 @@ const ROWS: Row[] = [
 /** Švicarska tablica ponude: 5 redova-linkova između hairline linija, hover boji naziv u taupe. */
 export default function K4Pricing() {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-8 md:pb-28">
+    <section className="mx-auto w-full px-5 pb-20 md:px-8 md:pb-28">
       <K4Label className="mb-8">Usluge i cijene</K4Label>
 
       <div>

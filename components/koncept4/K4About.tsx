@@ -10,7 +10,7 @@ const STATS = [
 /** O nama: lijevo editorial justified paragraf, desno tri goleme tanke brojke među hairline linijama. */
 export default function K4About() {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+    <section className="mx-auto w-full px-5 py-20 md:px-8 md:py-28">
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <K4Label>O Desk&amp;Co</K4Label>

@@ -8,7 +8,7 @@ import K3Logo from "@/components/koncept3/K3Logo";
 export default function K4Hero() {
   return (
     <section className="relative overflow-hidden border-b border-[#E5E5E5] bg-white">
-      <div className="relative mx-auto max-w-[1440px] px-5 pb-24 pt-20 md:px-8 md:pb-32 md:pt-28">
+      <div className="relative mx-auto w-full px-5 pb-24 pt-20 md:px-8 md:pb-32 md:pt-28">
         <div className="flex justify-end">
           <p className="max-w-[300px] text-justify text-[13px] uppercase leading-relaxed tracking-wide text-[#121212]/70">
             Stvaramo urede koji povezuju ljude s prostorom, svjetlom i osjećajem mira — u srcu

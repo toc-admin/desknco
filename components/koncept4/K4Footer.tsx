@@ -10,7 +10,7 @@ const linkClass = `uppercase underline decoration-1 underline-offset-4 transitio
 export default function K4Footer() {
   return (
     <footer className="border-t border-[#E5E5E5] bg-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-14 text-[12px] uppercase tracking-[0.12em] text-[#121212] sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+      <div className="mx-auto grid w-full grid-cols-1 gap-10 px-5 py-14 text-[12px] uppercase tracking-[0.12em] text-[#121212] sm:grid-cols-2 md:px-8 lg:grid-cols-4">
         <div>
           <K3Logo className="h-7 w-auto text-[#121212]" />
           <p className="mt-5 leading-relaxed text-[#121212]/70">

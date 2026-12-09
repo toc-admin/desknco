@@ -16,7 +16,7 @@ const NAV = [
 export default function K4Header() {
   return (
     <header className="border-b border-[#E5E5E5] bg-white">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-16 w-full items-center justify-between gap-6 px-5 md:px-8">
         <Link href="/" aria-label="Desk&Co — naslovna" className={`shrink-0 text-[#121212] ${K4_FOCUS}`}>
           <K3Logo className="h-8 w-auto" />
         </Link>
