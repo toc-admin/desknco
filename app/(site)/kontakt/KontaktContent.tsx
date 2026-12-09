@@ -96,33 +96,20 @@ const KontaktContent = () => {
         </motion.div>
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
+          <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Kontaktirajte nas
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
-          >
-            Pronađimo zajedno savršen prostor
-          </motion.h1>
+          <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+            Pronađimo zajedno savršen{" "}
+            <span className="font-editorial italic font-medium">prostor</span>
+          </h1>
 
-          <motion.p
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto"
-          >
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
             Imate pitanja? Želite razgledati prostore? Tu smo da vam pomognemo
-          </motion.p>
+          </p>
         </div>
 
         {/* Scroll Indicator */}
@@ -143,7 +130,7 @@ const KontaktContent = () => {
       </section>
 
       {/* Contact Info Cards */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {contactInfo.map((info, index) => (
@@ -152,10 +139,23 @@ const KontaktContent = () => {
                 href={info.link}
                 target={info.title === "Adresa" ? "_blank" : "_self"}
                 rel={info.title === "Adresa" ? "noopener noreferrer" : ""}
-                initial={{ opacity: 0, y: 20 }}
+                onClick={() => {
+                  if (info.link.startsWith("tel:")) {
+                    window.dataLayer?.push({
+                      event: "phone_click",
+                      location: "kontakt",
+                    });
+                  } else if (info.link.startsWith("mailto:")) {
+                    window.dataLayer?.push({
+                      event: "email_click",
+                      location: "kontakt",
+                    });
+                  }
+                }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
               >
                 <info.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
@@ -172,7 +172,7 @@ const KontaktContent = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Left - Info */}
@@ -236,6 +236,12 @@ const KontaktContent = () => {
                 </p>
                 <a
                   href="tel:+38517730093"
+                  onClick={() =>
+                    window.dataLayer?.push({
+                      event: "phone_click",
+                      location: "kontakt",
+                    })
+                  }
                   className="inline-flex items-center gap-2 text-gray-900 font-semibold hover:gap-3 transition-all"
                 >
                   Nazovite nas odmah
@@ -245,20 +251,15 @@ const KontaktContent = () => {
             </div>
 
             {/* Right - Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 md:p-12 shadow-xl"
-            >
+            <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
               <ContactForm />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Map Section */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -299,12 +300,12 @@ const KontaktContent = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <FaqComponent title="Često postavljana pitanja" faqs={faqs} />
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 md:py-32 bg-black text-white relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image
@@ -317,42 +318,41 @@ const KontaktContent = () => {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-bold mb-6"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Još imate pitanja?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-white/80 mb-12"
-          >
+          </h2>
+          <p className="text-xl text-white/80 mb-12">
             Kontaktirajte nas direktno ili zakažite razgledavanje
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <a href="mailto:recepcija@desknco.com">
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2">
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="mailto:recepcija@desknco.com"
+              onClick={() =>
+                window.dataLayer?.push({
+                  event: "email_click",
+                  location: "kontakt",
+                })
+              }
+            >
+              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Pošalji email
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
             </a>
-            <a href="tel:+38517730093">
+            <a
+              href="tel:+38517730093"
+              onClick={() =>
+                window.dataLayer?.push({
+                  event: "phone_click",
+                  location: "kontakt",
+                })
+              }
+            >
               <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black transition-all">
                 Nazovi nas
               </button>
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
     </>

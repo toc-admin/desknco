@@ -182,43 +182,27 @@ const BusinessClubPage = () => {
         </motion.div>
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
+          <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Business Club Membership
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
-          >
-            Više od radnog prostora - poslovna zajednica
-          </motion.h1>
+          <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+            Više od radnog prostora - poslovna{" "}
+            <span className="font-editorial italic font-medium">
+              zajednica
+            </span>
+          </h1>
 
-          <motion.p
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto"
-          >
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
             Ekskluzivan pristup coworking prostoru, networking događajima i
             zajednici poduzetnika
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href={route("bookTour")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2">
+              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Pridruži se
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -227,7 +211,7 @@ const BusinessClubPage = () => {
               <span className="text-4xl font-bold text-white">od 110€</span>
               <span className="text-lg text-white/70">/ mjesečno</span>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
@@ -248,7 +232,7 @@ const BusinessClubPage = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -263,10 +247,10 @@ const BusinessClubPage = () => {
             {benefits.map((benefit, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
               >
                 <benefit.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
@@ -281,7 +265,7 @@ const BusinessClubPage = () => {
       </section>
 
       {/* Membership Tiers */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -294,12 +278,8 @@ const BusinessClubPage = () => {
 
           <div className="grid md:grid-cols-1 gap-8 max-w-5xl mx-auto">
             {membershipTiers.map((tier, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className={`bg-white rounded-2xl p-8 hover:ring-2 hover:ring-black hover:shadow-2xl ${
                   tier.popular
                     ? "ring-2 ring-black shadow-2xl transform md:scale-105"
@@ -331,7 +311,7 @@ const BusinessClubPage = () => {
                 </ul>
                 <Link href={route("bookTour")} className="block">
                   <button
-                    className={`w-full py-4 rounded-full font-semibold transition-all ${
+                    className={`w-full py-4 rounded-full font-semibold transition-all active:scale-[0.98] ${
                       tier.popular
                         ? "bg-black text-white hover:bg-black"
                         : "bg-black text-white hover:text-white hover:bg-black/80"
@@ -340,14 +320,14 @@ const BusinessClubPage = () => {
                     Pridruži se
                   </button>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* What's Included */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -359,28 +339,22 @@ const BusinessClubPage = () => {
               </p>
               <ul className="space-y-4">
                 {included.map((item, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
+                  <li key={index} className="flex items-start gap-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
                       <FaCheck className="w-3 h-3 text-green-600" />
                     </div>
                     <span className="text-lg text-gray-700">{item}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </div>
 
             <div className="relative">
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
                 className="rounded-2xl overflow-hidden shadow-2xl"
               >
                 <Image
@@ -393,10 +367,10 @@ const BusinessClubPage = () => {
 
               {/* Floating stats card */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
+                transition={{ duration: 0.6 }}
                 className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl"
               >
                 <div className="flex items-center gap-4">
@@ -415,7 +389,7 @@ const BusinessClubPage = () => {
       </section>
 
       {/* Events Section */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -428,14 +402,7 @@ const BusinessClubPage = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {events.map((event, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6"
-              >
+              <div key={index} className="bg-white rounded-2xl p-6">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-xl font-bold text-gray-900">
                     {event.title}
@@ -445,14 +412,14 @@ const BusinessClubPage = () => {
                   </span>
                 </div>
                 <p className="text-gray-600">{event.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Perfect For Section */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -467,10 +434,10 @@ const BusinessClubPage = () => {
             {perfectFor.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-gray-50 rounded-2xl p-6 hover:bg-gray-100 transition-colors"
               >
                 <item.icon className="w-10 h-10 text-gray-900 mb-4" />
@@ -485,7 +452,7 @@ const BusinessClubPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 md:py-32 bg-black text-white relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image
@@ -500,32 +467,15 @@ const BusinessClubPage = () => {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-bold mb-6"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Pridružite se zajednici
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-white/80 mb-12"
-          >
+          </h2>
+          <p className="text-xl text-white/80 mb-12">
             Zakažite razgledavanje i upoznajte našu zajednicu
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href={route("bookTour")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2">
+              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Rezerviraj obilazak
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -535,31 +485,27 @@ const BusinessClubPage = () => {
                 Kontaktiraj nas
               </button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16 text-center">
             Često postavljana pitanja
           </h2>
           <div className="space-y-6">
             {faqs.map((faq, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-colors"
               >
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {faq.q}
                 </h3>
                 <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

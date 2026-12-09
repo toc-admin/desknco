@@ -31,54 +31,31 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-12">
           {/* Back button */}
           <Link href={route("blog")}>
-            <motion.button
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8 font-medium"
-            >
+            <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8 font-medium">
               <BsArrowLeft />
               Natrag na novosti
-            </motion.button>
+            </button>
           </Link>
 
           {/* Category badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
+          <div>
             <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
               {post.category}
             </span>
-          </motion.div>
+          </div>
 
           {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight"
-          >
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
             {post.title}
-          </motion.h1>
+          </h1>
 
           {/* Excerpt */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-xl text-gray-600 mb-8"
-          >
+          <p className="text-xl text-gray-600 mb-8">
             {post.excerpt}
-          </motion.p>
+          </p>
 
           {/* Meta info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-wrap items-center gap-6 pb-8 border-b border-gray-200"
-          >
+          <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-gray-200">
             <div className="flex items-center gap-2 text-gray-600">
               <BsPerson className="w-5 h-5" />
               <span className="font-medium">{post.author}</span>
@@ -91,7 +68,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
               <BsClock className="w-4 h-4" />
               <span>{post.readingTime} min čitanja</span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -99,9 +76,10 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
       <section className="pb-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
             className="rounded-3xl overflow-hidden shadow-2xl"
           >
             <Image
@@ -117,12 +95,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
       {/* Content */}
       <section className="pb-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="prose prose-lg max-w-none"
-          >
+          <div className="prose prose-lg max-w-none">
             <ReactMarkdown
               rehypePlugins={[rehypeSanitize]}
               components={{
@@ -178,15 +151,15 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
             >
               {post.content}
             </ReactMarkdown>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Related Posts */}
       {relatedBlogs.length > 0 && (
-        <section className="py-24 bg-gray-50">
+        <section className="py-20 md:py-28 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12">
               Povezani članci
             </h2>
             <div className="grid md:grid-cols-2 gap-8">

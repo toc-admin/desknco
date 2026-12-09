@@ -132,8 +132,9 @@ const MarketInsights = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
           <div>
+            <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">Blog</span><span className="h-px flex-1 bg-gray-200" /></div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Novosti i savjeti
+              Novosti i <span className="font-editorial italic font-medium">savjeti</span>
             </h2>
             <p className="text-xl text-gray-600">
               Ostanite u toku s najnovijim vijestima iz Desk&Co

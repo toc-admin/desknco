@@ -36,12 +36,7 @@ const NotFoundContent = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-gray-50 to-white">
         <div className="relative z-10 text-center px-4 max-w-5xl py-32">
           {/* 404 Number */}
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative mb-12"
-          >
+          <div className="relative mb-12">
             <h1 className="text-[150px] md:text-[250px] lg:text-[300px] font-bold text-gray-900 leading-none select-none">
               404
             </h1>
@@ -53,31 +48,23 @@ const NotFoundContent = () => {
             >
               <HiOutlineEmojiSad className="w-24 h-24 md:w-32 md:h-32 text-gray-400" />
             </motion.div>
-          </motion.div>
+          </div>
 
           {/* Text Content */}
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
+          <div>
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-              Stranica nije pronađena
+              Stranica nije{" "}
+              <span className="font-editorial italic font-medium">pronađena</span>
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
               Ups! Izgleda da ste zalutali. Stranica koju tražite ne postoji ili je premještena.
             </p>
-          </motion.div>
+          </div>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-          >
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
             <Link href={route("home")}>
-              <button className="group bg-black text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-all flex items-center gap-2">
+              <button className="group bg-black text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-all active:scale-[0.98] flex items-center gap-2">
                 <BsHouseDoor className="w-5 h-5" />
                 Povratak na početnu
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -88,37 +75,28 @@ const NotFoundContent = () => {
                 Kontaktirajte nas
               </button>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Quick Links */}
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-          >
+          <div>
             <p className="text-sm text-gray-500 mb-6 uppercase tracking-wider">
               Ili istražite naše usluge
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
               {quickLinks.map((link, index) => (
                 <Link key={index} href={link.link}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8 + index * 0.1 }}
-                    className="group bg-white border border-gray-200 rounded-2xl p-6 hover:border-black hover:shadow-lg transition-all text-left"
-                  >
+                  <div className="group bg-white border border-gray-200 rounded-2xl p-6 hover:border-black hover:shadow-lg transition-all text-left">
                     <h3 className="font-bold text-gray-900 mb-2 group-hover:text-black">
                       {link.title}
                     </h3>
                     <p className="text-sm text-gray-600">
                       {link.description}
                     </p>
-                  </motion.div>
+                  </div>
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Decorative Background Elements */}

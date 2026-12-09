@@ -16,12 +16,10 @@ const TOZStory = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left - Text Content */}
           <div>
-            <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
-              Naša priča
-            </span>
+            <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">Od 1937.</span><span className="h-px flex-1 bg-gray-200" /></div>
 
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Gdje povijest susreće inovaciju
+              Gdje povijest susreće <span className="font-editorial italic font-medium">inovaciju</span>
             </h2>
 
             <div className="space-y-4 text-lg text-gray-700 leading-relaxed mb-8">

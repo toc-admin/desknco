@@ -164,42 +164,24 @@ const MeetingRoomsInfoPage = () => {
         </motion.div>
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
+          <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Sobe za Sastanke
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
-          >
-            Odradite sastanak s lakoćom
-          </motion.h1>
+          <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+            Odradite sastanak s{" "}
+            <span className="font-editorial italic font-medium">lakoćom</span>
+          </h1>
 
-          <motion.p
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto"
-          >
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
             Potpuno opremljena soba za sastanke do 8 osoba na zapadu Zagreba
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href={route("bookMeetingRoom")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2">
+              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Rezerviraj sada
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -208,7 +190,7 @@ const MeetingRoomsInfoPage = () => {
               <span className="text-4xl font-bold text-white">40€</span>
               <span className="text-lg text-white/70">/ sat</span>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
@@ -229,7 +211,7 @@ const MeetingRoomsInfoPage = () => {
       </section>
 
       {/* Meeting Room Showcase */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -242,9 +224,10 @@ const MeetingRoomsInfoPage = () => {
 
           {/* Main Room Card */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
             className="bg-white rounded-3xl overflow-hidden shadow-2xl"
           >
             <div className="grid lg:grid-cols-2 gap-0">
@@ -302,7 +285,7 @@ const MeetingRoomsInfoPage = () => {
                 </div>
 
                 <Link href={route("meetingRooms")}>
-                  <button className="w-full bg-black text-white py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-all">
+                  <button className="w-full bg-black text-white py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-all active:scale-[0.98]">
                     Rezerviraj termin
                   </button>
                 </Link>
@@ -313,7 +296,7 @@ const MeetingRoomsInfoPage = () => {
       </section>
 
       {/* Equipment Section */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -328,10 +311,10 @@ const MeetingRoomsInfoPage = () => {
             {equipment.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="group bg-white rounded-2xl p-8 hover:shadow-lg transition-all"
               >
                 <item.icon className="w-12 h-12 text-gray-900 mb-4 group-hover:scale-110 transition-transform" />
@@ -346,7 +329,7 @@ const MeetingRoomsInfoPage = () => {
       </section>
 
       {/* What's Included */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -358,19 +341,12 @@ const MeetingRoomsInfoPage = () => {
               </p>
               <ul className="space-y-4">
                 {included.map((item, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
+                  <li key={index} className="flex items-start gap-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-1">
                       <FaCheck className="w-3 h-3 text-green-600" />
                     </div>
                     <span className="text-lg text-gray-700">{item}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
 
@@ -387,9 +363,10 @@ const MeetingRoomsInfoPage = () => {
 
             <div className="relative">
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
                 className="rounded-2xl overflow-hidden shadow-2xl"
               >
                 <Image
@@ -405,7 +382,7 @@ const MeetingRoomsInfoPage = () => {
       </section>
 
       {/* Use Cases */}
-      <section className="py-24 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -418,12 +395,8 @@ const MeetingRoomsInfoPage = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {useCases.map((useCase, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="bg-white rounded-2xl p-6 hover:shadow-lg transition-shadow"
               >
                 <div className="flex justify-between items-start mb-3">
@@ -435,14 +408,14 @@ const MeetingRoomsInfoPage = () => {
                   </span>
                 </div>
                 <p className="text-gray-600">{useCase.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Booking Process */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -455,14 +428,7 @@ const MeetingRoomsInfoPage = () => {
 
           <div className="grid md:grid-cols-3 gap-12">
             {steps.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="text-center"
-              >
+              <div key={index} className="text-center">
                 <div className="inline-block w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6">
                   {item.step}
                 </div>
@@ -470,14 +436,14 @@ const MeetingRoomsInfoPage = () => {
                   {item.title}
                 </h3>
                 <p className="text-gray-600">{item.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 md:py-32 bg-black text-white relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image
@@ -492,32 +458,15 @@ const MeetingRoomsInfoPage = () => {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-bold mb-6"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Rezervirajte sobu za sastanak
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-white/80 mb-12"
-          >
+          </h2>
+          <p className="text-xl text-white/80 mb-12">
             Provjerite dostupnost i rezervirajte u nekoliko klikova
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href={route("bookMeetingRoom")}>
-              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2">
+              <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all active:scale-[0.98] flex items-center gap-2">
                 Rezerviraj sada
                 <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -527,31 +476,27 @@ const MeetingRoomsInfoPage = () => {
                 Kontaktirajte nas
               </button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-20 md:py-28 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16 text-center">
             Često postavljana pitanja
           </h2>
           <div className="space-y-6">
             {faqs.map((faq, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-colors"
               >
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {faq.q}
                 </h3>
                 <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

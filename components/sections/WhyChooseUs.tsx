@@ -113,8 +113,9 @@ const WhyChooseUs = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="h-px flex-1 bg-gray-200" /><span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">Prednosti</span><span className="h-px flex-1 bg-gray-200" /></div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Zašto Desk&Co?
+            Zašto <span className="font-editorial italic font-medium">Desk&Co</span>?
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Više od uredskog prostora - prostor gdje se rađaju ideje

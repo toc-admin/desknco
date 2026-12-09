@@ -28,8 +28,9 @@ const CTASection = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="h-px flex-1 bg-white/15" /><span className="text-[11px] uppercase tracking-[0.18em] text-white/50">Kontakt</span><span className="h-px flex-1 bg-white/15" /></div>
         <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-          Spremni ste za svoj novi ured?
+          Spremni ste za svoj novi <span className="font-editorial italic font-medium">ured</span>?
         </h2>
 
         <p className="text-xl text-white/90 mb-12 max-w-2xl mx-auto">

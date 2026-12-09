@@ -65,8 +65,9 @@ const FeaturedServices = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="h-px flex-1 bg-gray-200" /><span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">Ponuda</span><span className="h-px flex-1 bg-gray-200" /></div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Naše usluge
+            Naše <span className="font-editorial italic font-medium">usluge</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Od privatnih ureda do coworking prostora - pronađite savršeno rješenje

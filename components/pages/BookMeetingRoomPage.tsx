@@ -59,32 +59,31 @@ const BookMeetingRoomPage = () => {
       {/* Hero Section */}
       <section className="relative pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
               Rezervacija meeting prostorija
             </span>
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Rezervirajte sobu za sastanak
+              Rezervirajte sobu za{" "}
+              <span className="font-editorial italic font-medium">
+                sastanak
+              </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Profesionalno opremljene sobe za sastanke do 8 osoba.
               Rezervirajte po satu.
             </p>
-          </motion.div>
+          </div>
 
           {/* Capacity Info */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {capacity.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 + 0.3, duration: 0.6 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-white rounded-2xl p-6 text-center shadow-sm"
               >
                 <item.icon className="w-10 h-10 text-gray-900 mx-auto mb-3" />
@@ -119,12 +118,7 @@ const BookMeetingRoomPage = () => {
       {/* Booking System Section */}
       <section className="pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="bg-gray-50 rounded-3xl p-6 md:p-8 shadow-xl"
-          >
+          <div className="bg-gray-50 rounded-3xl p-6 md:p-8 shadow-xl">
             <div className="text-center mb-6">
               <BsCalendar3 className="w-10 h-10 text-gray-900 mx-auto mb-3" />
               <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -149,20 +143,26 @@ const BookMeetingRoomPage = () => {
                 Kontakt:{" "}
                 <a
                   href="tel:+38517730093"
+                  onClick={() =>
+                    window.dataLayer?.push({
+                      event: "phone_click",
+                      location: "book_meeting_room",
+                    })
+                  }
                   className="text-blue-600 hover:underline"
                 >
                   +385 1 7730 093
                 </a>
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Additional Info Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 md:py-28 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 text-center">
             Dodatne informacije
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -203,12 +203,28 @@ const BookMeetingRoomPage = () => {
               Naša recepcija dostupna je za sva pitanja
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:+38517730093">
-                <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+              <a
+                href="tel:+38517730093"
+                onClick={() =>
+                  window.dataLayer?.push({
+                    event: "phone_click",
+                    location: "book_meeting_room",
+                  })
+                }
+              >
+                <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all active:scale-[0.98]">
                   Nazovi nas
                 </button>
               </a>
-              <a href="mailto:recepcija@desknco.com">
+              <a
+                href="mailto:recepcija@desknco.com"
+                onClick={() =>
+                  window.dataLayer?.push({
+                    event: "email_click",
+                    location: "book_meeting_room",
+                  })
+                }
+              >
                 <button className="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition-all">
                   Pošalji email
                 </button>
