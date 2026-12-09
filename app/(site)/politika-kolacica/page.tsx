@@ -76,29 +76,28 @@ export default function CookiePolicyPage() {
                   3.1 Nužni kolačići (Essential Cookies)
                 </h3>
                 <p className="mb-3">
-                  Ovi kolačići su neophodni za funkcioniranje web stranice i ne mogu se isključiti.
-                  Obično se postavljaju samo kao odgovor na vaše radnje, kao što su postavljanje
-                  sigurnosnih postavki, prijava ili popunjavanje obrazaca.
+                  Ovi zapisi su neophodni za funkcioniranje web stranice i ne mogu se isključiti.
+                  Vaš odabir privole spremamo lokalno u vašem pregledniku (localStorage) — ne
+                  šaljemo ga nikome.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full bg-white border border-gray-200">
                     <thead>
                       <tr className="bg-gray-100">
-                        <th className="px-4 py-2 text-left border-b">Naziv kolačića</th>
+                        <th className="px-4 py-2 text-left border-b">Naziv zapisa</th>
                         <th className="px-4 py-2 text-left border-b">Svrha</th>
                         <th className="px-4 py-2 text-left border-b">Trajanje</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="px-4 py-2 border-b">desknco-gdpr-consent</td>
-                        <td className="px-4 py-2 border-b">Pamti vašu privolu za kolačiće</td>
-                        <td className="px-4 py-2 border-b">365 dana</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-2 border-b">session_id</td>
-                        <td className="px-4 py-2 border-b">Održava vašu sesiju aktivnom</td>
-                        <td className="px-4 py-2 border-b">Sesija</td>
+                        <td className="px-4 py-2 border-b">dnc-consent-v1</td>
+                        <td className="px-4 py-2 border-b">
+                          Pamti vašu privolu za kolačiće (localStorage)
+                        </td>
+                        <td className="px-4 py-2 border-b">
+                          Dok ga ne obrišete ili promijenite odabir
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -110,34 +109,12 @@ export default function CookiePolicyPage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   3.2 Funkcionalni kolačići (Functional Cookies)
                 </h3>
-                <p className="mb-3">
-                  Ovi kolačići omogućuju poboljšane funkcionalnosti i personalizaciju, kao što su
-                  video zapisi i chat alati. Mogu ih postaviti mi ili treće strane čije smo
-                  usluge dodali na našu stranicu.
+                <p>
+                  Sama stranica ne postavlja vlastite funkcionalne kolačiće. Ugrađeni servisi —
+                  Calendly (rezervacija obilaska), OfficeRnD (rezervacijski sustav) i Google
+                  Maps (karta lokacije) — mogu postaviti vlastite kolačiće tek kada otvorite
+                  stranicu na kojoj se nalaze. Više o njima u odjeljku 4.
                 </p>
-                <div className="overflow-x-auto">
-                  <table className="min-w-full bg-white border border-gray-200">
-                    <thead>
-                      <tr className="bg-gray-100">
-                        <th className="px-4 py-2 text-left border-b">Naziv kolačića</th>
-                        <th className="px-4 py-2 text-left border-b">Svrha</th>
-                        <th className="px-4 py-2 text-left border-b">Trajanje</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td className="px-4 py-2 border-b">language_preference</td>
-                        <td className="px-4 py-2 border-b">Pamti vaš odabir jezika</td>
-                        <td className="px-4 py-2 border-b">30 dana</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-2 border-b">user_preferences</td>
-                        <td className="px-4 py-2 border-b">Pamti vaše postavke</td>
-                        <td className="px-4 py-2 border-b">90 dana</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
               </div>
 
               {/* Analytics Cookies */}
@@ -147,8 +124,10 @@ export default function CookiePolicyPage() {
                 </h3>
                 <p className="mb-3">
                   Ovi kolačići nam omogućuju da brojimo posjete i izvore prometa kako bismo mogli
-                  mjeriti i poboljšati izvedbu naše stranice. Pomažu nam da saznamo koje su stranice
-                  najpopularnije i najmanje popularne te da vidimo kako se posjetitelji kreću po stranici.
+                  mjeriti i poboljšati izvedbu naše stranice (Google Analytics 4 putem Google Tag
+                  Managera). Postavljaju se <strong className="text-gray-900">tek nakon vaše
+                  privole</strong> — koristimo Google Consent Mode v2, pa su do privole svi
+                  analitički kolačići uskraćeni.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full bg-white border border-gray-200">
@@ -163,21 +142,15 @@ export default function CookiePolicyPage() {
                     <tbody>
                       <tr>
                         <td className="px-4 py-2 border-b">_ga</td>
-                        <td className="px-4 py-2 border-b">Google Analytics</td>
+                        <td className="px-4 py-2 border-b">Google Analytics 4</td>
                         <td className="px-4 py-2 border-b">Razlikuje korisnike</td>
                         <td className="px-4 py-2 border-b">2 godine</td>
                       </tr>
                       <tr>
-                        <td className="px-4 py-2 border-b">_gid</td>
-                        <td className="px-4 py-2 border-b">Google Analytics</td>
-                        <td className="px-4 py-2 border-b">Razlikuje korisnike</td>
-                        <td className="px-4 py-2 border-b">24 sata</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-2 border-b">_gat</td>
-                        <td className="px-4 py-2 border-b">Google Analytics</td>
-                        <td className="px-4 py-2 border-b">Ograničava broj zahtjeva</td>
-                        <td className="px-4 py-2 border-b">1 minuta</td>
+                        <td className="px-4 py-2 border-b">_ga_*</td>
+                        <td className="px-4 py-2 border-b">Google Analytics 4</td>
+                        <td className="px-4 py-2 border-b">Održava stanje sesije</td>
+                        <td className="px-4 py-2 border-b">2 godine</td>
                       </tr>
                     </tbody>
                   </table>
@@ -190,9 +163,10 @@ export default function CookiePolicyPage() {
                   3.4 Marketinški kolačići (Marketing Cookies)
                 </h3>
                 <p className="mb-3">
-                  Ovi kolačići mogu biti postavljeni putem naše stranice od strane naših
-                  oglašivačkih partnera. Mogu se koristiti za izradu profila vaših interesa i
-                  prikazivanje relevantnih oglasa na drugim stranicama.
+                  Ovi kolačići služe mjerenju učinka naših Google Ads oglasa (npr. je li posjet
+                  došao preko oglasa). Postavljaju se <strong className="text-gray-900">tek
+                  nakon vaše privole</strong> za marketinške kolačiće. Ne koristimo ih za
+                  izradu profila niti prodaju podataka.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full bg-white border border-gray-200">
@@ -206,16 +180,10 @@ export default function CookiePolicyPage() {
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="px-4 py-2 border-b">_fbp</td>
-                        <td className="px-4 py-2 border-b">Facebook</td>
-                        <td className="px-4 py-2 border-b">Ciljani oglasi</td>
+                        <td className="px-4 py-2 border-b">_gcl_au</td>
+                        <td className="px-4 py-2 border-b">Google Ads</td>
+                        <td className="px-4 py-2 border-b">Mjerenje konverzija oglasa</td>
                         <td className="px-4 py-2 border-b">90 dana</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-2 border-b">IDE</td>
-                        <td className="px-4 py-2 border-b">Google</td>
-                        <td className="px-4 py-2 border-b">Praćenje oglasa</td>
-                        <td className="px-4 py-2 border-b">13 mjeseci</td>
                       </tr>
                     </tbody>
                   </table>
@@ -294,7 +262,9 @@ export default function CookiePolicyPage() {
                 <h3 className="font-bold text-gray-900 mb-2">5.1 Putem našeg bannera za privolu</h3>
                 <p>
                   Kada prvi put posjetite našu web stranicu, prikazat će vam se banner koji vam
-                  omogućuje prihvaćanje ili odbijanje kolačića.
+                  omogućuje prihvaćanje, odbijanje ili granularno podešavanje kolačića
+                  (analitika i marketing zasebno). Odabir možete promijeniti u bilo kojem
+                  trenutku klikom na &bdquo;Postavke kolačića&rdquo; u podnožju stranice.
                 </p>
               </div>
 
