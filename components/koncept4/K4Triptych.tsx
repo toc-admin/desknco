@@ -11,9 +11,12 @@ import K4Reveal from "./K4Reveal";
  */
 export default function K4Triptych() {
   return (
-    <section aria-label="Fotografije prostora" className="mx-auto w-full px-5 py-4 md:px-8">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[5fr_4fr_2.5fr]">
-        <K4Reveal className="relative h-[38vh] overflow-hidden md:h-[42vh]">
+    <section
+      aria-label="Fotografije prostora"
+      className="mx-auto h-full min-h-0 w-full px-5 pb-5 md:px-8"
+    >
+      <div className="grid h-full grid-cols-1 gap-4 max-md:auto-rows-[38vh] md:grid-cols-[5fr_4fr_2.5fr]">
+        <K4Reveal className="relative overflow-hidden">
           <Image
             src={receptionImage}
             alt="Recepcija Desk&Co prostora u zgradi TOZ-a"
@@ -27,7 +30,7 @@ export default function K4Triptych() {
           </p>
         </K4Reveal>
 
-        <K4Reveal className="relative h-[38vh] overflow-hidden md:h-[42vh]" delay={0.1}>
+        <K4Reveal className="relative overflow-hidden" delay={0.1}>
           <Image
             src={officeImage}
             alt="Privatni ured u Desk&Co prostoru"
@@ -41,7 +44,7 @@ export default function K4Triptych() {
           </p>
         </K4Reveal>
 
-        <K4Reveal className="relative h-[38vh] overflow-hidden md:h-[42vh]" delay={0.2}>
+        <K4Reveal className="relative overflow-hidden" delay={0.2}>
           <Image
             src={meetingRoomImage}
             alt="Soba za sastanke u Desk&Co prostoru"

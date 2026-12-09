@@ -31,8 +31,13 @@ export default function Koncept4Page() {
     >
       <K4Header />
       <main>
-        <K4Hero />
-        <K4Triptych />
+        {/* Hero + triptih = jedan viewport (nav je h-16 = 64px) */}
+        <div className="flex flex-col md:h-[calc(100vh-64px)] md:min-h-[620px]">
+          <K4Hero />
+          <div className="min-h-0 flex-1">
+            <K4Triptych />
+          </div>
+        </div>
         <K4Marquee />
         <K4About />
         <K4Pricing />
