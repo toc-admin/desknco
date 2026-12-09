@@ -143,9 +143,9 @@ const HeroSection = () => {
       {/* Donji rub heroja: statistika lijevo, widget za obilaske desno */}
       <div className="absolute inset-x-0 bottom-0 z-10 hero-rise [animation-delay:1100ms]">
         <div className="mx-auto w-[min(92%,1800px)] pb-6 flex items-end justify-between gap-6">
-          <dl className="hidden md:flex gap-10">
+          <dl className="hidden md:flex">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <div key={stat.label} className="pl-8 ml-8 border-l border-white/15 first:pl-0 first:ml-0 first:border-0">
                 <dd className="text-3xl font-bold text-white tracking-tight">
                   {stat.value}
                 </dd>
