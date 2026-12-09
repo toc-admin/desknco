@@ -72,88 +72,102 @@ const formatDate = (dateString: string) => {
 
 const BlogPost = ({ blog }: { blog: Blog }) => {
   return (
-    <Link href={`${route("blog")}/${blog.slug}`} className="block h-full">
-      <article className="group h-full glass-panel rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/20 hover:translate-y-[-2px]">
-        {/* Slika */}
-        <div className="relative overflow-hidden aspect-[4/3]">
+    <Link href={`${route("blog")}/${blog.slug}`}>
+      <div className="group cursor-pointer">
+        <div className="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
           <Image
             alt={blog.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
             src={blog.coverImage}
           />
-          <span className="absolute top-4 left-4 glass-chip rounded-full px-3.5 py-1.5 text-xs text-cream">
-            {blog.category}
-          </span>
-        </div>
 
-        {/* Sadržaj */}
-        <div className="p-6">
-          <h3 className="text-xl text-cream font-light leading-snug mb-3 line-clamp-2">
-            {blog.title}
-          </h3>
-          <p className="text-sm text-cream-dim font-light mb-5 line-clamp-2">
-            {blog.excerpt}
-          </p>
+          {/* Dark gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
 
-          {/* Meta */}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-cream-dim/60">
-            <span className="flex items-center gap-1.5">
-              <BsPerson className="w-4 h-4" aria-hidden="true" />
-              {blog.author}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <BsCalendar className="w-3.5 h-3.5" aria-hidden="true" />
-              {formatDate(blog.date)}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <BsClock className="w-3.5 h-3.5" aria-hidden="true" />
-              {blog.readTime} min
+          {/* Category badge */}
+          <div className="absolute top-4 left-4">
+            <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-semibold text-gray-900">
+              {blog.category}
             </span>
           </div>
+
+          {/* Content overlay */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+            <h3 className="font-bold text-white text-xl mb-3 leading-tight line-clamp-2">
+              {blog.title}
+            </h3>
+
+            <p className="text-sm text-white/80 mb-4 line-clamp-2">
+              {blog.excerpt}
+            </p>
+
+            {/* Meta info */}
+            <div className="flex items-center gap-4 text-xs text-white/70">
+              <div className="flex items-center gap-1.5">
+                <BsPerson className="w-4 h-4" />
+                <span>{blog.author}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <BsCalendar className="w-3.5 h-3.5" />
+                <span>{formatDate(blog.date)}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <BsClock className="w-3.5 h-3.5" />
+                <span>{blog.readTime} min</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </article>
+      </div>
     </Link>
   );
 };
 
 const MarketInsights = () => {
   return (
-    <section className="bg-night border-t border-white/10 py-20 md:py-28">
-      <div className="shell">
+    <section className="py-24 md:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
-        <div className="flex items-end justify-between gap-4 mb-12">
+        <div className="flex items-center justify-between mb-12">
           <div>
-            <h2 className="text-4xl md:text-5xl font-light tracking-[-0.02em] text-cream mb-4">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+            >
               Novosti i savjeti
-            </h2>
-            <p className="text-cream-dim font-light text-lg">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-xl text-gray-600"
+            >
               Ostanite u toku s najnovijim vijestima iz Desk&Co
-            </p>
+            </motion.p>
           </div>
 
-          <Link
-            href={route("blog")}
-            className="group hidden md:inline-flex items-center gap-2 text-cream hover:text-moss-light transition-colors whitespace-nowrap"
-          >
-            Sve novosti
-            <BsArrowRight
-              className="transition-transform duration-300 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+          <Link href={route("blog")}>
+            <button className="hidden md:flex items-center gap-2 text-gray-900 font-semibold hover:gap-3 transition-all">
+              Sve novosti
+              <BsArrowRight />
+            </button>
           </Link>
         </div>
 
         {/* Blog Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {recentBlogs.map((blog, index) => (
             <motion.div
               key={blog.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.08 }}
+              transition={{ delay: index * 0.1 }}
             >
               <BlogPost blog={blog} />
             </motion.div>
@@ -162,12 +176,11 @@ const MarketInsights = () => {
 
         {/* Mobile "View All" button */}
         <div className="mt-12 text-center md:hidden">
-          <Link
-            href={route("blog")}
-            className="inline-flex items-center gap-2 bg-moss text-cream font-medium px-7 py-3.5 rounded-full hover:bg-moss-deep hover:brightness-110 active:scale-[0.98]"
-          >
-            Sve novosti
-            <BsArrowRight aria-hidden="true" />
+          <Link href={route("blog")}>
+            <button className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 transition-all">
+              Sve novosti
+              <BsArrowRight />
+            </button>
           </Link>
         </div>
       </div>

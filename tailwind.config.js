@@ -9,27 +9,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-onest)", "sans-serif"],
-        display: ["var(--font-onest)", "sans-serif"],
+        sans: ["var(--font-manrope)", "sans-serif"],
       },
       colors: {
-        // Redizajn v3 — "atmosfera": Espresso / Oat / Deep Moss (boja zidova)
-        "night": "#2B1D16",
-        "night-soft": "#38281C",
-        "cream": "#E9DFCF",
-        "cream-dim": "#C9BCA8",
-        "moss": "#3D5B45",
-        "moss-deep": "#2F4836",
-        "moss-light": "#8FAE93",
-        "sage": "#3D5B45",
-        "sage-deep": "#2F4836",
-        "linen": "#F2ECE2",
-        "espresso": "#2B1D16",
-        "paper": "#FFFFFF",
-        "ink": "#0F1216",
-        "pine": "#0F2C25",
-        "brass": "#0F1216",
-        "brass-light": "#4b5563",
         "red": '#D00000',
         "black": '#000000',
         "white": '#FFFFFF',

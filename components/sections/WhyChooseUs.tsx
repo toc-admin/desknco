@@ -54,50 +54,66 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="bg-night border-t border-white/10 py-20 md:py-28">
-      <div className="shell">
+    <section className="py-24 md:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
-        <div className="max-w-2xl mb-14">
-          <h2 className="text-4xl md:text-5xl font-light tracking-[-0.02em] text-cream mb-4">
+        <div className="text-center mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
+          >
             Zašto Desk&Co?
-          </h2>
-          <p className="text-cream-dim font-light text-lg">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-gray-600 max-w-2xl mx-auto"
+          >
             Više od uredskog prostora - prostor gdje se rađaju ideje
-          </p>
+          </motion.p>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16 pb-16 border-b border-white/10">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <div className="text-4xl md:text-5xl font-light text-cream tracking-tight mb-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="text-center"
+            >
+              <div className="text-5xl md:text-6xl font-bold text-gray-900 mb-2">
                 {stat.number}
               </div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-cream-dim/70">
-                {stat.label}
-              </p>
-            </div>
+              <p className="text-gray-600 font-medium">{stat.label}</p>
+            </motion.div>
           ))}
         </div>
 
         {/* Benefits Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {benefits.map((benefit, index) => (
             <motion.div
-              key={benefit.title}
-              initial={{ opacity: 0, y: 24 }}
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
-              className="glass-panel rounded-2xl p-7 transition-all duration-300 hover:border-white/20 hover:translate-y-[-2px]"
+              transition={{ delay: index * 0.1 }}
+              className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
             >
-              <span className="flex items-center justify-center w-12 h-12 rounded-full bg-moss/20 mb-5">
-                <benefit.icon className="w-5 h-5 text-moss-light" />
-              </span>
-              <h3 className="text-xl font-light text-cream mb-1.5">
+              <benefit.icon className="w-12 h-12 text-gray-900 mb-4" />
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
                 {benefit.title}
               </h3>
-              <p className="text-cream-dim font-light">{benefit.description}</p>
+              <p className="text-gray-600">
+                {benefit.description}
+              </p>
             </motion.div>
           ))}
         </div>

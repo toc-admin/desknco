@@ -30,14 +30,14 @@ const menuVars: Variants = {
 const containerVars: Variants = {
   initial: {
     transition: {
-      staggerChildren: 0.04,
+      staggerChildren: 0.09,
       staggerDirection: -1,
     },
   },
   open: {
     transition: {
       delayChildren: 0.3,
-      staggerChildren: 0.04,
+      staggerChildren: 0.09,
       staggerDirection: 1,
     },
   },
@@ -97,7 +97,7 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
       animate="animate"
       exit="exit"
       style={{ zIndex: 9997 }}
-      className="fixed left-0 top-0 h-full w-full origin-top bg-night/95 backdrop-blur-xl pt-20"
+      className="fixed left-0 top-0 h-full w-full bg-black/50 backdrop-blur-xl pt-20"
     >
       <div className="flex h-full flex-col p-8 overflow-y-auto">
         <motion.div
@@ -126,7 +126,7 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
             >
               <button
                 onClick={() => setShowProducts(!showProducts)}
-                className="w-full flex items-center justify-between text-cream text-2xl font-light py-4 hover:text-cream-dim transition-colors"
+                className="w-full flex items-center justify-between text-white text-2xl font-bold py-4 hover:text-gray-300 transition-colors"
               >
                 <span>Proizvodi i Usluge</span>
                 <motion.div
@@ -156,17 +156,17 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
                         >
                           <div className="flex items-start justify-between">
                             <div>
-                              <h3 className="text-cream font-light text-lg mb-1">
+                              <h3 className="text-white font-bold text-lg mb-1">
                                 {product.title}
                               </h3>
-                              <p className="text-cream-dim text-sm font-light mb-2">
+                              <p className="text-white/60 text-sm mb-2">
                                 {product.description}
                               </p>
-                              <p className="text-moss-light text-sm">
+                              <p className="text-white font-semibold text-sm">
                                 {product.price}
                               </p>
                             </div>
-                            <BsArrowRight className="w-5 h-5 text-cream-dim/60 group-hover:text-cream group-hover:translate-x-1 transition-all flex-shrink-0 mt-1" />
+                            <BsArrowRight className="w-5 h-5 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0 mt-1" />
                           </div>
                         </Link>
                       ))}
@@ -185,20 +185,15 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
           transition={{ delay: 0.8 }}
           className="mt-8 space-y-4"
         >
-          <Link
-            href={route("bookTour")}
-            onClick={closeMenu}
-            className="block w-full text-center bg-moss text-cream py-4 rounded-full font-medium text-lg hover:bg-moss-deep hover:brightness-110 active:scale-[0.98]"
-          >
-            Rezerviraj Obilazak
+          <Link href={route("bookTour")} onClick={closeMenu}>
+            <button className="w-full bg-white text-black py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
+              Rezerviraj Obilazak
+            </button>
           </Link>
-          <a
-            href="https://members.desknco.com/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full text-center glass-panel text-cream py-4 rounded-full font-light text-lg hover:bg-white/10 active:scale-[0.98]"
-          >
-            Login
+          <a href="https://members.desknco.com/login" target="_blank" rel="noopener noreferrer">
+            <button className="w-full border-2 border-white text-white py-4 rounded-full font-bold text-lg hover:bg-white hover:text-black transition-all">
+              Login
+            </button>
           </a>
         </motion.div>
 
@@ -211,13 +206,13 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
         >
           <a
             href="mailto:recepcija@desknco.com"
-            className="block text-cream-dim hover:text-cream transition-colors text-sm"
+            className="block text-white/60 hover:text-white transition-colors text-sm"
           >
             recepcija@desknco.com
           </a>
           <a
             href="tel:+38517730093"
-            className="block text-cream-dim hover:text-cream transition-colors text-sm"
+            className="block text-white/60 hover:text-white transition-colors text-sm"
           >
             +385 1 7730 093
           </a>
@@ -239,12 +234,12 @@ const MobileNavLink = ({ title, href, closeMobMenu }: MobileNavLinkProps) => {
   return (
     <motion.div
       variants={mobileLinkVars}
-      className="text-2xl text-cream font-light border-b border-white/10"
+      className="text-2xl text-white font-bold border-b border-white/10"
     >
       <Link
         onClick={closeMobMenu}
         href={href}
-        className="block py-4 hover:text-cream-dim transition-colors"
+        className="block py-4 hover:text-gray-300 transition-colors"
       >
         {title}
       </Link>

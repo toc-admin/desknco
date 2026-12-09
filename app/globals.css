@@ -16,7 +16,7 @@ html {
 }
 
 body {
-  font-family: var(--font-onest), sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .blurry-bg {
@@ -124,7 +124,7 @@ body {
   position: absolute;
   width: 0%;
   height: 2px;
-  background-color: #0F1216;
+  background-color: #EE770F;
   transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
   transition-duration: 400ms;
   transition-property: width, left;
@@ -234,19 +234,19 @@ body {
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
-  color: #FAF8F4;
-  background-color: #0F1216;
+  color: #FFFFFF;
+  background-color: #3446AF;
   transition: all 800ms;
   font-size: 15px;
   position: relative;
   overflow: hidden;
-  outline: 2px solid #0F1216;
+  outline: 2px solid #3446AF;
 }
 
 .button-home:hover {
   color: #ffffff;
   transform: scale(1.1);
-  outline: 2px solid #0F1216;
+  outline: 2px solid #CD7B62;
   box-shadow: 4px 5px 17px -4px #000000;
 }
 
@@ -257,7 +257,7 @@ body {
   top: 0;
   width: 0;
   height: 100%;
-  background-color: #0F1216;
+  background-color: #CD7B62;
   transform: skewX(45deg);
   z-index: -1;
   transition: width 1000ms;
@@ -368,7 +368,7 @@ button.learn-more-dark .circle {
   margin: 0;
   width: 3rem;
   height: 3rem;
-  background: #0F1216;
+  background: #0A3264;
   border-radius: 1.625rem;
 }
 
@@ -410,7 +410,7 @@ button.learn-more-dark .button-text-dark {
   bottom: 0;
   padding: 0.75rem 0;
   margin: 0 0 0 1.85rem;
-  color: #0F1216;
+  color: #0A3264;
   font-weight: 700;
   line-height: 1.6;
   text-align: center;
@@ -424,101 +424,4 @@ button:hover .circle .icon.arrow.dark {
 
 button:hover .button-text-dark {
   color: #ffffff;
-}
-
-/* Redizajn v3 — glass sustav */
-.glass-panel {
-  background: rgba(32, 21, 15, 0.52);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.glass-chip {
-  background: rgba(32, 21, 15, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.texture-lines {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.028) 0px,
-    rgba(255, 255, 255, 0.028) 1px,
-    transparent 1px,
-    transparent 8px
-  );
-}
-
-/* Široki container — ~92% širine ekrana */
-.shell {
-  width: min(92%, 1800px);
-  margin-inline: auto;
-}
-
-/* Mikro-interakcije — glass/moss linkovi koji se ponašaju kao gumbi */
-a.glass-panel,
-a.bg-moss,
-button.bg-moss {
-  transition-property: color, background-color, border-color, filter, transform,
-    box-shadow;
-  transition-duration: 200ms;
-  transition-timing-function: ease;
-}
-
-/* Hero ulazna sekvenca + lebdenje widgeta — čisti CSS (radi i bez JS-a,
-   SSR HTML nema inline opacity-0). Poštuje prefers-reduced-motion. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Longhand (ne shorthand!) — da [animation-delay:*] utility klase prežive */
-  .hero-rise {
-    animation-name: hero-rise;
-    animation-duration: 700ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    animation-fill-mode: both;
-  }
-
-  @keyframes widget-float {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-6px);
-    }
-  }
-
-  .widget-float {
-    animation: widget-float 6s ease-in-out infinite alternate;
-  }
-}
-
-/* Široke "slats" letvice — meke vertikalne trake različitog intenziteta */
-.texture-slats {
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.05) 0px,
-      rgba(255, 255, 255, 0.015) 34px,
-      rgba(0, 0, 0, 0.22) 72px,
-      rgba(0, 0, 0, 0.06) 96px,
-      rgba(255, 255, 255, 0.05) 118px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.1) 0px,
-      transparent 55px,
-      rgba(255, 255, 255, 0.025) 160px,
-      transparent 230px
-    );
 }

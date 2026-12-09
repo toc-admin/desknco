@@ -42,42 +42,42 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-night border-t border-white/10 text-cream">
-      <div className="shell">
+    <footer className="bg-gray-900 text-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Main Footer Content */}
         <div className="py-16 md:py-20 lg:py-24">
           {/* Top Section - Brand & Newsletter */}
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-16 pb-16 border-b border-white/10">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-16 pb-16 border-b border-gray-800">
             {/* Left - Brand */}
             <div>
               <div className="mb-6">
                 <DesknCo width={160} height={50} color="white" />
               </div>
-              <p className="text-lg text-cream-dim font-light mb-8 max-w-md leading-relaxed">
+              <p className="text-xl text-gray-400 mb-8 max-w-md leading-relaxed">
                 Moderni uredski prostori u povijesnoj zgradi TOZ-a. Gdje se rađaju ideje i gradi budućnost.
               </p>
 
               {/* Contact Info */}
               <div className="space-y-3">
-                <a href="mailto:recepcija@desknco.com" className="flex items-center gap-3 text-cream-dim hover:text-cream transition-colors">
-                  <BsEnvelope className="w-5 h-5 text-moss-light" />
+                <a href="mailto:recepcija@desknco.com" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
+                  <BsEnvelope className="w-5 h-5" />
                   <span>recepcija@desknco.com</span>
                 </a>
-                <a href="tel:+38517730093" className="flex items-center gap-3 text-cream-dim hover:text-cream transition-colors">
-                  <BsTelephone className="w-5 h-5 text-moss-light" />
+                <a href="tel:+38517730093" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
+                  <BsTelephone className="w-5 h-5" />
                   <span>+385 1 7730 093</span>
                 </a>
-                <div className="flex items-center gap-3 text-cream-dim">
-                  <BsGeoAlt className="w-5 h-5 text-moss-light" />
+                <div className="flex items-center gap-3 text-gray-400">
+                  <BsGeoAlt className="w-5 h-5" />
                   <span>Poljačka 56, 10000 Zagreb</span>
                 </div>
               </div>
             </div>
 
             {/* Right - Newsletter */}
-            <div className="lg:ml-auto lg:max-w-[500px] lg:w-full">
-              <h3 className="text-2xl font-light text-cream mb-3">Newsletter</h3>
-              <p className="text-cream-dim font-light mb-6 leading-relaxed">
+            <div className="lg:ml-auto lg:max-w-[500px]">
+              <h3 className="text-2xl font-bold mb-3">Newsletter</h3>
+              <p className="text-gray-400 mb-6 leading-relaxed">
                 Primajte najnovije vijesti, ponude i savjete za poduzetnike direktno u inbox.
               </p>
 
@@ -87,20 +87,19 @@ const Footer = () => {
                   placeholder="Vaša email adresa"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="glass-panel w-full rounded-full px-6 py-4 pr-14 text-cream placeholder:text-cream-dim/50 focus:outline-none focus:border-white/25 transition-colors"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-full px-6 py-4 pr-14 text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
                   required
                 />
                 <button
                   type="submit"
-                  aria-label="Prijavi se na newsletter"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-moss hover:bg-moss-deep hover:brightness-110 active:scale-[0.98] rounded-full flex items-center justify-center transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-white hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
                 >
-                  <BsArrowRight className="w-5 h-5 text-cream" />
+                  <BsArrowRight className="w-5 h-5 text-gray-900" />
                 </button>
               </form>
 
               {status && (
-                <p className="text-sm text-moss-light">{status}</p>
+                <p className="text-sm text-green-400">{status}</p>
               )}
             </div>
           </div>
@@ -109,16 +108,13 @@ const Footer = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
             {/* Services */}
             <div>
-              <h4 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                Usluge
-              </h4>
+              <h4 className="text-lg font-bold mb-4">Usluge</h4>
               <ul className="space-y-3">
                 {services.map((service, index) => (
                   <li key={index}>
                     <Link
                       href={service.link}
-                      className="text-cream-dim font-light hover:text-cream transition-colors"
+                      className="text-gray-400 hover:text-white transition-colors"
                     >
                       {service.name}
                     </Link>
@@ -129,16 +125,13 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                Brzi linkovi
-              </h4>
+              <h4 className="text-lg font-bold mb-4">Brzi linkovi</h4>
               <ul className="space-y-3">
                 {quickLinks.map((link, index) => (
                   <li key={index}>
                     <Link
                       href={link.link}
-                      className="text-cream-dim font-light hover:text-cream transition-colors"
+                      className="text-gray-400 hover:text-white transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -149,16 +142,13 @@ const Footer = () => {
 
             {/* Legal */}
             <div>
-              <h4 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                Pravno
-              </h4>
+              <h4 className="text-lg font-bold mb-4">Pravno</h4>
               <ul className="space-y-3">
                 {legal.map((item, index) => (
                   <li key={index}>
                     <Link
                       href={item.link}
-                      className="text-cream-dim font-light hover:text-cream transition-colors"
+                      className="text-gray-400 hover:text-white transition-colors"
                     >
                       {item.name}
                     </Link>
@@ -169,17 +159,13 @@ const Footer = () => {
 
             {/* Social & Working Hours */}
             <div>
-              <h4 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                Pratite nas
-              </h4>
+              <h4 className="text-lg font-bold mb-4">Pratite nas</h4>
               <div className="flex items-center gap-3 mb-6">
                 <a
                   href="https://www.instagram.com/desknco/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-cream-dim hover:text-cream hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
                 >
                   <FaInstagram className="w-5 h-5" />
                 </a>
@@ -187,8 +173,7 @@ const Footer = () => {
                   href="https://www.linkedin.com/company/desknco"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-cream-dim hover:text-cream hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
                 >
                   <FaLinkedinIn className="w-5 h-5" />
                 </a>
@@ -196,40 +181,39 @@ const Footer = () => {
                   href="https://x.com/DesknCo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="X"
-                  className="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-cream-dim hover:text-cream hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
                 >
                   <FaXTwitter className="w-5 h-5" />
                 </a>
               </div>
 
               <div>
-                <p className="text-sm text-cream mb-2">Radno vrijeme</p>
-                <p className="text-sm text-cream-dim font-light">Pon - Pet: 08:00 - 17:00</p>
-                <p className="text-sm text-cream-dim font-light">Pristup 24/7 za članove</p>
+                <p className="text-sm font-semibold text-white mb-2">Radno vrijeme</p>
+                <p className="text-sm text-gray-400">Pon - Pet: 08:00 - 17:00</p>
+                <p className="text-sm text-gray-400">Pristup 24/7 za članove</p>
               </div>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-cream-dim/70">
+          <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-gray-400">
               © {new Date().getFullYear()} Desk&Co. Sva prava pridržana.
             </p>
-            <p className="text-sm text-cream-dim/70">
+            <p className="text-sm text-gray-400">
               Izrada:{" "}
               <a
                 href="https://www.ninefold.eu"
                 target="_blank"
                 rel="noopener"
-                className="hover:text-cream transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Ninefold
               </a>
             </p>
-            <div className="flex items-center gap-2 text-sm text-cream-dim/70">
+            <div className="flex items-center gap-2 text-sm text-gray-400">
               <span>Izrađeno s</span>
-              <span className="text-red">❤</span>
+              <span className="text-red-500">❤</span>
               <span>u Zagrebu</span>
             </div>
           </div>

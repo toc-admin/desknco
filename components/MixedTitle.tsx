@@ -9,7 +9,7 @@ const MixedTitle = ({ text, stil, number }: MixedTitleProps) => {
 
   const words = text.split(" ");
   return (
-    <h2 className={`font-display ${stil ?? ""}`}>
+    <h2 className={stil}>
       {words.map((word, index) => {
         if (index === number) {
           // second word italic

@@ -99,7 +99,7 @@ const NavBar = () => {
           className="flex items-start justify-between w-full lg:px-8 px-4 py-6"
         >
           {/* Logo */}
-          <div className="flex items-center p-4 bg-white/90 backdrop-blur-md border border-black/10 rounded-[13px]">
+          <div className="flex items-center p-4 bg-[#2B2B2B]/65 backdrop-blur-sm border border-[#FFFFFF]/30 rounded-[13px]">
             <Link href={route("home")}>
               <div className="relative overflow-hidden">
                 <motion.div
@@ -119,16 +119,16 @@ const NavBar = () => {
           <div className={`hidden xl:flex items-center relative`}>
             {/* Navigation Links */}
             <div
-              className={`flex items-center justify-center gap-12 font-medium text-sm uppercase tracking-wider p-1 bg-white/90 backdrop-blur-md border-1 border-black/10 rounded-[13px]`}
+              className={`flex items-center justify-center gap-12 font-medium text-sm uppercase tracking-wider p-1 bg-[#2B2B2B]/65 backdrop-blur-sm border-1 border-[#FFFFFF]/30 rounded-[13px]`}
             >
               <Link href={route("home")}>
-                <button className="text-ink hover:text-gray-500 transition-colors pl-4">
+                <button className="text-white hover:text-gray-300 transition-colors pl-4">
                   Naslovna
                 </button>
               </Link>
 
               <Link href={route("about")}>
-                <button className="text-ink hover:text-gray-500 transition-colors pl-4">
+                <button className="text-white hover:text-gray-300 transition-colors pl-4">
                   O Nama
                 </button>
               </Link>
@@ -139,7 +139,7 @@ const NavBar = () => {
                 onMouseEnter={() => setShowDropdown(true)}
                 onMouseLeave={() => setShowDropdown(false)}
               >
-                <button className="text-ink hover:text-gray-500 transition-colors">
+                <button className="text-white hover:text-gray-300 transition-colors">
                   Proizvodi i Usluge
                 </button>
 
@@ -154,7 +154,7 @@ const NavBar = () => {
                       className="absolute top-full right-0 mt-2 w-[884px]"
                       style={{ transformOrigin: "top right" }}
                     >
-                      <div className="bg-white/95 backdrop-blur-md border border-black/10 rounded-[13px] p-8">
+                      <div className="bg-[#2B2B2B]/65 backdrop-blur-md border border-[#FFFFFF]/30 rounded-[13px] p-8">
                         <div className="grid grid-cols-3 gap-4">
                           {services.map((service, index) => (
                             <Link
@@ -186,7 +186,7 @@ const NavBar = () => {
                                     <h4 className="text-white font-bold text-sm mb-1 drop-shadow-lg">
                                       {service.title}
                                     </h4>
-                                    <p className="text-ink font-semibold text-xs bg-white/90 inline-block px-2 py-1 rounded">
+                                    <p className="text-[#3446AF] font-semibold text-xs bg-white/90 inline-block px-2 py-1 rounded">
                                       {service.price}
                                     </p>
                                   </div>
@@ -202,26 +202,26 @@ const NavBar = () => {
               </div>
 
               <Link href={route("contact")}>
-                <button className="text-ink hover:text-gray-500 transition-colors">
+                <button className="text-white hover:text-gray-300 transition-colors">
                   Kontakt
                 </button>
               </Link>
 
               <Link href={route("blog")}>
-                <button className="text-ink hover:text-gray-500 transition-colors">
+                <button className="text-white hover:text-gray-300 transition-colors">
                   Novosti
                 </button>
               </Link>
 
               <div className="flex items-center justify-end gap-3">
                 <Link href={route("bookTour")}>
-                  <button className="text-ink font-medium text-sm">
+                  <button className="text-white font-medium text-sm">
                     Rezerviraj Obilazak
                   </button>
                 </Link>
 
                 <Link href={"https://members.desknco.com/login"}>
-                  <button className="bg-ink text-white rounded-[10px] px-8 py-4 font-semibold uppercase text-sm tracking-wide hover:bg-black transition-all">
+                  <button className="border-1 border-white bg-[#3446AF] text-white rounded-[10px] px-8 py-4 font-semibold uppercase text-sm tracking-wide hover:bg-[#222E72] transition-all">
                     Login
                   </button>
                 </Link>
@@ -230,7 +230,7 @@ const NavBar = () => {
           </div>
 
           {/* Mobile Hamburger */}
-          <div className="xl:hidden flex p-2 bg-white/90 backdrop-blur-md border-1 border-black/10 rounded-[13px]">
+          <div className="xl:hidden flex p-2 bg-[#2B2B2B]/65 backdrop-blur-sm border-1 border-[#FFFFFF]/30 rounded-[13px]">
             <button
               type="button"
               aria-label={isOpen ? "Zatvori izbornik" : "Otvori izbornik"}
@@ -239,12 +239,12 @@ const NavBar = () => {
               className="relative flex h-12 w-12 items-center justify-center"
             >
               <span
-                className={`absolute block h-[2px] w-7 rounded-full bg-ink transition-all duration-300 ease-in-out ${
+                className={`absolute block h-[2px] w-7 rounded-full bg-white transition-all duration-300 ease-in-out ${
                   isOpen ? "rotate-45" : "-translate-y-[5px]"
                 }`}
               />
               <span
-                className={`absolute block h-[2px] w-7 rounded-full bg-ink transition-all duration-300 ease-in-out ${
+                className={`absolute block h-[2px] w-7 rounded-full bg-white transition-all duration-300 ease-in-out ${
                   isOpen ? "-rotate-45" : "translate-y-[5px]"
                 }`}
               />

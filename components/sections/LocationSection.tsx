@@ -6,6 +6,7 @@ import { AiOutlineCar } from "react-icons/ai";
 import { MdOutlinePedalBike } from "react-icons/md";
 import { PiShowerLight } from "react-icons/pi";
 import { HiOutlineUserGroup } from "react-icons/hi";
+import { BsGeoAlt } from "react-icons/bs";
 
 type Amenity = {
   icon: IconType;
@@ -38,90 +39,75 @@ const LocationSection = () => {
   ];
 
   return (
-    <section className="bg-night border-t border-white/10 py-20 md:py-28">
-      <div className="shell">
-        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-          {/* Lijevo — tekst i kontakt */}
-          <div>
-            <span className="inline-flex items-center gap-2 glass-chip rounded-full px-4 py-1.5 text-xs text-cream-dim mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
+    <section className="py-24 md:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Left - Text Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium text-gray-700 mb-6">
               Lokacija
             </span>
 
-            <h2 className="text-4xl md:text-5xl font-light tracking-[-0.02em] text-cream mb-6">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Zapad Zagreba
             </h2>
 
-            <p className="text-cream-dim font-light leading-relaxed mb-8 [&_strong]:text-cream [&_strong]:font-normal">
-              Naši uredski prostori nalaze se u{" "}
-              <strong>Tvornici Olovaka Zagreb (TOZ)</strong> - legendarnoj
-              zgradi s bogatom industrijskom poviješću. Samo 5 minuta hoda od
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
+              Naši uredski prostori nalaze se u <strong>Tvornici Olovaka Zagreb (TOZ)</strong> -
+              legendarnoj zgradi s bogatom industrijskom poviješću. Samo 5 minuta hoda od
               Ilice, s odličnom povezanošću javnim prijevozom.
             </p>
 
-            {/* Kontakt */}
-            <div className="flex flex-wrap gap-3 mb-10">
-              <span className="glass-chip rounded-full px-5 py-2.5 text-sm text-cream flex items-center gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                Poljačka 56, 10000 Zagreb
-              </span>
-              <a
-                href="tel:+38517730093"
-                className="glass-chip rounded-full px-5 py-2.5 text-sm text-cream flex items-center gap-2.5 hover:bg-white/10 transition-colors"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-moss-light inline-block" />
-                +385 1 7730 093
-              </a>
+            {/* Address */}
+            <div className="flex items-start gap-3 mb-8 p-4 bg-gray-50 rounded-xl">
+              <BsGeoAlt className="w-6 h-6 text-gray-900 flex-shrink-0 mt-1" />
+              <div>
+                <p className="font-bold text-gray-900">Poljačka 56</p>
+                <p className="text-gray-600">10000 Zagreb, Hrvatska</p>
+              </div>
             </div>
 
-            {/* Javni prijevoz */}
-            <div className="mb-10">
-              <h3 className="text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-4">
+            {/* Transport */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
                 Javni prijevoz
               </h3>
-              <div className="flex gap-3">
-                {transport.map((item) => (
-                  <div
-                    key={item.type}
-                    className="glass-panel rounded-2xl px-5 py-4"
-                  >
-                    <div className="text-2xl font-light text-cream mb-1">
-                      {item.line}
-                    </div>
-                    <div className="text-xs text-cream-dim">{item.type}</div>
+              <div className="flex gap-4">
+                {transport.map((item, index) => (
+                  <div key={index} className="bg-black text-white px-4 py-3 rounded-xl">
+                    <div className="text-2xl font-bold mb-1">{item.line}</div>
+                    <div className="text-xs">{item.type}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Dodatni sadržaji */}
+            {/* Amenities */}
             <div>
-              <h3 className="text-[11px] uppercase tracking-[0.14em] text-cream-dim/70 mb-4">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
                 Dodatni sadržaji
               </h3>
               <div className="grid grid-cols-2 gap-3">
-                {amenities.map((amenity) => (
-                  <div
-                    key={amenity.text}
-                    className="glass-chip rounded-full px-4 py-2.5 flex items-center gap-3"
-                  >
-                    <amenity.icon className="w-4 h-4 text-moss-light shrink-0" />
-                    <span className="text-sm text-cream-dim">
-                      {amenity.text}
-                    </span>
+                {amenities.map((amenity, index) => (
+                  <div key={index} className="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+                    <amenity.icon className="w-5 h-5 text-gray-900" />
+                    <span className="text-sm font-medium text-gray-700">{amenity.text}</span>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Desno — karta */}
+          {/* Right - Map */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50 h-[420px] lg:h-[600px]"
+            className="relative rounded-2xl overflow-hidden shadow-2xl h-[600px]"
           >
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.057866583254!2d15.914419476950988!3d45.810099471081756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765d120c219c8b9%3A0xc66cfb2dca595e0b!2sDesk%26Co!5e0!3m2!1sen!2shr!4v1760620988344!5m2!1sen!2shr"

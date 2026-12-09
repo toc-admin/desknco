@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { SITE_URL } from "@/content/routes";
 import "./globals.css";
 
-const onest = Onest({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-onest",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="hr" className={onest.variable}>
+    <html lang="hr" className={manrope.variable}>
       <body>{children}</body>
     </html>
   );
