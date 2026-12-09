@@ -8,6 +8,8 @@ import LocationSection from "@/components/sections/LocationSection";
 import MarketInsights from "@/components/sections/MarketInsights";
 import CTASection from "@/components/sections/CTASection";
 
+export const revalidate = 3600;
+
 export const metadata = pageMetadata("home", "hr", {
   title: "Desk&Co - Premium Uredski Prostori Zagreb | TOZ Coworking",
   description:

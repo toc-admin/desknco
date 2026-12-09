@@ -1,65 +1,87 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { blogPosts, getBlogBySlug, getRecentBlogs } from "@/content/blog-data";
 import { SITE_URL } from "@/content/routes";
+import { getAllPosts, getPostBySlug, type Post } from "@/lib/blog";
 import BlogDetailsContent from "./BlogDetailsContent";
+
+export const revalidate = 3600;
+export const dynamicParams = true;
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+function coverImageSrc(post: Post): string {
+  return typeof post.coverImage === "string"
+    ? post.coverImage
+    : post.coverImage.src;
+}
+
+function absoluteCoverUrl(post: Post): string {
+  const src = coverImageSrc(post);
+  if (!src) return "";
+  return src.startsWith("http") ? src : `${SITE_URL}${src}`;
+}
+
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) {
     return { title: "404 - Stranica nije pronađena | Desk&Co" };
   }
 
   const canonical = `${SITE_URL}/novosti/${post.slug}`;
+  const title = post.seoTitle ?? `${post.title} - Desk&Co Blog`;
+  const description = post.seoDescription ?? post.excerpt;
+  const coverUrl = absoluteCoverUrl(post);
 
   return {
-    title: `${post.title} - Desk&Co Blog`,
-    description: post.excerpt,
+    title,
+    description,
     alternates: { canonical },
     openGraph: {
       type: "article",
       url: canonical,
       title: post.title,
-      description: post.excerpt,
+      description,
       siteName: "Desk&Co",
       publishedTime: post.date,
-      images: [{ url: post.coverImage.src }],
+      ...(coverUrl ? { images: [{ url: coverUrl }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage.src],
+      description,
+      ...(coverUrl ? { images: [coverUrl] } : {}),
     },
   };
 }
 
 export default async function BlogDetailsPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const post = await getPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  const relatedBlogs = getRecentBlogs(3)
-    .filter((b) => b.id !== post.id)
+  const allPosts = await getAllPosts();
+  const relatedBlogs = allPosts
+    .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
+
+  const coverUrl = absoluteCoverUrl(post);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    image: `${SITE_URL}${post.coverImage.src}`,
+    ...(coverUrl ? { image: coverUrl } : {}),
     author: {
       "@type": "Organization",
       name: "Desk&Co",

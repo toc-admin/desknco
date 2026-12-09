@@ -3,8 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { blogPosts } from "@/content/blog-data";
 import { route } from "@/content/routes";
+import type { Post } from "@/lib/blog";
+
+type BlogListContentProps = {
+  posts: Post[];
+};
 
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString("hr-HR", {
@@ -14,8 +18,11 @@ const formatDate = (dateString: string) => {
   });
 };
 
-const BlogListContent = () => {
-  const [featured, ...rest] = blogPosts;
+const metaLine = (post: Post) =>
+  [formatDate(post.date), post.category].filter(Boolean).join(" · ");
+
+const BlogListContent = ({ posts }: BlogListContentProps) => {
+  const [featured, ...rest] = posts;
 
   return (
     <section className="bg-white pt-36 md:pt-40 pb-24 md:pb-32">
@@ -52,20 +59,20 @@ const BlogListContent = () => {
               transition={{ duration: 0.6 }}
               className="relative aspect-[16/10] rounded-sm overflow-hidden"
             >
-              <Image
-                src={featured.coverImage}
-                alt={featured.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 92vw, 55vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+              {featured.coverImage && (
+                <Image
+                  src={featured.coverImage}
+                  alt={featured.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 92vw, 55vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              )}
             </motion.div>
 
             <div>
-              <p className="text-sm text-gray-500">
-                {formatDate(featured.date)} · {featured.category}
-              </p>
+              <p className="text-sm text-gray-500">{metaLine(featured)}</p>
               <h2 className="mt-3 text-3xl md:text-4xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
                 {featured.title}
               </h2>
@@ -81,20 +88,22 @@ const BlogListContent = () => {
           <div className="mt-16 md:mt-24">
             {rest.map((blog) => (
               <Link
-                key={blog.id}
+                key={blog.slug}
                 href={`${route("blog")}/${blog.slug}`}
                 className="group flex items-center gap-6 md:gap-10 border-t border-gray-200 last:border-b py-6 md:py-8"
               >
                 {/* Date / category column */}
                 <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
                   <p>{formatDate(blog.date)}</p>
-                  <p className="mt-1 text-gray-400">{blog.category}</p>
+                  {blog.category && (
+                    <p className="mt-1 text-gray-400">{blog.category}</p>
+                  )}
                 </div>
 
                 {/* Title */}
                 <div className="flex-1 min-w-0">
                   <p className="md:hidden text-sm text-gray-500 mb-2">
-                    {formatDate(blog.date)} · {blog.category}
+                    {metaLine(blog)}
                   </p>
                   <h2 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
                     {blog.title}
@@ -112,13 +121,15 @@ const BlogListContent = () => {
                   transition={{ duration: 0.6 }}
                   className="relative w-28 md:w-40 aspect-[4/3] rounded-sm overflow-hidden shrink-0"
                 >
-                  <Image
-                    src={blog.coverImage}
-                    alt={blog.title}
-                    fill
-                    sizes="160px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                  {blog.coverImage && (
+                    <Image
+                      src={blog.coverImage}
+                      alt={blog.title}
+                      fill
+                      sizes="160px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  )}
                 </motion.div>
               </Link>
             ))}
@@ -126,7 +137,7 @@ const BlogListContent = () => {
         )}
 
         {/* Empty state if no blogs */}
-        {blogPosts.length === 0 && (
+        {posts.length === 0 && (
           <div className="text-center py-16">
             <p className="text-gray-600 text-lg">
               Trenutno nema objavljenih članaka. Uskoro više!

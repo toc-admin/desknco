@@ -5,13 +5,14 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { BsArrowLeft } from "react-icons/bs";
 import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import { route } from "@/content/routes";
-import type { BlogPost as BlogPostData } from "@/content/blog-data";
+import type { Post } from "@/lib/blog";
 
 type BlogDetailsContentProps = {
-  post: BlogPostData;
-  relatedBlogs: BlogPostData[];
+  post: Post;
+  relatedBlogs: Post[];
 };
 
 const formatDate = (dateString: string) => {
@@ -22,7 +23,67 @@ const formatDate = (dateString: string) => {
   });
 };
 
+const metaLine = (post: Post) =>
+  [formatDate(post.date), post.category].filter(Boolean).join(" · ");
+
+const markdownComponents = {
+  h1: ({ node, ...props }: any) => (
+    <h1
+      className="text-3xl md:text-4xl font-bold text-gray-900 mt-8 mb-4"
+      {...props}
+    />
+  ),
+  h2: ({ node, ...props }: any) => (
+    <h2
+      className="text-2xl md:text-3xl font-bold text-gray-900 mt-7 mb-3"
+      {...props}
+    />
+  ),
+  h3: ({ node, ...props }: any) => (
+    <h3
+      className="text-xl md:text-2xl font-bold text-gray-900 mt-6 mb-3"
+      {...props}
+    />
+  ),
+  p: ({ node, ...props }: any) => (
+    <p className="text-gray-700 leading-relaxed mb-4" {...props} />
+  ),
+  ul: ({ node, ...props }: any) => (
+    <ul className="list-disc pl-6 mb-4 space-y-2 text-gray-700" {...props} />
+  ),
+  ol: ({ node, ...props }: any) => (
+    <ol className="list-decimal pl-6 mb-4 space-y-2 text-gray-700" {...props} />
+  ),
+  strong: ({ node, ...props }: any) => (
+    <strong className="font-bold text-gray-900" {...props} />
+  ),
+  a: ({ node, ...props }: any) => (
+    <a className="text-blue-600 hover:text-blue-800 underline" {...props} />
+  ),
+  blockquote: ({ node, ...props }: any) => (
+    <blockquote
+      className="border-l-4 border-gray-300 pl-4 py-2 mb-4 italic text-gray-600"
+      {...props}
+    />
+  ),
+};
+
 const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => {
+  // Za "html" format (TipTap iz Supabasea) rehype-raw parsira sirovi HTML,
+  // a rehype-sanitize ga čisti. Markdown put ostaje nepromijenjen.
+  const rehypePlugins =
+    post.contentFormat === "html"
+      ? [rehypeRaw, rehypeSanitize]
+      : [rehypeSanitize];
+
+  const kicker = [
+    post.category,
+    formatDate(post.date),
+    post.readingTime ? `${post.readingTime} čitanja` : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <>
       {/* Editorial header */}
@@ -40,8 +101,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
           {/* Kicker */}
           <div className="mb-6 flex items-center gap-4">
             <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
-              {post.category} · {formatDate(post.date)} · {post.readingTime} min
-              čitanja
+              {kicker}
             </span>
             <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
           </div>
@@ -57,91 +117,46 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
           </p>
 
           {/* Meta line */}
-          <p className="mt-8 text-sm text-gray-500">
-            <span className="font-semibold text-gray-900">{post.author}</span>
-          </p>
+          {post.author && (
+            <p className="mt-8 text-sm text-gray-500">
+              <span className="font-semibold text-gray-900">{post.author}</span>
+            </p>
+          )}
         </div>
       </section>
 
       {/* Cover image — full-bleed */}
-      <section className="bg-white pb-16 md:pb-20">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden"
-        >
-          <Image
-            src={post.coverImage}
-            alt={post.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </motion.div>
-        <div className="w-[min(92%,1800px)] mx-auto mt-4">
-          <p className="text-sm text-gray-400">{post.title}</p>
-        </div>
-      </section>
+      {post.coverImage && (
+        <section className="bg-white pb-16 md:pb-20">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden"
+          >
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+          <div className="w-[min(92%,1800px)] mx-auto mt-4">
+            <p className="text-sm text-gray-400">{post.title}</p>
+          </div>
+        </section>
+      )}
 
       {/* Article content — editorial measure */}
       <section className="pb-24 md:pb-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="max-w-2xl mx-auto text-lg leading-relaxed">
             <ReactMarkdown
-              rehypePlugins={[rehypeSanitize]}
-              components={{
-                h1: ({ node, ...props }) => (
-                  <h1
-                    className="text-3xl md:text-4xl font-bold text-gray-900 mt-8 mb-4"
-                    {...props}
-                  />
-                ),
-                h2: ({ node, ...props }) => (
-                  <h2
-                    className="text-2xl md:text-3xl font-bold text-gray-900 mt-7 mb-3"
-                    {...props}
-                  />
-                ),
-                h3: ({ node, ...props }) => (
-                  <h3
-                    className="text-xl md:text-2xl font-bold text-gray-900 mt-6 mb-3"
-                    {...props}
-                  />
-                ),
-                p: ({ node, ...props }) => (
-                  <p className="text-gray-700 leading-relaxed mb-4" {...props} />
-                ),
-                ul: ({ node, ...props }) => (
-                  <ul
-                    className="list-disc pl-6 mb-4 space-y-2 text-gray-700"
-                    {...props}
-                  />
-                ),
-                ol: ({ node, ...props }) => (
-                  <ol
-                    className="list-decimal pl-6 mb-4 space-y-2 text-gray-700"
-                    {...props}
-                  />
-                ),
-                strong: ({ node, ...props }) => (
-                  <strong className="font-bold text-gray-900" {...props} />
-                ),
-                a: ({ node, ...props }) => (
-                  <a
-                    className="text-blue-600 hover:text-blue-800 underline"
-                    {...props}
-                  />
-                ),
-                blockquote: ({ node, ...props }) => (
-                  <blockquote
-                    className="border-l-4 border-gray-300 pl-4 py-2 mb-4 italic text-gray-600"
-                    {...props}
-                  />
-                ),
-              }}
+              rehypePlugins={rehypePlugins}
+              components={markdownComponents}
             >
               {post.content}
             </ReactMarkdown>
@@ -168,20 +183,24 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
             <div>
               {relatedBlogs.map((relatedBlog) => (
                 <Link
-                  key={relatedBlog.id}
+                  key={relatedBlog.slug}
                   href={`${route("blog")}/${relatedBlog.slug}`}
                   className="group flex items-center gap-6 md:gap-10 border-t border-gray-200 last:border-b py-6 md:py-8"
                 >
                   {/* Date / category column */}
                   <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
                     <p>{formatDate(relatedBlog.date)}</p>
-                    <p className="mt-1 text-gray-400">{relatedBlog.category}</p>
+                    {relatedBlog.category && (
+                      <p className="mt-1 text-gray-400">
+                        {relatedBlog.category}
+                      </p>
+                    )}
                   </div>
 
                   {/* Title */}
                   <div className="flex-1 min-w-0">
                     <p className="md:hidden text-sm text-gray-500 mb-2">
-                      {formatDate(relatedBlog.date)} · {relatedBlog.category}
+                      {metaLine(relatedBlog)}
                     </p>
                     <h3 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
                       {relatedBlog.title}
@@ -199,13 +218,15 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
                     transition={{ duration: 0.6 }}
                     className="relative w-28 md:w-40 aspect-[4/3] rounded-sm overflow-hidden shrink-0"
                   >
-                    <Image
-                      src={relatedBlog.coverImage}
-                      alt={relatedBlog.title}
-                      fill
-                      sizes="160px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    {relatedBlog.coverImage && (
+                      <Image
+                        src={relatedBlog.coverImage}
+                        alt={relatedBlog.title}
+                        fill
+                        sizes="160px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    )}
                   </motion.div>
                 </Link>
               ))}
