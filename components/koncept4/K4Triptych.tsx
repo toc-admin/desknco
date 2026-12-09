@@ -15,7 +15,7 @@ export default function K4Triptych() {
       aria-label="Fotografije prostora"
       className="mx-auto h-full min-h-0 w-full px-5 pb-5 md:px-8"
     >
-      <div className="grid h-full grid-cols-1 gap-4 max-md:auto-rows-[38vh] md:grid-cols-[5fr_4fr_2.5fr]">
+      <div className="grid h-full grid-cols-1 gap-4 max-md:auto-rows-[38vh] md:grid-cols-[50fr_35fr_15fr]">
         <K4Reveal className="relative overflow-hidden">
           <Image
             src={receptionImage}
