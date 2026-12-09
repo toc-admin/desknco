@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
-import { BsArrowRight, BsCalendar, BsClock, BsPerson } from "react-icons/bs";
+import { BsArrowRight } from "react-icons/bs";
 import { route } from "@/content/routes";
 
 import blogOneImage from "@/assets/images/blog/reception.webp";
@@ -70,97 +70,75 @@ const formatDate = (dateString: string) => {
   });
 };
 
-const BlogPost = ({ blog }: { blog: Blog }) => {
-  return (
-    <Link href={`${route("blog")}/${blog.slug}`}>
-      <div className="group cursor-pointer">
-        <div className="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
-          <Image
-            alt={blog.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
-            src={blog.coverImage}
-          />
-
-          {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-
-          {/* Category badge */}
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-semibold text-gray-900">
-              {blog.category}
-            </span>
-          </div>
-
-          {/* Content overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-            <h3 className="font-bold text-white text-xl mb-3 leading-tight line-clamp-2">
-              {blog.title}
-            </h3>
-
-            <p className="text-sm text-white/80 mb-4 line-clamp-2">
-              {blog.excerpt}
-            </p>
-
-            {/* Meta info */}
-            <div className="flex items-center gap-4 text-xs text-white/70">
-              <div className="flex items-center gap-1.5">
-                <BsPerson className="w-4 h-4" />
-                <span>{blog.author}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <BsCalendar className="w-3.5 h-3.5" />
-                <span>{formatDate(blog.date)}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <BsClock className="w-3.5 h-3.5" />
-                <span>{blog.readTime} min</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
-};
-
 const MarketInsights = () => {
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <div className="mb-6 flex items-center gap-4" aria-hidden="true"><span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">Blog</span><span className="h-px flex-1 bg-gray-200" /></div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Novosti i <span className="font-editorial italic font-medium">savjeti</span>
-            </h2>
-            <p className="text-xl text-gray-600">
-              Ostanite u toku s najnovijim vijestima iz Desk&Co
-            </p>
-          </div>
+    <section className="py-24 md:py-32 bg-white">
+      <div className="w-[min(92%,1800px)] mx-auto">
+        {/* Kicker */}
+        <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            Blog
+          </span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
 
-          <Link href={route("blog")}>
-            <button className="hidden md:flex items-center gap-2 text-gray-900 font-semibold hover:gap-3 transition-all">
-              Sve novosti
-              <BsArrowRight />
-            </button>
+        {/* Header row */}
+        <div className="flex items-end justify-between gap-6 mb-14 md:mb-16">
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-900">
+            Novosti i <span className="font-editorial italic font-medium">savjeti</span>
+          </h2>
+          <Link
+            href={route("blog")}
+            className="group hidden md:inline-flex items-center gap-2 shrink-0 text-gray-900 font-semibold hover:gap-3 transition-all"
+          >
+            Sve novosti
+            <BsArrowRight />
           </Link>
         </div>
 
-        {/* Blog Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {recentBlogs.map((blog, index) => (
-            <motion.div
+        {/* Article index rows */}
+        <div className="border-b border-gray-200">
+          {recentBlogs.map((blog) => (
+            <Link
               key={blog.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              href={`${route("blog")}/${blog.slug}`}
+              className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 border-t border-gray-200 py-8 md:py-10"
             >
-              <BlogPost blog={blog} />
-            </motion.div>
+              {/* Date + category */}
+              <div className="sm:w-40 shrink-0 text-sm text-gray-500">
+                <p>{formatDate(blog.date)}</p>
+                <p className="mt-1">
+                  {blog.category} · {blog.readTime} min
+                </p>
+              </div>
+
+              {/* Title + excerpt */}
+              <div className="flex-1 min-w-0">
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+                  {blog.title}
+                </h3>
+                <p className="hidden md:block mt-2 text-gray-500 line-clamp-2 max-w-2xl">
+                  {blog.excerpt}
+                </p>
+              </div>
+
+              {/* Thumbnail */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="relative w-40 h-28 rounded-sm overflow-hidden shrink-0"
+              >
+                <Image
+                  src={blog.coverImage}
+                  alt={blog.title}
+                  fill
+                  sizes="160px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </motion.div>
+            </Link>
           ))}
         </div>
 
