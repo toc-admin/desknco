@@ -4,17 +4,9 @@ import { useState, useEffect, useRef } from "react";
 import DesknCo from "@/components/logo/DesknCo";
 import { route } from "@/content/routes";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
-import { BsArrowRight, BsTelephone } from "react-icons/bs";
+import { BsArrowRight, BsBuilding, BsClock, BsEnvelope, BsPeople, BsStar, BsTelephone } from "react-icons/bs";
 import MobileMenu from "@/components/MobileMenu";
-
-// Import your service images
-import dugorocniImage from "@/assets/images/longTerm.webp";
-import dnevniImage from "@/assets/images/dayRent.webp";
-import sobeImage from "@/assets/images/meetingRoom.webp";
-import virtualniImage from "@/assets/images/reception.webp";
-import businessClubImage from "@/assets/images/businessClub.webp";
 
 const NavBar = () => {
   const [isOpen, setOpen] = useState(false);
@@ -60,35 +52,35 @@ const NavBar = () => {
       title: "Dugoročni najam",
       price: "od 560 € / mjesečno",
       description: "Privatni uredi za timove od 2+ osoba",
-      image: dugorocniImage,
+      icon: BsBuilding,
       link: route("longTerm"),
     },
     {
       title: "Dnevni najam",
       price: "od 60 € / dan",
       description: "Dnevni najam ureda",
-      image: dnevniImage,
+      icon: BsClock,
       link: route("dailyRent"),
     },
     {
       title: "Sobe za sastanke",
       price: "od 40 € / sat",
       description: "Opremljena soba za sastanke do 8 osoba",
-      image: sobeImage,
+      icon: BsPeople,
       link: route("meetingRooms"),
     },
     {
       title: "Virtualni Ured",
       price: "od 55 € / mjesečno",
       description: "Profesionalna poslovna adresa i podrška",
-      image: virtualniImage,
+      icon: BsEnvelope,
       link: route("virtualOffice"),
     },
     {
       title: "Business Club Membership",
       price: "od 110 € / mjesečno",
       description: "Ekskluzivan pristup coworking prostoru",
-      image: businessClubImage,
+      icon: BsStar,
       link: route("businessClub"),
     },
   ];
@@ -224,42 +216,54 @@ const NavBar = () => {
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 onMouseEnter={openDropdown}
                 onMouseLeave={scheduleClose}
-                className="hidden xl:block absolute inset-x-0 top-[calc(100%+6px)]"
+                className="hidden xl:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+6px)] w-[560px]"
                 style={{ transformOrigin: "top center" }}
               >
-                <div className="bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl shadow-black/40">
-                  <div className="grid grid-cols-5 gap-3">
-                    {services.map((service, index) => (
-                      <Link
-                        key={index}
-                        href={service.link}
-                        className="group"
-                        onClick={() => setShowDropdown(false)}
-                      >
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: index * 0.04 }}
-                          className="rounded-xl p-2 hover:bg-white/10 transition-colors h-full"
-                        >
-                          <div className="relative h-24 rounded-lg overflow-hidden">
-                            <Image
-                              src={service.image}
-                              alt={service.title}
-                              fill
-                              sizes="240px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                <div className="bg-black/75 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden">
+                  <ul className="p-2">
+                    {services.map((service, index) => {
+                      const Icon = service.icon;
+                      return (
+                        <li key={index}>
+                          <Link
+                            href={service.link}
+                            onClick={() => setShowDropdown(false)}
+                            className="group flex items-center gap-4 rounded-xl px-3.5 py-3 hover:bg-white/10 transition-colors"
+                          >
+                            <span className="w-10 h-10 shrink-0 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white transition-colors">
+                              <Icon className="w-4 h-4" aria-hidden="true" />
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block text-white font-semibold text-sm leading-snug">
+                                {service.title}
+                              </span>
+                              <span className="block text-white/50 text-xs mt-0.5 truncate">
+                                {service.description}
+                              </span>
+                            </span>
+                            <span className="text-white/70 text-[13px] whitespace-nowrap tabular-nums">
+                              {service.price}
+                            </span>
+                            <BsArrowRight
+                              className="w-3.5 h-3.5 text-white/0 -ml-1 group-hover:text-white/70 group-hover:translate-x-0.5 transition-all"
+                              aria-hidden="true"
                             />
-                          </div>
-                          <div className="pt-3 pb-1 px-1">
-                            <h4 className="text-white font-semibold text-[13px] leading-snug">
-                              {service.title}
-                            </h4>
-                            <p className="text-white/55 text-xs mt-0.5">{service.price}</p>
-                          </div>
-                        </motion.div>
-                      </Link>
-                    ))}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="border-t border-white/10 px-5 py-3.5 flex items-center justify-between gap-4">
+                    <span className="text-white/55 text-[13px]">
+                      Niste sigurni što vam treba? Obilazak traje 20 minuta.
+                    </span>
+                    <Link
+                      href={route("bookTour")}
+                      onClick={() => setShowDropdown(false)}
+                      className="text-white text-[13px] font-semibold whitespace-nowrap hover:underline underline-offset-4"
+                    >
+                      Rezerviraj obilazak →
+                    </Link>
                   </div>
                 </div>
               </motion.div>
