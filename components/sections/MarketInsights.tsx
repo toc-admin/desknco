@@ -71,6 +71,8 @@ const formatDate = (dateString: string) => {
 };
 
 const MarketInsights = () => {
+  const [featured, ...rest] = recentBlogs;
+
   return (
     <section className="py-24 md:py-32 bg-white">
       <div className="w-[min(92%,1800px)] mx-auto">
@@ -96,50 +98,79 @@ const MarketInsights = () => {
           </Link>
         </div>
 
-        {/* Article index rows */}
-        <div className="border-b border-gray-200">
-          {recentBlogs.map((blog) => (
-            <Link
-              key={blog.id}
-              href={`${route("blog")}/${blog.slug}`}
-              className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 border-t border-gray-200 py-8 md:py-10"
+        {/* Featured magazine grid */}
+        <div className="grid lg:grid-cols-[3fr_2fr] gap-10">
+          {/* Left — featured post */}
+          <Link
+            href={`${route("blog")}/${featured.slug}`}
+            className="group block"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative aspect-[16/10] rounded-sm overflow-hidden"
             >
-              {/* Date + category */}
-              <div className="sm:w-40 shrink-0 text-sm text-gray-500">
-                <p>{formatDate(blog.date)}</p>
-                <p className="mt-1">
-                  {blog.category} · {blog.readTime} min
-                </p>
-              </div>
+              <Image
+                src={featured.coverImage}
+                alt={featured.title}
+                fill
+                sizes="(max-width: 1024px) 92vw, 55vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
 
-              {/* Title + excerpt */}
-              <div className="flex-1 min-w-0">
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
-                  {blog.title}
-                </h3>
-                <p className="hidden md:block mt-2 text-gray-500 line-clamp-2 max-w-2xl">
-                  {blog.excerpt}
-                </p>
-              </div>
+            <p className="mt-6 text-sm text-gray-500">
+              {formatDate(featured.date)} · {featured.category}
+            </p>
+            <h3 className="mt-2 text-3xl md:text-4xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+              {featured.title}
+            </h3>
+            <p className="mt-3 text-gray-500 line-clamp-2 max-w-2xl">
+              {featured.excerpt}
+            </p>
+          </Link>
 
-              {/* Thumbnail */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="relative w-40 h-28 rounded-sm overflow-hidden shrink-0"
-              >
-                <Image
-                  src={blog.coverImage}
-                  alt={blog.title}
-                  fill
-                  sizes="160px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </motion.div>
-            </Link>
-          ))}
+          {/* Right — remaining posts */}
+          <div className="flex flex-col">
+            {rest.map((blog, index) => (
+              <div key={blog.id}>
+                {index > 0 && (
+                  <div className="h-px bg-gray-200 my-8" aria-hidden="true" />
+                )}
+                <Link
+                  href={`${route("blog")}/${blog.slug}`}
+                  className="group flex items-start gap-6"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="relative w-40 aspect-[4/3] rounded-sm overflow-hidden shrink-0"
+                  >
+                    <Image
+                      src={blog.coverImage}
+                      alt={blog.title}
+                      fill
+                      sizes="160px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </motion.div>
+
+                  <div className="min-w-0">
+                    <p className="text-sm text-gray-500">
+                      {formatDate(blog.date)} · {blog.category}
+                    </p>
+                    <h3 className="mt-2 text-xl font-bold text-gray-900 leading-snug group-hover:underline underline-offset-4 decoration-2">
+                      {blog.title}
+                    </h3>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Mobile "View All" button */}
