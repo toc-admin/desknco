@@ -6,7 +6,7 @@ import { route } from "@/content/routes";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
-import { BsTelephone } from "react-icons/bs";
+import { BsArrowRight, BsTelephone } from "react-icons/bs";
 import MobileMenu from "@/components/MobileMenu";
 
 // Import your service images
@@ -99,7 +99,7 @@ const NavBar = () => {
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          className={`flex items-center justify-between w-full lg:px-8 px-4 transition-all duration-300 ${
+          className={`relative flex items-center justify-between w-full lg:px-8 px-4 transition-all duration-300 ${
             scrolled
               ? "py-3 bg-black/65 backdrop-blur-md border-b border-white/10"
               : "py-5 bg-gradient-to-b from-black/60 via-black/20 to-transparent"
@@ -122,22 +122,20 @@ const NavBar = () => {
             </Link>
           </div>
 
-          {/* Navigation Container */}
-          <div className={`hidden xl:flex items-center relative`}>
-            {/* Navigation Links */}
-            <div
-              className="flex items-center gap-10 font-medium text-sm uppercase tracking-wider"
-            >
-              <Link href={route("home")}>
-                <button className="text-white hover:text-gray-300 transition-colors">
-                  Naslovna
-                </button>
+          {/* Centrirana staklena kapsula s linkovima */}
+          <div className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] backdrop-blur-md px-2 py-1.5">
+              <Link
+                href={route("home")}
+                className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                Naslovna
               </Link>
 
-              <Link href={route("about")}>
-                <button className="text-white hover:text-gray-300 transition-colors">
-                  O Nama
-                </button>
+              <Link
+                href={route("about")}
+                className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                O Nama
               </Link>
 
               {/* Products & Services Dropdown */}
@@ -146,7 +144,7 @@ const NavBar = () => {
                 onMouseEnter={() => setShowDropdown(true)}
                 onMouseLeave={() => setShowDropdown(false)}
               >
-                <button className="text-white hover:text-gray-300 transition-colors">
+                <button className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors">
                   Proizvodi i Usluge
                 </button>
 
@@ -158,8 +156,8 @@ const NavBar = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute top-full right-0 mt-2 w-[884px]"
-                      style={{ transformOrigin: "top right" }}
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[884px]"
+                      style={{ transformOrigin: "top center" }}
                     >
                       <div className="bg-black/80 backdrop-blur-xl border border-white/15 rounded-2xl p-8">
                         <div className="grid grid-cols-3 gap-4">
@@ -208,47 +206,53 @@ const NavBar = () => {
                 </AnimatePresence>
               </div>
 
-              <Link href={route("contact")}>
-                <button className="text-white hover:text-gray-300 transition-colors">
-                  Kontakt
-                </button>
+              <Link
+                href={route("contact")}
+                className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                Kontakt
               </Link>
 
-              <Link href={route("blog")}>
-                <button className="text-white hover:text-gray-300 transition-colors">
-                  Novosti
-                </button>
+              <Link
+                href={route("blog")}
+                className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors"
+              >
+                Novosti
               </Link>
 
-              <div className="flex items-center justify-end gap-3">
-                <a
-                  href="tel:+38517730093"
-                  onClick={() =>
-                    window.dataLayer?.push({
-                      event: "phone_click",
-                      location: "navbar",
-                    })
-                  }
-                  className="flex items-center gap-2 text-white text-sm font-medium whitespace-nowrap normal-case tracking-normal hover:text-gray-300 transition-colors"
-                  aria-label="Nazovite Desk&Co na +385 1 7730 093"
-                >
-                  <BsTelephone className="w-4 h-4" aria-hidden="true" />
-                  +385 1 7730 093
-                </a>
+          </div>
 
-                <Link href={route("bookTour")}>
-                  <button className="bg-white text-black rounded-full px-6 py-3 font-semibold text-sm normal-case tracking-normal hover:bg-gray-100 active:scale-[0.98] transition-all">
-                    Rezerviraj Obilazak
-                  </button>
-                </Link>
+          {/* Desni klaster: telefon · CTA · Login */}
+          <div className="hidden xl:flex items-center gap-3">
+            <a
+              href="tel:+38517730093"
+              onClick={() =>
+                window.dataLayer?.push({ event: "phone_click", location: "navbar" })
+              }
+              title="+385 1 7730 093"
+              aria-label="Nazovite Desk&Co na +385 1 7730 093"
+              className="w-11 h-11 rounded-full border border-white/20 bg-white/[0.07] backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors"
+            >
+              <BsTelephone className="w-4 h-4" aria-hidden="true" />
+            </a>
 
-                <Link href={"https://members.desknco.com/login"}>
-                  <button className="border border-white/40 text-white rounded-full px-5 py-3 font-medium text-sm normal-case tracking-normal hover:bg-white hover:text-black transition-all">
-                    Login
-                  </button>
-                </Link>
-              </div>
-            </div>
+            <Link
+              href={route("bookTour")}
+              className="group flex items-center gap-3 bg-white text-black rounded-full pl-6 pr-1.5 py-1.5 font-semibold text-sm hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all"
+            >
+              Rezerviraj obilazak
+              <span className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <BsArrowRight aria-hidden="true" />
+              </span>
+            </Link>
+
+            <span className="h-5 w-px bg-white/20 mx-1" aria-hidden="true" />
+            <Link
+              href="https://members.desknco.com/login"
+              className="text-[13.5px] font-medium text-white/60 hover:text-white transition-colors pr-1"
+            >
+              Login
+            </Link>
           </div>
 
           {/* Mobile Hamburger */}
