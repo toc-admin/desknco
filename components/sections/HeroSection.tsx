@@ -87,8 +87,8 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75"></div>
       </div>
 
-      {/* Središnji sadržaj */}
-      <div className="relative z-10 text-center px-4 max-w-6xl pb-28 md:pb-24">
+      {/* Sadržaj: lijevo poravnat, u dijagonali s widgetom dolje desno */}
+      <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left pb-28 md:pb-24">
         <div className="hero-rise [animation-delay:100ms]">
           <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
             Desk&Co · Zgrada TOZ-a od 1937.
@@ -96,7 +96,7 @@ const HeroSection = () => {
         </div>
 
         {/* Naslov se otkriva riječ po riječ */}
-        <h1 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+        <h1 className="max-w-3xl text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.05]">
           {HEADLINE_WORDS.map((word, i) => (
             <span
               key={word}
@@ -109,11 +109,11 @@ const HeroSection = () => {
           ))}
         </h1>
 
-        <p className="hero-rise [animation-delay:700ms] text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto">
+        <p className="hero-rise [animation-delay:700ms] text-lg md:text-xl text-white/90 mb-9 max-w-xl">
           Privatni, opremljeni uredi u povijesnoj zgradi TOZ-a, s recepcijom i pristupom business clubu
         </p>
 
-        <div className="hero-rise [animation-delay:820ms] flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div className="hero-rise [animation-delay:820ms] flex flex-col sm:flex-row gap-4 items-start sm:items-center">
           <Link href={route("bookTour")}>
             <button
               className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center gap-2"
