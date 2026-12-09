@@ -1,4 +1,6 @@
+import { absoluteUrl, SITE_URL } from "@/content/routes";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import AboutContent from "./AboutContent";
 
 export const metadata = pageMetadata("about", "hr", {
@@ -8,5 +10,15 @@ export const metadata = pageMetadata("about", "hr", {
 });
 
 export default function AboutUsPage() {
-  return <AboutContent />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Naslovna", url: `${SITE_URL}/` },
+          { name: "O nama", url: absoluteUrl("about") },
+        ])}
+      />
+      <AboutContent />
+    </>
+  );
 }

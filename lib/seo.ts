@@ -23,11 +23,8 @@ export function pageMetadata(
     description,
     alternates: {
       canonical,
-      languages: {
-        hr: `${SITE_URL}${ROUTES[pageId].hr}`,
-        en: `${SITE_URL}${ROUTES[pageId].en}`,
-        "x-default": `${SITE_URL}${ROUTES[pageId].hr}`,
-      },
+      // hreflang se uključuje tek kad EN stablo bude live — do tada bi
+      // alternates pokazivali na nepostojeće /en/ rute (404).
     },
     openGraph: {
       type: "website",

@@ -10,6 +10,7 @@ import { HiOutlineUserGroup } from "react-icons/hi";
 import { BsWifi, BsClock, BsArrowRight, BsTelephone } from "react-icons/bs";
 import { FaCheck } from "react-icons/fa";
 import heroImage from "@/assets/images/longTermRent.webp";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import dugorocniImage from "@/assets/images/longTerm.webp";
 import officeImage1 from "@/assets/images/heroImage.webp";
 import officeImage2 from "@/assets/images/dayRent.webp";
@@ -555,6 +556,11 @@ const LongTermRentalPage = () => {
               <span className="font-editorial italic font-medium">pitanja</span>
             </h2>
             <div>
+              <JsonLd
+                data={faqPageJsonLd(
+                  faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+                )}
+              />
               {faqs.map((faq, index) => (
                 <div
                   key={index}

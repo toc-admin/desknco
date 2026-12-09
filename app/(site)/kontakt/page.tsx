@@ -1,4 +1,6 @@
+import { absoluteUrl, SITE_URL } from "@/content/routes";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, localBusinessJsonLd } from "@/lib/jsonld";
 import KontaktContent from "./KontaktContent";
 
 export const metadata = pageMetadata("contact", "hr", {
@@ -8,5 +10,16 @@ export const metadata = pageMetadata("contact", "hr", {
 });
 
 export default function ContactPage() {
-  return <KontaktContent />;
+  return (
+    <>
+      <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Naslovna", url: `${SITE_URL}/` },
+          { name: "Kontakt", url: absoluteUrl("contact") },
+        ])}
+      />
+      <KontaktContent />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Fraunces } from "next/font/google";
 import { SITE_URL } from "@/content/routes";
+import { JsonLd, organizationJsonLd, webSiteJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -29,7 +30,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="hr" className={`${manrope.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={webSiteJsonLd()} />
+        {children}
+      </body>
     </html>
   );
 }

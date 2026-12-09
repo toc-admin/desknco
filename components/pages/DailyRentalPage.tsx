@@ -10,6 +10,7 @@ import { HiOutlineUserGroup } from "react-icons/hi";
 import { FaCheck } from "react-icons/fa";
 import { MdEventAvailable } from "react-icons/md";
 import dnevniImage from "@/assets/images/longTerm.webp";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 
 type Feature = {
   icon: IconType;
@@ -562,6 +563,11 @@ const DailyRentalPage = () => {
               <span className="font-editorial italic font-medium">pitanja</span>
             </h2>
             <div>
+              <JsonLd
+                data={faqPageJsonLd(
+                  faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+                )}
+              />
               {faqs.map((faq, index) => (
                 <div
                   key={index}

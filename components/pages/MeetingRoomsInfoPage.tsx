@@ -9,6 +9,7 @@ import { BsWifi, BsDisplay, BsArrowRight, BsTelephone } from "react-icons/bs";
 import { FaCheck, FaCoffee } from "react-icons/fa";
 import { TbPresentation } from "react-icons/tb";
 import sobeImage from "@/assets/images/meetingRoom.webp";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 
 type Equipment = {
   icon: IconType;
@@ -588,6 +589,11 @@ const MeetingRoomsInfoPage = () => {
               <span className="font-editorial italic font-medium">pitanja</span>
             </h2>
             <div>
+              <JsonLd
+                data={faqPageJsonLd(
+                  faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+                )}
+              />
               {faqs.map((faq, index) => (
                 <div
                   key={index}

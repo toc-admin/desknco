@@ -15,6 +15,7 @@ import {
   MdOutlineMeetingRoom,
 } from "react-icons/md";
 import FaqComponent, { type FaqItem } from "@/components/FaqComponent";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import heroImage from "@/assets/images/office.webp";
 import receptionImage from "@/assets/images/reception.webp";
 import officeDetailImage from "@/assets/images/dnc-05.webp";
@@ -603,6 +604,14 @@ const ServicedOfficesPage = () => {
             </span>
             <span className="h-px flex-1 bg-gray-200" />
           </div>
+          <JsonLd
+            data={faqPageJsonLd(
+              faqs.map((faq) => ({
+                question: faq.question,
+                answer: faq.answer ?? "",
+              }))
+            )}
+          />
           <FaqComponent
             title="Često postavljana pitanja o servisiranim uredima"
             faqs={faqs}

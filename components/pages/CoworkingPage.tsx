@@ -7,6 +7,7 @@ import { route } from "@/content/routes";
 import { BsArrowRight, BsTelephone } from "react-icons/bs";
 import { FaCheck } from "react-icons/fa";
 import FaqComponent, { type FaqItem } from "@/components/FaqComponent";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import heroImage from "@/assets/images/businessClub.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
 import communityImage from "@/assets/images/dnc-14.webp";
@@ -570,6 +571,14 @@ const CoworkingPage = () => {
             </span>
             <span className="h-px flex-1 bg-gray-200" />
           </div>
+          <JsonLd
+            data={faqPageJsonLd(
+              faqs.map((faq) => ({
+                question: faq.question,
+                answer: faq.answer ?? "",
+              }))
+            )}
+          />
           <FaqComponent
             title="Često postavljana pitanja o coworkingu"
             faqs={faqs}

@@ -10,6 +10,7 @@ import { BsWifi, BsCup, BsArrowRight, BsTelephone } from "react-icons/bs";
 import { MdOutlineMeetingRoom, MdEventAvailable } from "react-icons/md";
 import { HiOutlineUserGroup, HiOutlineLightningBolt } from "react-icons/hi";
 import { RiCommunityLine } from "react-icons/ri";
+import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import businessClubImage from "@/assets/images/businessClub.webp";
 
 type IconCard = {
@@ -579,6 +580,11 @@ const BusinessClubPage = () => {
               <span className="font-editorial italic font-medium">pitanja</span>
             </h2>
             <div>
+              <JsonLd
+                data={faqPageJsonLd(
+                  faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+                )}
+              />
               {faqs.map((faq, index) => (
                 <div
                   key={index}

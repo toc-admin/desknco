@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/content/routes";
+import { absoluteUrl, SITE_URL } from "@/content/routes";
 import { getAllPosts, getPostBySlug, type Post } from "@/lib/blog";
+import { articleJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import BlogDetailsContent from "./BlogDetailsContent";
 
 export const revalidate = 3600;
@@ -76,37 +77,26 @@ export default async function BlogDetailsPage({ params }: Props) {
     .slice(0, 2);
 
   const coverUrl = absoluteCoverUrl(post);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    ...(coverUrl ? { image: coverUrl } : {}),
-    author: {
-      "@type": "Organization",
-      name: "Desk&Co",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Desk&Co",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.desknco.com/logo.png",
-      },
-    },
-    datePublished: post.date,
-    description: post.excerpt,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/novosti/${post.slug}`,
-    },
-  };
+  const canonical = `${SITE_URL}/novosti/${post.slug}`;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={articleJsonLd({
+          title: post.title,
+          description: post.seoDescription ?? post.excerpt,
+          ...(coverUrl ? { image: coverUrl } : {}),
+          datePublished: post.date,
+          url: canonical,
+          ...(post.author ? { authorName: post.author } : {}),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Naslovna", url: `${SITE_URL}/` },
+          { name: "Novosti", url: absoluteUrl("blog") },
+          { name: post.title, url: canonical },
+        ])}
       />
       <BlogDetailsContent post={post} relatedBlogs={relatedBlogs} />
     </>
