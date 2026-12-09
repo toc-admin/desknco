@@ -22,6 +22,16 @@ const NavBar = () => {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const lastScrollY = useRef(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openDropdown = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setShowDropdown(true);
+  };
+  const scheduleClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setShowDropdown(false), 150);
+  };
 
   // Handle navbar show/hide on scroll
   useEffect(() => {
@@ -141,62 +151,18 @@ const NavBar = () => {
               {/* Products & Services Dropdown */}
               <div
                 className=""
-                onMouseEnter={() => setShowDropdown(true)}
-                onMouseLeave={() => setShowDropdown(false)}
+                onMouseEnter={openDropdown}
+                onMouseLeave={scheduleClose}
               >
-                <button className="px-4 py-2 rounded-full text-[13.5px] font-medium text-white/85 hover:text-white hover:bg-white/10 transition-colors">
+                <button
+                  className={`px-4 py-2 rounded-full text-[13.5px] font-medium transition-colors ${
+                    showDropdown
+                      ? "text-white bg-white/10"
+                      : "text-white/85 hover:text-white hover:bg-white/10"
+                  }`}
+                >
                   Proizvodi i Usluge
                 </button>
-
-                {/* Dropdown Menu - Positioned Absolutely */}
-                <AnimatePresence>
-                  {showDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[884px]"
-                      style={{ transformOrigin: "top center" }}
-                    >
-                      <div className="bg-white border border-black/5 rounded-2xl p-5 shadow-2xl shadow-black/20">
-                        <div className="grid grid-cols-3 gap-3">
-                          {services.map((service, index) => (
-                            <Link
-                              key={index}
-                              href={service.link}
-                              className="group"
-                              onClick={() => setShowDropdown(false)}
-                            >
-                              <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.05 }}
-                                className="rounded-xl p-2 hover:bg-gray-50 transition-colors"
-                              >
-                                <div className="relative h-28 rounded-lg overflow-hidden">
-                                  <Image
-                                    src={service.image}
-                                    alt={service.title}
-                                    fill
-                                    sizes="270px"
-                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                  />
-                                </div>
-                                <div className="pt-3 pb-1 px-1">
-                                  <h4 className="text-gray-900 font-semibold text-sm leading-snug">
-                                    {service.title}
-                                  </h4>
-                                  <p className="text-gray-500 text-xs mt-0.5">{service.price}</p>
-                                </div>
-                              </motion.div>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
 
               <Link
@@ -247,6 +213,58 @@ const NavBar = () => {
               Login
             </Link>
           </div>
+
+          {/* Mega dropdown — pripojen punoj širini navbara */}
+          <AnimatePresence>
+            {showDropdown && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                onMouseEnter={openDropdown}
+                onMouseLeave={scheduleClose}
+                className="hidden xl:block absolute inset-x-0 top-[calc(100%+10px)]"
+                style={{ transformOrigin: "top center" }}
+              >
+                <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-2xl shadow-black/20">
+                  <div className="grid grid-cols-5 gap-3">
+                    {services.map((service, index) => (
+                      <Link
+                        key={index}
+                        href={service.link}
+                        className="group"
+                        onClick={() => setShowDropdown(false)}
+                      >
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.04 }}
+                          className="rounded-xl p-2 hover:bg-gray-50 transition-colors h-full"
+                        >
+                          <div className="relative h-24 rounded-lg overflow-hidden">
+                            <Image
+                              src={service.image}
+                              alt={service.title}
+                              fill
+                              sizes="240px"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          </div>
+                          <div className="pt-3 pb-1 px-1">
+                            <h4 className="text-gray-900 font-semibold text-[13px] leading-snug">
+                              {service.title}
+                            </h4>
+                            <p className="text-gray-500 text-xs mt-0.5">{service.price}</p>
+                          </div>
+                        </motion.div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Mobile Hamburger */}
           <div className="xl:hidden flex">
