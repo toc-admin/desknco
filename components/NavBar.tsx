@@ -6,6 +6,7 @@ import { route } from "@/content/routes";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
+import { BsTelephone } from "react-icons/bs";
 import MobileMenu from "@/components/MobileMenu";
 
 // Import your service images
@@ -214,6 +215,21 @@ const NavBar = () => {
               </Link>
 
               <div className="flex items-center justify-end gap-3">
+                <a
+                  href="tel:+38517730093"
+                  onClick={() =>
+                    window.dataLayer?.push({
+                      event: "phone_click",
+                      location: "navbar",
+                    })
+                  }
+                  className="flex items-center gap-2 text-white text-sm font-medium whitespace-nowrap normal-case tracking-normal hover:text-gray-300 transition-colors"
+                  aria-label="Nazovite Desk&Co na +385 1 7730 093"
+                >
+                  <BsTelephone className="w-4 h-4" aria-hidden="true" />
+                  +385 1 7730 093
+                </a>
+
                 <Link href={route("bookTour")}>
                   <button className="text-white font-medium text-sm">
                     Rezerviraj Obilazak

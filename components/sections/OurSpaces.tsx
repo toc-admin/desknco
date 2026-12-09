@@ -57,27 +57,16 @@ const OurSpaces = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-gray-50">
+    <section className="py-20 md:py-28 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Istražite naše prostore
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Svaki prostor dizajniran za maksimalnu produktivnost
-          </motion.p>
+          </p>
         </div>
 
         {/* Spaces Grid */}
@@ -85,11 +74,11 @@ const OurSpaces = () => {
           {spaces.map((space, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-300"
             >
               {/* Image */}
               <div className="relative h-64 overflow-hidden">
@@ -98,7 +87,7 @@ const OurSpaces = () => {
                   alt={space.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover hover:scale-110 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
 
@@ -143,9 +132,9 @@ const OurSpaces = () => {
 
                 {/* CTA */}
                 <Link href={space.link}>
-                  <button className="group w-full bg-black text-white py-3 rounded-full font-semibold hover:bg-gray-800 transition-all flex items-center justify-center gap-2">
+                  <button className="group/btn w-full bg-black text-white py-3 rounded-full font-semibold hover:bg-gray-800 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
                     Saznaj više
-                    <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
+                    <BsArrowRight className="group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                 </Link>
               </div>

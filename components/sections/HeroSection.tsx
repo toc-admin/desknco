@@ -89,43 +89,24 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-6xl">
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-        >
+        <div className="hero-rise [animation-delay:150ms]">
           <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
             Desk&Co TOZ
           </span>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
-          className="text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
-        >
+        <h1 className="hero-rise [animation-delay:280ms] text-3xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
           Uredski prostori stvoreni za produktivnost
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-          className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto"
-        >
+        <p className="hero-rise [animation-delay:420ms] text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
           Privatni, opremljeni uredi u povijesnoj zgradi TOZ-a, s recepcijom i pristupom business clubu
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
+        <div className="hero-rise [animation-delay:560ms] flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href={route("bookTour")}>
             <button
-              className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all flex items-center gap-2"
+              className="group bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center gap-2"
               aria-label="Rezerviraj obilazak ureda"
             >
               Rezerviraj Obilazak
@@ -134,13 +115,18 @@ const HeroSection = () => {
           </Link>
           <Link href={route("contact")}>
             <button
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black transition-all"
+              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
               aria-label="Kontaktirajte Desk&Co"
             >
               Kontaktirajte nas
             </button>
           </Link>
-        </motion.div>
+        </div>
+
+        {/* Trust row */}
+        <p className="hero-rise [animation-delay:700ms] mt-8 text-sm text-white/80">
+          ★ 4,9 na Googleu · 50+ tvrtki · Useljenje odmah
+        </p>
       </div>
 
       {/* Scroll Indicator */}

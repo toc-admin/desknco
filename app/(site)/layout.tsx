@@ -1,5 +1,6 @@
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import StickyMobileCta from "@/components/StickyMobileCta";
 
 export default function SiteLayout({
   children,
@@ -13,6 +14,7 @@ export default function SiteLayout({
           <Footer />
         </div>
       </div>
+      <StickyMobileCta />
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import type { IconType } from "react-icons";
 import { BsBuilding, BsWifi, BsPeople, BsClock } from "react-icons/bs";
@@ -10,6 +11,60 @@ type Benefit = {
   icon: IconType;
   title: string;
   description: string;
+};
+
+/**
+ * Count-up stat number. SSR-safe: initial render is the final value, so the
+ * HTML is always correct without JS. On intersection (once), it counts up
+ * from 0 with rAF. Reduced motion or non-numeric values stay static.
+ */
+const StatNumber = ({ value }: { value: string }) => {
+  const [display, setDisplay] = useState(value);
+  const ref = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const match = /^(\d+)([^\d]*)$/.exec(value);
+    if (!match || value.includes("/")) return; // e.g. "24/7" stays static
+
+    const target = parseInt(match[1], 10);
+    const suffix = match[2];
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || started.current) return;
+        started.current = true;
+        observer.disconnect();
+
+        const duration = 1200;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setDisplay(`${Math.round(eased * target)}${suffix}`);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [value]);
+
+  return (
+    <div
+      ref={ref}
+      className="text-5xl md:text-6xl font-bold text-gray-900 mb-2 tabular-nums"
+    >
+      {display}
+    </div>
+  );
 };
 
 const WhyChooseUs = () => {
@@ -54,27 +109,16 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Zašto Desk&Co?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Više od uredskog prostora - prostor gdje se rađaju ideje
-          </motion.p>
+          </p>
         </div>
 
         {/* Stats */}
@@ -82,15 +126,13 @@ const WhyChooseUs = () => {
           {stats.map((stat, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
               className="text-center"
             >
-              <div className="text-5xl md:text-6xl font-bold text-gray-900 mb-2">
-                {stat.number}
-              </div>
+              <StatNumber value={stat.number} />
               <p className="text-gray-600 font-medium">{stat.label}</p>
             </motion.div>
           ))}
@@ -101,11 +143,11 @@ const WhyChooseUs = () => {
           {benefits.map((benefit, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
             >
               <benefit.icon className="w-12 h-12 text-gray-900 mb-4" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">

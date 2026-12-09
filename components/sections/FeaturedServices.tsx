@@ -61,27 +61,16 @@ const FeaturedServices = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Naše usluge
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Od privatnih ureda do coworking prostora - pronađite savršeno rješenje
-          </motion.p>
+          </p>
         </div>
 
         {/* Services Grid */}
@@ -91,14 +80,14 @@ const FeaturedServices = () => {
             {services.slice(0, 2).map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <Link
                   href={service.link}
-                  className="group block relative rounded-2xl overflow-hidden h-96 hover:shadow-2xl transition-all duration-500"
+                  className="group block relative rounded-2xl overflow-hidden h-96 hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-300"
                 >
                   {/* Image */}
                   <Image
@@ -124,7 +113,10 @@ const FeaturedServices = () => {
                       <span className="text-white/90 font-semibold">
                         {service.price}
                       </span>
-                      <BsArrowRight className="w-6 h-6 text-white group-hover:translate-x-2 transition-transform" />
+                      <span className="flex items-center gap-2 text-white text-sm font-semibold">
+                        Saznaj više
+                        <BsArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                      </span>
                     </div>
                   </div>
                 </Link>
@@ -137,14 +129,14 @@ const FeaturedServices = () => {
             {services.slice(2).map((service, index) => (
               <motion.div
                 key={index + 2}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: (index + 2) * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <Link
                   href={service.link}
-                  className="group block relative rounded-2xl overflow-hidden h-96 hover:shadow-2xl transition-all duration-500"
+                  className="group block relative rounded-2xl overflow-hidden h-96 hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-300"
                 >
                   {/* Image */}
                   <Image
@@ -170,7 +162,10 @@ const FeaturedServices = () => {
                       <span className="text-white/90 font-semibold">
                         {service.price}
                       </span>
-                      <BsArrowRight className="w-6 h-6 text-white group-hover:translate-x-2 transition-transform" />
+                      <span className="flex items-center gap-2 text-white text-sm font-semibold">
+                        Saznaj više
+                        <BsArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                      </span>
                     </div>
                   </div>
                 </Link>
