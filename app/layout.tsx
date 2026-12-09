@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Fraunces } from "next/font/google";
 import { SITE_URL } from "@/content/routes";
 import "./globals.css";
 
@@ -7,6 +7,14 @@ const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-manrope",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-editorial",
+  style: ["italic"],
+  axes: ["opsz", "SOFT"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +28,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="hr" className={manrope.variable}>
+    <html lang="hr" className={`${manrope.variable} ${fraunces.variable}`}>
       <body>{children}</body>
     </html>
   );

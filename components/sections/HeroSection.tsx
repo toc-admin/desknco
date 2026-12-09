@@ -100,7 +100,9 @@ const HeroSection = () => {
           {HEADLINE_WORDS.map((word, i) => (
             <span
               key={word}
-              className="hero-rise inline-block"
+              className={`hero-rise inline-block ${
+                i === HEADLINE_WORDS.length - 1 ? "font-editorial italic font-medium" : ""
+              }`}
               style={{ animationDelay: `${220 + i * 90}ms` }}
             >
               {word}

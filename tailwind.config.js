@@ -10,6 +10,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ["var(--font-manrope)", "sans-serif"],
+        editorial: ["var(--font-editorial)", "Georgia", "serif"],
       },
       colors: {
         "red": '#D00000',
