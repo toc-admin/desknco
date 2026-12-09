@@ -4,6 +4,7 @@ import FeaturedServices from "@/components/sections/FeaturedServices";
 import OurSpaces from "@/components/sections/OurSpaces";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import TOZStory from "@/components/sections/TOZStory";
+import Testimonials from "@/components/sections/Testimonials";
 import LocationSection from "@/components/sections/LocationSection";
 import MarketInsights from "@/components/sections/MarketInsights";
 import CTASection from "@/components/sections/CTASection";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <FeaturedServices />
       <OurSpaces />
       <WhyChooseUs />
+      <Testimonials />
       <TOZStory />
       <LocationSection />
       <MarketInsights />
