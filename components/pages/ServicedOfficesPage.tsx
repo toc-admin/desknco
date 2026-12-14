@@ -21,6 +21,7 @@ import receptionImage from "@/assets/images/reception.webp";
 import officeDetailImage from "@/assets/images/dnc-05.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
 import RelatedServices from "@/components/sections/RelatedServices";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type IncludedItem = {
   icon: IconType;
@@ -195,6 +196,11 @@ const ServicedOfficesPage = () => {
         </motion.div>
 
         <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
+          <Breadcrumbs
+            variant="dark"
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "Servisirani uredi" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Flex Office · Zgrada TOZ-a

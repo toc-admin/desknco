@@ -14,6 +14,7 @@ import { route } from "@/content/routes";
 import ContactForm from "@/components/ContactForm";
 import FaqComponent, { type FaqItem } from "@/components/FaqComponent";
 import heroImg from "@/assets/images/heroImage.webp";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type ContactInfoItem = {
   icon: IconType;
@@ -135,6 +136,12 @@ const KontaktContent = () => {
         </motion.div>
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
+          <Breadcrumbs
+            variant="dark"
+            centered
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "Kontakt" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Kontaktirajte nas

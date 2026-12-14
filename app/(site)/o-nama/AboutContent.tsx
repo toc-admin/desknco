@@ -11,6 +11,7 @@ import { route } from "@/content/routes";
 import aboutImage from "@/assets/images/heroImage.webp"; // Use your TOZ building image
 import tozHistoryImage from "@/assets/images/businessClub.webp"; // Add appropriate image
 import fullBleedImage from "@/assets/images/dnc-14.webp";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type ValueItem = {
   icon: IconType;
@@ -114,6 +115,12 @@ const AboutContent = () => {
         </motion.div>
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
+          <Breadcrumbs
+            variant="dark"
+            centered
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "O nama" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               O Nama

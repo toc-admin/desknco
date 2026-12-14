@@ -13,6 +13,7 @@ import clubImage from "@/assets/images/dnc-13.webp";
 import communityImage from "@/assets/images/dnc-14.webp";
 import deskImage from "@/assets/images/dnc-05.webp";
 import RelatedServices from "@/components/sections/RelatedServices";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Audience = {
   title: string;
@@ -125,6 +126,11 @@ const CoworkingPage = () => {
         </motion.div>
 
         <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
+          <Breadcrumbs
+            variant="dark"
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "Coworking Zagreb" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Business Club · Zgrada TOZ-a

@@ -12,6 +12,7 @@ import { MdEventAvailable } from "react-icons/md";
 import dnevniImage from "@/assets/images/longTerm.webp";
 import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import RelatedServices from "@/components/sections/RelatedServices";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Feature = {
   icon: IconType;
@@ -154,6 +155,11 @@ const DailyRentalPage = () => {
         </motion.div>
 
         <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
+          <Breadcrumbs
+            variant="dark"
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "Dnevni najam ureda" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Dnevni Najam Ureda

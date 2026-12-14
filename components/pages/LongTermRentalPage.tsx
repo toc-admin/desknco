@@ -15,6 +15,7 @@ import dugorocniImage from "@/assets/images/longTerm.webp";
 import officeImage1 from "@/assets/images/heroImage.webp";
 import officeImage2 from "@/assets/images/dayRent.webp";
 import RelatedServices from "@/components/sections/RelatedServices";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type Feature = {
   icon: IconType;
@@ -130,6 +131,11 @@ const LongTermRentalPage = () => {
         </motion.div>
 
         <div className="relative z-10 w-[min(92%,1800px)] mx-auto text-left">
+          <Breadcrumbs
+            variant="dark"
+            className="mb-6"
+            items={[{ name: "Naslovna", href: "/" }, { name: "Dugoročni najam ureda" }]}
+          />
           <div>
             <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-medium mb-6">
               Dugoročni Najam Ureda
