@@ -142,7 +142,7 @@ const BookTourPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Rezervacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -164,7 +164,7 @@ const BookTourPage = () => {
               <div key={benefit.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <benefit.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">
@@ -199,7 +199,7 @@ const BookTourPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Obilazak
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -243,7 +243,7 @@ const BookTourPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Kontakt
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -282,7 +282,7 @@ const BookTourPage = () => {
 
             {/* Quick info — hairline rows */}
             <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-4">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-4">
                 Brze informacije
               </p>
               <div>

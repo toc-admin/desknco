@@ -33,7 +33,7 @@ const TOZStory = () => {
         <div className="flex items-center px-6 py-16 md:py-20 lg:py-24">
           <div className="max-w-xl mx-auto w-full">
             <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                 Od 1937.
               </span>
               <span className="h-px flex-1 bg-gray-200" />

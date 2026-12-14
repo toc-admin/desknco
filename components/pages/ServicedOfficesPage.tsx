@@ -246,7 +246,7 @@ const ServicedOfficesPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Flex Office
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -382,7 +382,7 @@ const ServicedOfficesPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Sve uključeno
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -403,7 +403,7 @@ const ServicedOfficesPage = () => {
               <div key={item.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <item.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">{item.title}</h3>
@@ -452,7 +452,7 @@ const ServicedOfficesPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Usporedba
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -479,11 +479,11 @@ const ServicedOfficesPage = () => {
                 </p>
                 <div className="flex items-start gap-3">
                   <FaCheck
-                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-1.5"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-1">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-1">
                       Servisirani ured
                     </p>
                     <p className="text-gray-700">{row.serviced}</p>
@@ -491,13 +491,13 @@ const ServicedOfficesPage = () => {
                 </div>
                 <div className="flex items-start gap-3">
                   <span
-                    className="text-gray-400 text-sm font-bold mt-0.5"
+                    className="text-gray-500 text-sm font-bold mt-0.5"
                     aria-hidden="true"
                   >
                     ×
                   </span>
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-1">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-1">
                       Klasični najam
                     </p>
                     <p className="text-gray-500">{row.classic}</p>
@@ -523,7 +523,7 @@ const ServicedOfficesPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Cjenik
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -557,7 +557,7 @@ const ServicedOfficesPage = () => {
               >
                 <p
                   className={`text-[11px] uppercase tracking-[0.18em] mb-4 ${
-                    index === 1 ? "text-gray-400" : "invisible"
+                    index === 1 ? "text-gray-500" : "invisible"
                   }`}
                   aria-hidden={index !== 1}
                 >
@@ -599,7 +599,7 @@ const ServicedOfficesPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

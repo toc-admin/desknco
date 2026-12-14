@@ -248,7 +248,7 @@ const MeetingRoomsInfoPage = () => {
           <div className="flex items-center px-6 py-16 md:py-20 lg:py-24">
             <div className="max-w-xl mx-auto w-full">
               <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                   Ponuda
                 </span>
                 <span className="h-px flex-1 bg-gray-200" />
@@ -267,7 +267,7 @@ const MeetingRoomsInfoPage = () => {
               {/* Quick stats — typographic grid */}
               <div className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-gray-200 pt-8 mb-10">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                     Kapacitet
                   </p>
                   <p className="mt-1 font-semibold text-gray-900">
@@ -275,7 +275,7 @@ const MeetingRoomsInfoPage = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                     Veličina
                   </p>
                   <p className="mt-1 font-semibold text-gray-900">
@@ -283,7 +283,7 @@ const MeetingRoomsInfoPage = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                     Radno vrijeme
                   </p>
                   <p className="mt-1 font-semibold text-gray-900">
@@ -291,7 +291,7 @@ const MeetingRoomsInfoPage = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                     po satu
                   </p>
                   <p className="mt-1 text-4xl md:text-5xl font-bold text-gray-900">
@@ -318,7 +318,7 @@ const MeetingRoomsInfoPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Oprema
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -338,7 +338,7 @@ const MeetingRoomsInfoPage = () => {
               <div key={item.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <item.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">{item.title}</h3>
@@ -354,7 +354,7 @@ const MeetingRoomsInfoPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Sve uključeno
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -375,7 +375,7 @@ const MeetingRoomsInfoPage = () => {
                     className="flex items-center gap-4 border-t border-gray-200 last:border-b py-4"
                   >
                     <FaCheck
-                      className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                      className="w-3.5 h-3.5 text-gray-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span className="text-gray-700">{item}</span>
@@ -384,7 +384,7 @@ const MeetingRoomsInfoPage = () => {
               </ul>
 
               <div className="mt-10 border-l border-gray-200 pl-6">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-2">
                   💡 Dodatne mogućnosti
                 </p>
                 <p className="text-gray-700 max-w-xl">
@@ -421,7 +421,7 @@ const MeetingRoomsInfoPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Primjene
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -443,7 +443,7 @@ const MeetingRoomsInfoPage = () => {
                   <h3 className="font-semibold text-gray-900">
                     {useCase.title}
                   </h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap">
+                  <span className="text-xs text-gray-500 whitespace-nowrap">
                     {useCase.duration}
                   </span>
                 </div>
@@ -458,7 +458,7 @@ const MeetingRoomsInfoPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Rezervacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -577,7 +577,7 @@ const MeetingRoomsInfoPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

@@ -27,7 +27,7 @@ const LocationSection = () => {
       <div className="w-[min(92%,1800px)] mx-auto pb-14 md:pb-16">
         {/* Kicker */}
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Lokacija
           </span>
           <span className="h-px flex-1 bg-gray-200" />
@@ -53,7 +53,7 @@ const LocationSection = () => {
               key={chip.text}
               className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-gray-700"
             >
-              <chip.icon className="w-4 h-4 text-gray-400" aria-hidden="true" />
+              <chip.icon className="w-4 h-4 text-gray-500" aria-hidden="true" />
               {chip.text}
             </span>
           ))}

@@ -182,7 +182,7 @@ const LongTermRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Prednosti
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -202,7 +202,7 @@ const LongTermRentalPage = () => {
               <div key={feature.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <feature.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">
@@ -220,7 +220,7 @@ const LongTermRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Cjenik
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -245,7 +245,7 @@ const LongTermRentalPage = () => {
               >
                 <p
                   className={`text-[11px] uppercase tracking-[0.18em] mb-4 ${
-                    index === 1 ? "text-gray-400" : "invisible"
+                    index === 1 ? "text-gray-500" : "invisible"
                   }`}
                   aria-hidden={index !== 1}
                 >
@@ -288,7 +288,7 @@ const LongTermRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Sve uključeno
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -310,7 +310,7 @@ const LongTermRentalPage = () => {
                     className="flex items-center gap-4 border-t border-gray-200 last:border-b py-4"
                   >
                     <FaCheck
-                      className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                      className="w-3.5 h-3.5 text-gray-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span className="text-gray-700">{item}</span>
@@ -396,7 +396,7 @@ const LongTermRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Lokacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -544,7 +544,7 @@ const LongTermRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

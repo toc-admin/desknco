@@ -204,7 +204,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Prednosti
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -224,7 +224,7 @@ const DailyRentalPage = () => {
               <div key={feature.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <feature.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">
@@ -242,7 +242,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Primjene
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -274,7 +274,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Sve uključeno
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -296,7 +296,7 @@ const DailyRentalPage = () => {
                 className="flex items-center gap-4 border-t border-gray-200 py-4"
               >
                 <FaCheck
-                  className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                  className="w-3.5 h-3.5 text-gray-500 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="text-gray-700">{item}</span>
@@ -347,7 +347,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Usporedba
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -370,7 +370,7 @@ const DailyRentalPage = () => {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <FaCheck
-                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-1.5"
                     aria-hidden="true"
                   />
                   <span className="text-gray-700">
@@ -379,14 +379,14 @@ const DailyRentalPage = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <FaCheck
-                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-1.5"
                     aria-hidden="true"
                   />
                   <span className="text-gray-700">Bez dugoročnih obveza</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <FaCheck
-                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-1.5"
                     aria-hidden="true"
                   />
                   <span className="text-gray-700">
@@ -395,7 +395,7 @@ const DailyRentalPage = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <FaCheck
-                    className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-1.5"
+                    className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-1.5"
                     aria-hidden="true"
                   />
                   <span className="text-gray-700">
@@ -406,23 +406,23 @@ const DailyRentalPage = () => {
             </div>
 
             <div className="mt-12 md:mt-0 md:border-l border-gray-200 md:pl-12">
-              <h3 className="text-2xl font-bold text-gray-400 mb-6">
+              <h3 className="text-2xl font-bold text-gray-500 mb-6">
                 Dugoročni najam
               </h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <span className="text-gray-400">
+                  <span className="text-gray-500">
                     ✗ Minimalno 1 mjesec obveze
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-gray-400">✗ Plaćate cijeli mjesec</span>
+                  <span className="text-gray-500">✗ Plaćate cijeli mjesec</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-gray-400">✗ Ugovor potreban</span>
+                  <span className="text-gray-500">✗ Ugovor potreban</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-gray-400">✗ Otkazni rok</span>
+                  <span className="text-gray-500">✗ Otkazni rok</span>
                 </li>
               </ul>
             </div>
@@ -434,7 +434,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Rezervacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -551,7 +551,7 @@ const DailyRentalPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

@@ -6,17 +6,10 @@ import Image from "next/image";
 import { BsArrowRight } from "react-icons/bs";
 import { route } from "@/content/routes";
 import type { Post } from "@/lib/blog";
+import { formatDate } from "@/lib/date";
 
 type MarketInsightsListProps = {
   posts: Post[];
-};
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString("hr-HR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 };
 
 const metaLine = (post: Post) =>
@@ -32,7 +25,7 @@ const MarketInsightsList = ({ posts }: MarketInsightsListProps) => {
       <div className="w-[min(92%,1800px)] mx-auto">
         {/* Kicker */}
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Blog
           </span>
           <span className="h-px flex-1 bg-gray-200" />

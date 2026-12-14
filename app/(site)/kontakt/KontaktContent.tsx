@@ -172,7 +172,7 @@ const KontaktContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-10 md:mb-12 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Kontakt
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -198,10 +198,10 @@ const KontaktContent = () => {
               >
                 <div className="flex items-center gap-3">
                   <info.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                     {info.title}
                   </span>
                 </div>
@@ -221,7 +221,7 @@ const KontaktContent = () => {
             {/* Left — kicker + h2 + reassurance */}
             <div>
               <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                   Pišite nam
                 </span>
                 <span className="h-px flex-1 bg-gray-200" />
@@ -284,7 +284,7 @@ const KontaktContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Lokacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -329,7 +329,7 @@ const KontaktContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

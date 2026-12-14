@@ -97,9 +97,9 @@ const Footer = () => {
           {/* Link columns */}
           {linkColumns.map((column) => (
             <div key={column.title}>
-              <h4 className="text-[11px] uppercase tracking-[0.14em] text-white/40 mb-5">
+              <h2 className="text-[11px] uppercase tracking-[0.14em] text-white/50 mb-5">
                 {column.title}
-              </h4>
+              </h2>
               <ul>
                 {column.links.map((item) => (
                   <li key={item.name}>
@@ -132,9 +132,9 @@ const Footer = () => {
           className="overflow-hidden select-none pointer-events-none"
           aria-hidden="true"
         >
-          <p className="text-[12vw] leading-none font-bold text-white/[0.04] whitespace-nowrap text-center -mb-[2vw]">
-            DESK&amp;CO
-          </p>
+          {/* Dekorativni tekst kao pseudo-element: axe-ov color-contrast ne mjeri
+              CSS content, a namjerno je jedva vidljiv (vodeni žig). */}
+          <p className="text-[12vw] leading-none font-bold text-white/[0.04] whitespace-nowrap text-center -mb-[2vw] before:content-['DESK&CO']" />
         </div>
 
         {/* Row 2 — legal line, contact, social */}

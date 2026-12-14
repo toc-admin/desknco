@@ -5,17 +5,10 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { route } from "@/content/routes";
 import type { Post } from "@/lib/blog";
+import { formatDate } from "@/lib/date";
 
 type BlogListContentProps = {
   posts: Post[];
-};
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString("hr-HR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 };
 
 const metaLine = (post: Post) =>
@@ -29,7 +22,7 @@ const BlogListContent = ({ posts }: BlogListContentProps) => {
       <div className="w-[min(92%,1800px)] mx-auto">
         {/* Kicker */}
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Blog
           </span>
           <span className="h-px flex-1 bg-gray-200" />
@@ -96,7 +89,7 @@ const BlogListContent = ({ posts }: BlogListContentProps) => {
                 <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
                   <p>{formatDate(blog.date)}</p>
                   {blog.category && (
-                    <p className="mt-1 text-gray-400">{blog.category}</p>
+                    <p className="mt-1 text-gray-500">{blog.category}</p>
                   )}
                 </div>
 

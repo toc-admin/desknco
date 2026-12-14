@@ -9,18 +9,11 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import { route } from "@/content/routes";
 import type { Post } from "@/lib/blog";
+import { formatDate } from "@/lib/date";
 
 type BlogDetailsContentProps = {
   post: Post;
   relatedBlogs: Post[];
-};
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString("hr-HR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 };
 
 const metaLine = (post: Post) =>
@@ -100,7 +93,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
 
           {/* Kicker */}
           <div className="mb-6 flex items-center gap-4">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               {kicker}
             </span>
             <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
@@ -145,7 +138,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
             />
           </motion.div>
           <div className="w-[min(92%,1800px)] mx-auto mt-4">
-            <p className="text-sm text-gray-400">{post.title}</p>
+            <p className="text-sm text-gray-500">{post.title}</p>
           </div>
         </section>
       )}
@@ -170,7 +163,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
           <div className="w-[min(92%,1800px)] mx-auto">
             {/* Kicker */}
             <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                 Blog
               </span>
               <span className="h-px flex-1 bg-gray-200" />
@@ -191,7 +184,7 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
                   <div className="hidden md:block w-40 shrink-0 text-sm text-gray-500">
                     <p>{formatDate(relatedBlog.date)}</p>
                     {relatedBlog.category && (
-                      <p className="mt-1 text-gray-400">
+                      <p className="mt-1 text-gray-500">
                         {relatedBlog.category}
                       </p>
                     )}

@@ -126,10 +126,7 @@ const HeroSection = () => {
             </button>
           </Link>
           <Link href={route("contact")}>
-            <button
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300"
-              aria-label="Kontaktirajte Desk&Co"
-            >
+            <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-black active:scale-[0.98] transition-all duration-300">
               Kontaktirajte nas
             </button>
           </Link>

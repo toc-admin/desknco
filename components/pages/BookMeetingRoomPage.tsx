@@ -130,7 +130,7 @@ const BookMeetingRoomPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Rezervacija
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -154,7 +154,7 @@ const BookMeetingRoomPage = () => {
               <div key={item.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <item.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">{item.title}</h3>
@@ -166,7 +166,7 @@ const BookMeetingRoomPage = () => {
 
           {/* Equipment — typographic list */}
           <div className="border-t border-gray-200 py-10 md:py-12 mb-10 md:mb-12">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-6">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-6">
               Što je uključeno?
             </p>
             <div className="grid sm:grid-cols-3 gap-x-12 gap-y-8">
@@ -174,7 +174,7 @@ const BookMeetingRoomPage = () => {
                 <div key={feature.title}>
                   <div className="flex items-center gap-3 mb-1.5">
                     <feature.icon
-                      className="w-5 h-5 text-gray-400"
+                      className="w-5 h-5 text-gray-500"
                       aria-hidden="true"
                     />
                     <h3 className="font-semibold text-gray-900">
@@ -215,7 +215,7 @@ const BookMeetingRoomPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Informacije
             </span>
             <span className="h-px flex-1 bg-gray-200" />

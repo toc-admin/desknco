@@ -45,7 +45,7 @@ const NotFoundContent = () => {
               aria-hidden="true"
             >
               <span className="h-px flex-1 bg-gray-200" />
-              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                 Greška 404
               </span>
               <span className="h-px flex-1 bg-gray-200" />
@@ -89,7 +89,7 @@ const NotFoundContent = () => {
         {/* Quick links — hairline rows */}
         <div className="mt-16 md:mt-24 max-w-3xl mx-auto w-full">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Ili istražite naše usluge
             </span>
             <span className="h-px flex-1 bg-gray-200" />

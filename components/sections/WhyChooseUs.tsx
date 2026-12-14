@@ -112,7 +112,7 @@ const WhyChooseUs = () => {
       <div className="w-[min(92%,1800px)] mx-auto">
         {/* Header */}
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Prednosti
           </span>
           <span className="h-px flex-1 bg-gray-200" />
@@ -139,7 +139,7 @@ const WhyChooseUs = () => {
               }`}
             >
               <StatNumber value={stat.number} />
-              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-gray-400">
+              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-gray-500">
                 {stat.label}
               </p>
             </div>
@@ -151,7 +151,7 @@ const WhyChooseUs = () => {
           {benefits.map((benefit) => (
             <div key={benefit.title}>
               <div className="flex items-center gap-3 mb-1.5">
-                <benefit.icon className="w-5 h-5 text-gray-400" aria-hidden="true" />
+                <benefit.icon className="w-5 h-5 text-gray-500" aria-hidden="true" />
                 <h3 className="font-semibold text-gray-900">{benefit.title}</h3>
               </div>
               <p className="text-gray-500 pl-8">{benefit.description}</p>

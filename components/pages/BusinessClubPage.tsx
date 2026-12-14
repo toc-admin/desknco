@@ -242,7 +242,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Prednosti
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -262,7 +262,7 @@ const BusinessClubPage = () => {
               <div key={benefit.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <benefit.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">
@@ -280,7 +280,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Članstvo
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -301,7 +301,7 @@ const BusinessClubPage = () => {
               className="grid md:grid-cols-[1fr_1fr] gap-10 md:gap-16 border-t border-gray-200 bg-gray-50 px-6 md:px-12 py-10 md:py-14"
             >
               <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-gray-400 mb-4">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-4">
                   {tier.name}
                 </p>
                 <p className="text-gray-500 mb-6">{tier.description}</p>
@@ -328,7 +328,7 @@ const BusinessClubPage = () => {
                     className="flex items-center gap-4 border-t first:border-t-0 border-gray-200 py-4"
                   >
                     <FaCheck
-                      className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                      className="w-3.5 h-3.5 text-gray-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span className="text-gray-700">{feature}</span>
@@ -344,7 +344,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Sve uključeno
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -366,7 +366,7 @@ const BusinessClubPage = () => {
                 className="flex items-center gap-4 border-t border-gray-200 py-4"
               >
                 <FaCheck
-                  className="w-3.5 h-3.5 text-gray-400 shrink-0"
+                  className="w-3.5 h-3.5 text-gray-500 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="text-gray-700">{item}</span>
@@ -413,7 +413,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Događaji
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -433,7 +433,7 @@ const BusinessClubPage = () => {
               <div key={event.title}>
                 <div className="flex items-baseline justify-between gap-4 mb-1.5">
                   <h3 className="font-semibold text-gray-900">{event.title}</h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap">
+                  <span className="text-xs text-gray-500 whitespace-nowrap">
                     {event.frequency}
                   </span>
                 </div>
@@ -448,7 +448,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Za koga
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -468,7 +468,7 @@ const BusinessClubPage = () => {
               <div key={item.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <item.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">{item.title}</h3>
@@ -568,7 +568,7 @@ const BusinessClubPage = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Česta pitanja
             </span>
             <span className="h-px flex-1 bg-gray-200" />

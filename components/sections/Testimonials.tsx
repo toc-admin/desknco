@@ -11,7 +11,7 @@ const Testimonials = () => {
     <section className="bg-white py-24 md:py-32">
       <div className="w-[min(92%,1800px)] mx-auto">
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Recenzije
           </span>
           <span className="h-px flex-1 bg-gray-200" />
@@ -32,14 +32,14 @@ const Testimonials = () => {
               <span className="font-semibold text-gray-900">
                 {featured.author}
               </span>
-              <span className="text-gray-400">— {featured.source}</span>
+              <span className="text-gray-500">— {featured.source}</span>
             </figcaption>
           </figure>
 
           <div className="lg:border-l lg:border-gray-200 lg:pl-10">
             <p className="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight">
               {GOOGLE_RATING.score}
-              <span className="text-xl text-gray-400 font-normal"> / 5</span>
+              <span className="text-xl text-gray-500 font-normal"> / 5</span>
             </p>
             <p className="mt-2 text-sm text-gray-500">
               na Googleu · {GOOGLE_RATING.count} recenzija

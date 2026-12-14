@@ -15,7 +15,7 @@ export default function TermsOfServicePage() {
       <div className="w-[min(92%,1800px)] mx-auto">
         {/* Kicker */}
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Pravno
           </span>
           <span className="h-px flex-1 bg-gray-200" />

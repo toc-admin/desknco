@@ -149,7 +149,7 @@ const AboutContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-10 md:mb-12 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Brojke
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -168,7 +168,7 @@ const AboutContent = () => {
                 <div className="text-6xl md:text-7xl font-light tracking-tight text-gray-900 tabular-nums">
                   {stat.number}
                 </div>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-gray-500">
                   {stat.label}
                 </p>
               </div>
@@ -183,7 +183,7 @@ const AboutContent = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             <div>
               <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
                   Od 1937.
                 </span>
                 <span className="h-px flex-1 bg-gray-200" />
@@ -238,7 +238,7 @@ const AboutContent = () => {
               </div>
               <p className="mt-3 flex items-center gap-2 text-sm text-gray-500">
                 <BsBuilding
-                  className="w-4 h-4 text-gray-400 shrink-0"
+                  className="w-4 h-4 text-gray-500 shrink-0"
                   aria-hidden="true"
                 />
                 Povijesna zgrada TOZ-a danas je dom modernih poduzetnika
@@ -276,7 +276,7 @@ const AboutContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Vrijednosti
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -299,7 +299,7 @@ const AboutContent = () => {
               <div key={value.title}>
                 <div className="flex items-center gap-3 mb-1.5">
                   <value.icon
-                    className="w-5 h-5 text-gray-400"
+                    className="w-5 h-5 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="font-semibold text-gray-900">{value.title}</h3>
@@ -315,7 +315,7 @@ const AboutContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Povijest
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -360,7 +360,7 @@ const AboutContent = () => {
       <section className="py-24 md:py-32 bg-white">
         <div className="w-[min(92%,1800px)] mx-auto">
           <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
               Tim
             </span>
             <span className="h-px flex-1 bg-gray-200" />
@@ -380,14 +380,14 @@ const AboutContent = () => {
               <div key={member.name} className="max-w-2xl">
                 <div className="flex items-center gap-3">
                   <BsPeople
-                    className="w-6 h-6 text-gray-400"
+                    className="w-6 h-6 text-gray-500"
                     aria-hidden="true"
                   />
                   <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
                     {member.name}
                   </h3>
                 </div>
-                <p className="mt-2 pl-9 text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                <p className="mt-2 pl-9 text-[11px] uppercase tracking-[0.18em] text-gray-500">
                   {member.role}
                 </p>
                 <p className="mt-3 pl-9 text-lg text-gray-500">

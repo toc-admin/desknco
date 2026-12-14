@@ -15,7 +15,7 @@ const LpFaq = ({ items }: LpFaqProps) => {
     <section className="bg-white pb-16 md:pb-20">
       <div className="w-[min(92%,1800px)] mx-auto">
         <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-400">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500">
             Česta pitanja
           </span>
           <span className="h-px flex-1 bg-gray-200" />
@@ -30,7 +30,7 @@ const LpFaq = ({ items }: LpFaqProps) => {
               <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-gray-900">
                 {item.question}
                 <span
-                  className="text-xl text-gray-400 transition-transform duration-200 group-open:rotate-45"
+                  className="text-xl text-gray-500 transition-transform duration-200 group-open:rotate-45"
                   aria-hidden="true"
                 >
                   +

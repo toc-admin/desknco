@@ -3,17 +3,10 @@ import Image from "next/image";
 import { BsCalendar, BsClock, BsPerson } from "react-icons/bs";
 import { route } from "@/content/routes";
 import type { BlogPost as BlogPostData } from "@/content/blog-data";
+import { formatDate } from "@/lib/date";
 
 type BlogPostProps = {
   blog: BlogPostData;
-};
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString("hr-HR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 };
 
 const BlogPost = ({ blog }: BlogPostProps) => {

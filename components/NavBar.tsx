@@ -103,7 +103,7 @@ const NavBar = () => {
         >
           {/* Logo */}
           <div className="flex items-center">
-            <Link href={route("home")}>
+            <Link href={route("home")} aria-label="Desk&Co — naslovnica">
               <div className="relative overflow-hidden">
                 <motion.div
                   key="full-logo"
