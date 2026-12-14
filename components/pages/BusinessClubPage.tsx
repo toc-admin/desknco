@@ -12,6 +12,7 @@ import { HiOutlineUserGroup, HiOutlineLightningBolt } from "react-icons/hi";
 import { RiCommunityLine } from "react-icons/ri";
 import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import businessClubImage from "@/assets/images/businessClub.webp";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type IconCard = {
   icon: IconType;
@@ -602,6 +603,7 @@ const BusinessClubPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="businessClub" />
     </>
   );
 };

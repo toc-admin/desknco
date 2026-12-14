@@ -20,6 +20,7 @@ import heroImage from "@/assets/images/office.webp";
 import receptionImage from "@/assets/images/reception.webp";
 import officeDetailImage from "@/assets/images/dnc-05.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type IncludedItem = {
   icon: IconType;
@@ -702,6 +703,7 @@ const ServicedOfficesPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="servicedOffices" />
     </>
   );
 };

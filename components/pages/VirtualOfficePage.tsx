@@ -10,6 +10,7 @@ import { BsArrowRight, BsTelephone } from "react-icons/bs";
 import { MdOutlineMeetingRoom } from "react-icons/md";
 import virtualImage from "@/assets/images/reception.webp";
 import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type Benefit = {
   icon: IconType;
@@ -601,6 +602,7 @@ const VirtualOfficePage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="virtualOffice" />
     </>
   );
 };

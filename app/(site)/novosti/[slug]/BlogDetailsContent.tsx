@@ -153,6 +153,32 @@ const BlogDetailsContent = ({ post, relatedBlogs }: BlogDetailsContentProps) => 
             >
               {post.content}
             </ReactMarkdown>
+
+            {/* Interni linkovi blog -> komercijalne stranice */}
+            <aside className="mt-14 border-t border-gray-200 pt-8 text-base">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-4">
+                Desk&Co u TOZ-u
+              </p>
+              <p className="text-gray-700 leading-relaxed">
+                Tražite uredski prostor u Zagrebu? Pogledajte naš{" "}
+                <Link href={route("longTerm")} className="font-semibold text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-gray-400">
+                  dugoročni najam ureda
+                </Link>
+                ,{" "}
+                <Link href={route("coworking")} className="font-semibold text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-gray-400">
+                  coworking u Business Clubu
+                </Link>{" "}
+                ili{" "}
+                <Link href={route("meetingRooms")} className="font-semibold text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-gray-400">
+                  sobe za sastanke
+                </Link>{" "}
+                — ili odmah{" "}
+                <Link href={route("bookTour")} className="font-semibold text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-gray-400">
+                  rezervirajte obilazak
+                </Link>
+                .
+              </p>
+            </aside>
           </div>
         </div>
       </section>

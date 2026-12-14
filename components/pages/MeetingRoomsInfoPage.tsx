@@ -10,6 +10,7 @@ import { FaCheck, FaCoffee } from "react-icons/fa";
 import { TbPresentation } from "react-icons/tb";
 import sobeImage from "@/assets/images/meetingRoom.webp";
 import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type Equipment = {
   icon: IconType;
@@ -611,6 +612,7 @@ const MeetingRoomsInfoPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="meetingRooms" />
     </>
   );
 };

@@ -11,6 +11,7 @@ import { FaCheck } from "react-icons/fa";
 import { MdEventAvailable } from "react-icons/md";
 import dnevniImage from "@/assets/images/longTerm.webp";
 import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type Feature = {
   icon: IconType;
@@ -585,6 +586,7 @@ const DailyRentalPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="dailyRent" />
     </>
   );
 };

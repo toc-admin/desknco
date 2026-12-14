@@ -5,7 +5,8 @@ import DesknCo from "@/components/logo/DesknCo";
 import { route } from "@/content/routes";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { BsArrowRight, BsBuilding, BsClock, BsEnvelope, BsPeople, BsStar, BsTelephone } from "react-icons/bs";
+import { BsArrowRight, BsTelephone } from "react-icons/bs";
+import { SERVICES } from "@/content/services";
 import MobileMenu from "@/components/MobileMenu";
 
 const NavBar = () => {
@@ -45,43 +46,7 @@ const NavBar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const services = [
-    {
-      title: "Dugoročni najam",
-      price: "od 560 € / mjesečno",
-      description: "Privatni uredi za timove od 2+ osoba",
-      icon: BsBuilding,
-      link: route("longTerm"),
-    },
-    {
-      title: "Dnevni najam",
-      price: "od 60 € / dan",
-      description: "Dnevni najam ureda",
-      icon: BsClock,
-      link: route("dailyRent"),
-    },
-    {
-      title: "Sobe za sastanke",
-      price: "od 40 € / sat",
-      description: "Opremljena soba za sastanke do 8 osoba",
-      icon: BsPeople,
-      link: route("meetingRooms"),
-    },
-    {
-      title: "Virtualni Ured",
-      price: "od 55 € / mjesečno",
-      description: "Profesionalna poslovna adresa i podrška",
-      icon: BsEnvelope,
-      link: route("virtualOffice"),
-    },
-    {
-      title: "Business Club Membership",
-      price: "od 110 € / mjesečno",
-      description: "Ekskluzivan pristup coworking prostoru",
-      icon: BsStar,
-      link: route("businessClub"),
-    },
-  ];
+  const services = SERVICES;
 
   return (
     <>

@@ -14,6 +14,7 @@ import { faqPageJsonLd, JsonLd } from "@/lib/jsonld";
 import dugorocniImage from "@/assets/images/longTerm.webp";
 import officeImage1 from "@/assets/images/heroImage.webp";
 import officeImage2 from "@/assets/images/dayRent.webp";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type Feature = {
   icon: IconType;
@@ -578,6 +579,7 @@ const LongTermRentalPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="longTerm" />
     </>
   );
 };

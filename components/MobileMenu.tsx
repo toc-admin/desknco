@@ -3,6 +3,7 @@
 import { motion, AnimatePresence, type Variants } from "motion/react";
 import Link from "next/link";
 import { route } from "@/content/routes";
+import { SERVICES } from "@/content/services";
 import { useState } from "react";
 import { BsChevronDown, BsArrowRight } from "react-icons/bs";
 
@@ -57,38 +58,12 @@ const MobileMenu = ({ closeMenu }: MobileMenuProps) => {
     { title: "Novosti", href: route("blog") },
   ];
 
-  const productLinks = [
-    {
-      title: "Dugoročni Najam",
-      href: route("longTerm"),
-      price: "od 560€/mj",
-      description: "Privatni uredi za timove",
-    },
-    {
-      title: "Dnevni Najam",
-      href: route("dailyRent"),
-      price: "od 60€/dan",
-      description: "Fleksibilni uredski prostor",
-    },
-    {
-      title: "Sobe za Sastanke",
-      href: route("meetingRooms"),
-      price: "od 40€/sat",
-      description: "Meeting prostorije do 8 osoba",
-    },
-    {
-      title: "Virtualni Ured",
-      href: route("virtualOffice"),
-      price: "od 55€/mj",
-      description: "Poslovna adresa u TOZ-u",
-    },
-    {
-      title: "Business Club",
-      href: route("businessClub"),
-      price: "od 110€/mj",
-      description: "Coworking membership",
-    },
-  ];
+  const productLinks = SERVICES.map((s) => ({
+    title: s.title,
+    href: s.link,
+    price: s.price,
+    description: s.description,
+  }));
 
   return (
     <motion.div

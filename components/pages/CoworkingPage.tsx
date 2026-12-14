@@ -12,6 +12,7 @@ import heroImage from "@/assets/images/businessClub.webp";
 import clubImage from "@/assets/images/dnc-13.webp";
 import communityImage from "@/assets/images/dnc-14.webp";
 import deskImage from "@/assets/images/dnc-05.webp";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 type Audience = {
   title: string;
@@ -668,6 +669,7 @@ const CoworkingPage = () => {
           </div>
         </div>
       </section>
+      <RelatedServices current="coworking" />
     </>
   );
 };

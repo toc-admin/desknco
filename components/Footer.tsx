@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { route } from "@/content/routes";
+import { SERVICES } from "@/content/services";
 import { openConsentSettings } from "@/lib/consent";
 import { useState } from "react";
 import { FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
@@ -29,13 +30,7 @@ const Footer = () => {
     window.dataLayer?.push({ event: "email_click", location: "footer" });
   };
 
-  const services = [
-    { name: "Dugoročni Najam", link: route("longTerm") },
-    { name: "Dnevni Najam", link: route("dailyRent") },
-    { name: "Sobe za Sastanke", link: route("meetingRooms") },
-    { name: "Virtualni Ured", link: route("virtualOffice") },
-    { name: "Business Club", link: route("businessClub") },
-  ];
+  const services = SERVICES.map((s) => ({ name: s.title, link: s.link }));
 
   const quickLinks = [
     { name: "O nama", link: route("about") },
