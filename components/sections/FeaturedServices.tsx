@@ -5,6 +5,8 @@ import { BsArrowRight } from "react-icons/bs";
 
 // Import images
 import longTermImage from "@/assets/images/longTerm.webp";
+import servicedOfficesImage from "@/assets/images/office.webp";
+import coworkingImage from "@/assets/images/dnc-13.webp";
 import dayRentImage from "@/assets/images/dayRent.webp";
 import meetingRoomImage from "@/assets/images/meetingRoom.webp";
 import virtualOfficeImage from "@/assets/images/reception.webp";
@@ -28,6 +30,22 @@ const FeaturedServices = () => {
       unit: "/mj",
       image: longTermImage,
       link: route("longTerm"),
+    },
+    {
+      title: "Servisirani Uredi",
+      subtitle: "Potpuno opremljen flex office, sve uključeno",
+      price: "od 560 €",
+      unit: "/mj",
+      image: servicedOfficesImage,
+      link: route("servicedOffices"),
+    },
+    {
+      title: "Coworking",
+      subtitle: "Fleksibilno radno mjesto u Business Clubu",
+      price: "od 110 €",
+      unit: "/mj",
+      image: coworkingImage,
+      link: route("coworking"),
     },
     {
       title: "Dnevni Najam",
