@@ -41,7 +41,7 @@ const DailyRentalPage = () => {
     },
     {
       icon: BsClock,
-      title: "8:00 - 17:00h",
+      title: "8:30 - 16:30h",
       description: "Radno vrijeme tijekom radnih dana",
     },
     {

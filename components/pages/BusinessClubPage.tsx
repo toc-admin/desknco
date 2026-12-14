@@ -62,7 +62,7 @@ const BusinessClubPage = () => {
   ];
 
   const included = [
-    "Pristup coworking prostoru od 08:00 - 17:00",
+    "Pristup coworking prostoru od 8:30 - 16:30",
     "Brzi internet (1 Gbps)",
     "Networking događaji i radionice",
     "Popusti na sobe za sastanke",
@@ -157,7 +157,7 @@ const BusinessClubPage = () => {
     },
     {
       q: "Je li membership uključuje pristup 0-24?",
-      a: "Business Club je dostupan radnim danima od 8:00 do 17:00h. Za pristup 0-24, preporučujemo dugoročni najam privatnog ureda.",
+      a: "Business Club je dostupan radnim danima od 8:30 do 16:30h. Za pristup 0-24, preporučujemo dugoročni najam privatnog ureda.",
     },
     {
       q: "Mogu li otkazati membership?",

@@ -74,7 +74,7 @@ const BookMeetingRoomPage = () => {
     {
       title: "Radno vrijeme",
       description:
-        "Sobe za sastanke dostupne su radnim danima od 8:00 do 17:00h.",
+        "Sobe za sastanke dostupne su radnim danima od 8:30 do 16:30h.",
     },
     {
       title: "Otkazivanje",

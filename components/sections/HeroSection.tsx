@@ -163,7 +163,7 @@ const HeroSection = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <p className="text-[11px] text-white/60 mb-0.5">Radnim danom</p>
-                <p className="text-xl text-white font-semibold">9:00 – 16:00</p>
+                <p className="text-xl text-white font-semibold">8:30 – 16:30</p>
               </div>
               <a
                 href="tel:+38517730093"

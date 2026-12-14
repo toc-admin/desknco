@@ -29,7 +29,7 @@ const CoworkingPage = () => {
   };
 
   const clubPerks = [
-    "Pristup radnim danom od 8 do 17 sati",
+    "Pristup radnim danom od 8:30 do 16:30",
     "Internet brzine 1 Gbps u cijelom prostoru",
     "Kava i čaj uključeni, bez ograničenja",
     "Printer i skener na raspolaganju",
@@ -76,7 +76,7 @@ const CoworkingPage = () => {
       id: 1,
       question: "Koje je radno vrijeme coworking prostora?",
       answer:
-        "Business Club članovima je dostupan radnim danom od 8 do 17 sati. Ako vam treba pristup 0-24, to nude naši privatni uredi — rado ćemo vam pokazati obje opcije na obilasku.",
+        "Business Club članovima je dostupan radnim danom od 8:30 do 16:30. Ako vam treba pristup 0-24, to nude naši privatni uredi — rado ćemo vam pokazati obje opcije na obilasku.",
     },
     {
       id: 2,
@@ -205,7 +205,7 @@ const CoworkingPage = () => {
                   povijest i moderan dizajn.
                 </p>
                 <p>
-                  Radnim danom od 8 do 17 sati na raspolaganju su vam radna
+                  Radnim danom od 8:30 do 16:30 na raspolaganju su vam radna
                   mjesta, internet brzine 1 Gbps, kava i čaj bez ograničenja te
                   printer. No prava vrijednost članstva je ono što se događa
                   između radnih sati: networking večeri dva puta mjesečno,
@@ -423,7 +423,7 @@ const CoworkingPage = () => {
                     className="w-3.5 h-3.5 text-gray-500 flex-shrink-0 mt-2"
                     aria-hidden="true"
                   />
-                  radno vrijeme 8–17 pokriva vaš ritam rada
+                  radno vrijeme 8:30–16:30 pokriva vaš ritam rada
                 </li>
               </ul>
             </div>

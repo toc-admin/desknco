@@ -15,7 +15,7 @@ const SLUG = "dnevni-najam-ureda";
 export const metadata: Metadata = {
   title: "Ured na dan u Zagrebu — od 60 €/dan, bez ugovora | Desk&Co",
   description:
-    "Privatni ured od 8 do 17 h u zgradi TOZ-a: internet, kava i recepcija uključeni, rezervacija moguća isti dan. Od 60 €/dan — pošaljite upit.",
+    "Privatni ured od 8:30 do 16:30 h u zgradi TOZ-a: internet, kava i recepcija uključeni, rezervacija moguća isti dan. Od 60 €/dan — pošaljite upit.",
   robots: { index: false, follow: false },
   alternates: { canonical: `https://www.desknco.com/lp/${SLUG}` },
 };
@@ -35,7 +35,7 @@ export default function DnevniNajamUredaLp() {
           </>
         }
         bullets={[
-          "Privatni ured od 8 do 17 h",
+          "Privatni ured od 8:30 do 16:30 h",
           "Sve uključeno — internet, kava i recepcija",
           "Rezervacija moguća isti dan",
         ]}
@@ -96,7 +96,7 @@ export default function DnevniNajamUredaLp() {
           {
             question: "Što je uključeno u cijenu dana?",
             answer:
-              "Privatni ured od 8 do 17 h, 1 Gbps internet, kava i čajna kuhinja te recepcija koja dočekuje vaše goste. Bez skrivenih doplata.",
+              "Privatni ured od 8:30 do 16:30 h, 1 Gbps internet, kava i čajna kuhinja te recepcija koja dočekuje vaše goste. Bez skrivenih doplata.",
           },
           {
             question: "Kako rezerviram i koliko brzo mogu useliti?",

@@ -95,7 +95,7 @@ const MeetingRoomsInfoPage = () => {
     name: "Meeting Room Penkala",
     capacity: "Do 8 osoba",
     size: "25m²",
-    hours: "8:00 - 17:00h",
+    hours: "8:30 - 16:30h",
     price: "40€",
     image: sobeImage,
   };
